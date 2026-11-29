@@ -12,11 +12,14 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 
 | 文档 | 内容 |
 | :--- | :--- |
-| `docs/GDD_策划案.md` + `docs/systems/` | 策划案（v3.1，PvE：玩家扮演学生，教导阵营全部是 AI） |
-| `docs/production/01_开发任务拆分.md` | 全部开发任务（编号、依赖、规模、角色、里程碑），分工按编号认领 |
-| `docs/production/02_美术资源清单.md` | 美术 / 音频资源清单与交付规范 |
-| `docs/production/03_玩法原型拆分.md` | 小游戏与交互原型拆分、统一接口契约 |
-| `docs/production/04_地图场景编辑计划.md` | 地图决策：按 MC 原样重建的地块、总平面、故事设定、门锁、监控点、步行时间（MC 解析在 `tools/mc/`，重建在 `tools/blender/build_mc_campus.py`，拼场景 `tools/build_campus.gd`） |
+| `docs/GDD_策划案.md` | 策划总览（v4.1，只按 demo 范围：双人合作闯关，玩家 1 王子、玩家 2 小赤佬；demo 一关《天文社一夜》，结局高考放榜） |
+| `docs/levels/01_Demo_天文社一夜.md` | demo 唯一关卡的已定规则，**玩法以它为准**（只记录已确定的内容） |
+| `docs/production/01_开发任务拆分.md` | demo 全部开发任务（编号、依赖、规模、角色、里程碑 D1~D3）与待定设计项（DS），分工按编号认领 |
+| `docs/production/02_美术资源清单.md` | demo 美术 / 音频资源清单与交付规范 |
+| `docs/production/03_玩法原型拆分.md` | demo 需要先单独验证的玩法原型与统一接口契约 |
+| `docs/production/04_地图场景编辑计划.md` | 地图决策（v4.3）：按游戏坐标参数化重建的紧凑校园、总平面、门锁与卷帘门、8 路监控、步行时间（建模 `tools/blender/build_campus_v4.py`，布局数据 `data/map/`，拼场景 `tools/build_campus.gd`） |
+| `docs/production/05_建筑逐层横截面图.md` | 各栋建筑逐层平面截面图与房间、门锁、卷帘门说明（由 `tools/map/render_floor_sections.py` 生成） |
+| `docs/archive/v3.1_搜打撤/` | 改版前的旧策划与制作文档，已归档，不作为开发依据 |
 
 ## 目录
 
@@ -33,7 +36,7 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 | `scenes/main.tscn` | 主场景（目前是空壳） |
 | `scenes/dev/` | 开发 / 评审用场景（如 `kit_classroom.tscn` 教室套件预览，由工具生成） |
 | `scenes/levels/` | 关卡场景；`campus.tscn` 是校园场景，由 `tools/build_campus.gd` 拼装，不要手改 |
-| `assets/` | 美术资源（按地址组织，规范见 `docs/production/02_美术资源清单.md`）；当前是 Blender 脚本生成的教室样例套件，和按 MC 布局重建的校园地块 `env/campus/`（.gltf + 共用贴图 `textures/`） |
+| `assets/` | 美术资源（按地址组织，规范见 `docs/production/02_美术资源清单.md`）；当前是 Blender 脚本生成的教室样例套件，和参数化重建的校园地块 `env/campus/`（.gltf + 共用贴图 `textures/`） |
 | `tools/` | 构建与校验工具（见下） |
 | `tests/` | 测试（`tests/**/test_*.gd`）与测试夹具 |
 | 以后新增 | `game/` 业务代码、`prototypes/` 玩法原型（规范见 production 文档） |
@@ -56,11 +59,11 @@ $G --headless --path . --script res://tools/check_scene.gd -- res://scenes/main.
 # 重建预览教室，并截图（截图需要图形环境，不加 --headless）
 $G --headless --path . --script res://tools/build_kit_preview.gd
 $G --path . --script res://tools/screenshot_scene.gd -- res://scenes/dev/kit_classroom.tscn /绝对路径/out.png
-# 校园地图（流程见 docs/production/04_地图场景编辑计划.md 第五节）：MC 扫描 → 贴图 → Blender 按 MC 布局重建地块和新部件 → 拼场景 → 截图
-python3 -I tools/mc/mc_scan.py ~/Downloads/world <扫描输出目录>
-python3 -I tools/blender/make_textures.py
-/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python tools/blender/build_mc_campus.py -- <扫描输出目录> [地块 id ... | extras]
+# 校园地图（流程见 docs/production/04_地图场景编辑计划.md 第五节）：Blender 参数化建模（后面跟模块 id 只重建这几块）→ 导入 → 拼场景 → 重建清单 → 出逐层截面图 → 截图
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python tools/blender/build_campus_v4.py -- [模块 id ...]
 $G --headless --path . --import && $G --headless --path . --script res://tools/build_campus.gd
+$G --headless --path . --script res://tools/build_manifest.gd
+python3 -I tools/map/render_floor_sections.py
 $G --path . --script res://tools/screenshot_scene.gd -- res://scenes/levels/campus.tscn /绝对路径/out.png 1600 1000 OverviewCamera
 # 单个模型在标准灯光下截图
 $G --path . --script res://tools/preview_model.gd -- res://assets/env/campus/cuihua.gltf /绝对路径/out.png 515,30,540 500,12,475
