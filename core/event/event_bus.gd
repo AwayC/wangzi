@@ -15,6 +15,12 @@ const SERVICE_DEPS: Array[StringName] = []
 signal pause_changed(paused: bool)
 ## 界面提示文字（任何系统都可以发，HUD / Toast 负责显示）
 signal notice(text: String)
+## 世界里发出了一个噪声（供保安等 AI 的听觉用，FW-10）。
+## position: 声源位置；loudness: 能被听到的最远距离（米）；source: 发出噪声的节点（可为 null）。
+## 联机时只在房主端处理（AI 只在房主端运行）。
+signal noise_made(position: Vector3, loudness: float, source: Node)
+## 场景切换完成（address: 新场景的地址，直接传 PackedScene 时为空）
+signal scene_changed(address: String)
 
 
 func setup() -> void:

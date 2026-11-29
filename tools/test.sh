@@ -13,11 +13,14 @@ out=$("$G" --headless --path . --script res://tools/run_tests.gd ${filter_args[@
 code=$?
 echo "$out" | grep -E "^(PASS|FAIL|RESULT|     - )|SCRIPT ERROR|Parse Error"
 if [ $code -ne 0 ]; then echo "测试失败"; exit 1; fi
+# 测试里的脚本运行错误会中断当前测试函数，但不会记成断言失败，这里单独拦下
+if echo "$out" | grep -qE "SCRIPT ERROR|Parse Error"; then echo "测试过程中有脚本错误"; exit 1; fi
 
 if [ -f tools/validate_assets.gd ] && [ $# -eq 0 ]; then
   vout=$("$G" --headless --path . --script res://tools/validate_assets.gd 2>&1)
   vcode=$?
   echo "$vout" | grep -E "^(OK|ERR|RESULT)|SCRIPT ERROR"
   if [ $vcode -ne 0 ]; then echo "资源校验失败"; exit 1; fi
+  if echo "$vout" | grep -qE "SCRIPT ERROR|Parse Error"; then echo "资源校验过程中有脚本错误"; exit 1; fi
 fi
 echo "全部通过"
