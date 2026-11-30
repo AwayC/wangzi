@@ -1431,6 +1431,19 @@ def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     only = set(argv)
     cfg = json.load(open(CFG_PATH, encoding='utf-8'))
+    # 独立食堂以西北角地面为原点，沿用校园楼体的几何、开口和 UV。
+    if not only or 'canteen' in only:
+        L.reset_scene()
+        acc, col = L.MeshAcc(), L.MeshAcc(uv=False)
+        x0, z0, x1, z1 = cfg['origins']['canteen_box']
+        _build_canteen(acc, col, x0, x1, z0, z1, {}, {})
+        offset = mathutils.Matrix.Translation((-x0, z0, 0))
+        for geometry, name in ((acc, 'canteen_shell'), (col, 'canteen_shell-colonly')):
+            obj = geometry.build(name, bpy.context.scene.collection)
+            obj.data.transform(offset)
+        L.export_gltf(os.path.join(OUT_DIR, 'canteen_shell.gltf'))
+        if only == {'canteen'}:
+            return
     rooms = json.load(open(ROOMS_PATH, encoding='utf-8')) if (only and os.path.exists(ROOMS_PATH)) else {}
     doors = json.load(open(DOORS_PATH, encoding='utf-8')) if (only and os.path.exists(DOORS_PATH)) else {}
 

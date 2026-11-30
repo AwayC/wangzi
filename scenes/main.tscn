@@ -1,3 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b47qrx5s2ucof"]
 
-[node name="Main" type="Node3D"]
+[ext_resource type="PackedScene" uid="uid://inpt2opp6kvj" path="res://assets/env/campus/cuihua.gltf" id="1_tefeu"]
+[ext_resource type="PackedScene" uid="uid://wuyt1oo34lwi" path="res://assets/env/campus/extras.gltf" id="2_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://b8luomc1etjam" path="res://assets/env/campus/gaosan.gltf" id="3_tipki"]
+[ext_resource type="PackedScene" uid="uid://cqh7vey7onbqv" path="res://assets/env/campus/library.gltf" id="4_85g3d"]
+[ext_resource type="PackedScene" uid="uid://radgt8li80vs" path="res://assets/env/campus/north.gltf" id="5_choun"]
+[ext_resource type="PackedScene" uid="uid://f8f04c3labbh" path="res://assets/env/campus/playground.gltf" id="6_ya4ey"]
+
+[node name="Main" type="Node3D" unique_id=187872137]
+
+[node name="cuihua2" parent="." unique_id=1908568950 instance=ExtResource("1_tefeu")]
+
+[node name="extras2" parent="." unique_id=2084673462 instance=ExtResource("2_o6xl0")]
+
+[node name="gaosan2" parent="." unique_id=2103464247 instance=ExtResource("3_tipki")]
+
+[node name="library2" parent="." unique_id=260527863 instance=ExtResource("4_85g3d")]
+
+[node name="north2" parent="." unique_id=1004257391 instance=ExtResource("5_choun")]
+
+[node name="playground" parent="." unique_id=1262478456 instance=ExtResource("6_ya4ey")]
