@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/level/level_area.gd" id="1_6ixka"]
+[ext_resource type="PackedScene" path="res://assets/props/canteen/canteen_table.glb" id="2_kaa6d"]
+[ext_resource type="PackedScene" path="res://assets/props/office/computer_desk.glb" id="3_g3xkm"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/chair_student.glb" id="4_cews7"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/podium.glb" id="5_ftjk7"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/bookshelf.glb" id="6_7fece"]
+
+[node name="Astronomy" type="Node3D" unique_id=1605071946]
+script = ExtResource("1_6ixka")
+area_id = "astronomy"
+label = "天文社（萃华楼 1F 圆塔南半）"
+
+[node name="Furniture" type="Node3D" parent="." unique_id=719515346]
+
+[node name="cuihua_1F_astronomy" type="Node3D" parent="Furniture" unique_id=1463786062]
+metadata/room = {
+"floor": 1.0,
+"module": "cuihua",
+"type": "astronomy"
+}
+
+[node name="canteen_table2" type="Node3D" parent="Furniture/cuihua_1F_astronomy" unique_id=2024532842 instance=ExtResource("2_kaa6d")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 0.25, 31.099998)
+
+[node name="computer_desk2" type="Node3D" parent="Furniture/cuihua_1F_astronomy" unique_id=1164167731 instance=ExtResource("3_g3xkm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.2, 0.25, 32.1)
+
+[node name="chair_student2" type="Node3D" parent="Furniture/cuihua_1F_astronomy" unique_id=192177954 instance=ExtResource("4_cews7")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.75, 0.25, 32.1)
+
+[node name="computer_desk3" type="Node3D" parent="Furniture/cuihua_1F_astronomy" unique_id=1861546976 instance=ExtResource("3_g3xkm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.2, 0.25, 30.4)
+
+[node name="chair_student3" type="Node3D" parent="Furniture/cuihua_1F_astronomy" unique_id=1957743607 instance=ExtResource("4_cews7")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.75, 0.25, 30.4)
+
+[node name="podium2" type="Node3D" parent="Furniture/cuihua_1F_astronomy" unique_id=1214396290 instance=ExtResource("5_ftjk7")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.2, 0.25, 32.5)
+
+[node name="bookshelf2" type="Node3D" parent="Furniture/cuihua_1F_astronomy" unique_id=1075179754 instance=ExtResource("6_7fece")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 13.4, 0.25, 29.8)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1394228558]
+
+[node name="Markers" type="Node3D" parent="." unique_id=991509347]
+
+[node name="Lights" type="Node3D" parent="." unique_id=713770256]

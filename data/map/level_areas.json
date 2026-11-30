@@ -1,0 +1,12 @@
+{
+  "_说明": "demo 关卡分区（LV-01）：每个分区一个场景 scenes/levels/demo/areas/<id>.tscn，由一个人负责编辑。room 用来匹配 campus_rooms.json 里的房间（module / floor / type，同类多间时加 x0 = box 西边界）：匹配到的房间在校园底图 campus.tscn 里不放家具，家具交给分区场景。没有 room 的分区（如小卖部）只在底图上叠加内容。改完这里要重跑 tools/build_campus.gd；新分区再跑 -- --seed-areas 生成初稿。",
+  "areas": [
+    {"id": "classroom", "label": "本班教室（高三楼 1F 西）", "owner": "away", "tasks": "LV-03、IA-01、IA-02",
+     "room": {"module": "gaosan", "floor": 1, "type": "classroom", "x0": 118.92}},
+    {"id": "astronomy", "label": "天文社（萃华楼 1F 圆塔南半）", "owner": "away", "tasks": "LV-02、IA-03、IA-04",
+     "room": {"module": "cuihua", "floor": 1, "type": "astronomy"}},
+    {"id": "canteen", "label": "食堂 1F", "owner": "chuyang1008", "tasks": "LV-04、IA-07",
+     "room": {"module": "north", "floor": 1, "type": "canteen"}},
+    {"id": "shop", "label": "小卖部（两间连通）", "owner": "chuyang1008", "tasks": "LV-04、IA-08"}
+  ]
+}

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/level/level_area.gd" id="1_o5han"]
+
+[node name="Shop" type="Node3D" unique_id=1183011253]
+script = ExtResource("1_o5han")
+area_id = "shop"
+label = "小卖部（两间连通）"
+
+[node name="Furniture" type="Node3D" parent="." unique_id=2002826647]
+
+[node name="Interactables" type="Node3D" parent="." unique_id=526384551]
+
+[node name="Markers" type="Node3D" parent="." unique_id=1514746698]
+
+[node name="Lights" type="Node3D" parent="." unique_id=1572247692]

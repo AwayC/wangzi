@@ -4,11 +4,14 @@ extends SceneTree
 ##（含高三楼阅览空间沙发/书架/海报、宿舍精简纯床位、宿舍 3F 自习室、萃华楼 1F 天文社与 3F 小机房），
 ## 并生成门位（doors 组）、关键点（map_points 组）、监控（cctv 组）与评审机位。
 ## 用法: $G --headless --path . --script res://tools/build_campus.gd
+##       加 -- --seed-areas 时不重建校园，只给 campus_rooms.json 里标了 area 的房间生成分区场景初稿（已存在的不覆盖）
 
 const CFG := "res://data/map/campus_layout.json"
 const DOORS := "res://data/map/campus_doors.json"
 const ROOMS := "res://data/map/campus_rooms.json"
 const OUT := "res://scenes/levels/campus.tscn"
+const AREAS_DIR := "res://scenes/levels/demo/areas/"
+const AREAS := "res://data/map/level_areas.json"
 const MOD_DIR := "res://assets/env/campus/"
 const KIT := {
 	"desk": "res://assets/props/classroom/desk_student.glb", "chair": "res://assets/props/classroom/chair_student.glb",
@@ -77,6 +80,11 @@ func _init() -> void:
 
 
 func _run() -> void:
+	if OS.get_cmdline_user_args().has("--seed-areas"):
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(AREAS_DIR))
+		_seed_areas()
+		quit(0)
+		return
 	var cfg = JSON.parse_string(FileAccess.get_file_as_string(CFG))
 	var doors = JSON.parse_string(FileAccess.get_file_as_string(DOORS)) if FileAccess.file_exists(DOORS) else {}
 	_font = SystemFont.new()
@@ -187,50 +195,114 @@ func _furnish() -> void:
 	if not FileAccess.file_exists(ROOMS):
 		return
 	var rooms = JSON.parse_string(FileAccess.get_file_as_string(ROOMS))
+	_tag_areas(rooms)
 	var root := _group(_scene, "Furniture")
 	for mod_id in rooms:
 		for r in rooms[mod_id]:
 			if r.type == "":
 				continue
-			var b: Array = r.box
-			var x0: float = b[0]
-			var z0: float = b[1]
-			var x1: float = b[2]
-			var z1: float = b[3]
-			var g := _group(root, "%s_%dF_%s" % [mod_id, int(r.floor), r.type])
-			g.set_meta("room", {"module": mod_id, "floor": r.floor, "type": r.type})
-			var along_x := (x1 - x0) > (z1 - z0)
-			var rot_deg: float = float(r.rot) if r.has("rot") else (90.0 if along_x else 0.0)
-			var span_x := x1 - x0
-			var span_z := z1 - z0
-			var room_l := span_x if absf(fmod(absf(rot_deg), 180.0) - 90.0) < 1.0 else span_z
-			var room_w := span_z if absf(fmod(absf(rot_deg), 180.0) - 90.0) < 1.0 else span_x
-			var room := {
-				"c": Vector3((x0 + x1) / 2.0, r.y, (z0 + z1) / 2.0),
-				"rot": rot_deg,
-				"L": room_l - 0.2, "W": room_w - 0.2,
-				"ceil": float(r.ceil) - float(r.y),
-			}
-			match r.type:
-				"classroom":
-					_classroom(g, room, false)
-				"lab":
-					_classroom(g, room, true)
-				"small_lab":
-					_small_lab(g, room)
-				"astronomy":
-					_astronomy(g, room)
-				"reading_lounge":
-					_reading_lounge(g, room)
-				"study_room":
-					_study_room(g, room)
-				"office":
-					_office(g, room)
-				"dorm":
-					_dorm(g, room)
-				"canteen":
-					_canteen(g, room)
-			_lights(g, room, r.type)
+			# 分给关卡分区（data/map/level_areas.json）的房间由分区场景负责，校园底图里不放家具
+			if r.get("area", "") != "":
+				continue
+			_furnish_room(root, mod_id, r)
+
+
+func _furnish_room(root: Node, mod_id: String, r: Dictionary) -> void:
+	var b: Array = r.box
+	var x0: float = b[0]
+	var z0: float = b[1]
+	var x1: float = b[2]
+	var z1: float = b[3]
+	var g := _group(root, "%s_%dF_%s" % [mod_id, int(r.floor), r.type])
+	g.set_meta("room", {"module": mod_id, "floor": r.floor, "type": r.type})
+	var along_x := (x1 - x0) > (z1 - z0)
+	var rot_deg: float = float(r.rot) if r.has("rot") else (90.0 if along_x else 0.0)
+	var span_x := x1 - x0
+	var span_z := z1 - z0
+	var room_l := span_x if absf(fmod(absf(rot_deg), 180.0) - 90.0) < 1.0 else span_z
+	var room_w := span_z if absf(fmod(absf(rot_deg), 180.0) - 90.0) < 1.0 else span_x
+	var room := {
+		"c": Vector3((x0 + x1) / 2.0, r.y, (z0 + z1) / 2.0),
+		"rot": rot_deg,
+		"L": room_l - 0.2, "W": room_w - 0.2,
+		"ceil": float(r.ceil) - float(r.y),
+	}
+	match r.type:
+		"classroom":
+			_classroom(g, room, false)
+		"lab":
+			_classroom(g, room, true)
+		"small_lab":
+			_small_lab(g, room)
+		"astronomy":
+			_astronomy(g, room)
+		"reading_lounge":
+			_reading_lounge(g, room)
+		"study_room":
+			_study_room(g, room)
+		"office":
+			_office(g, room)
+		"dorm":
+			_dorm(g, room)
+		"canteen":
+			_canteen(g, room)
+	_lights(g, room, r.type)
+
+
+## 按 data/map/level_areas.json 给房间标上所属分区（r.area）
+func _tag_areas(rooms: Dictionary) -> void:
+	if not FileAccess.file_exists(AREAS):
+		return
+	var cfg = JSON.parse_string(FileAccess.get_file_as_string(AREAS))
+	for a in cfg.areas:
+		if not a.has("room"):
+			continue
+		var want: Dictionary = a.room
+		var hit := false
+		for r in rooms.get(want.module, []):
+			if int(r.floor) == int(want.floor) and r.type == want.type \
+					and (not want.has("x0") or absf(float(r.box[0]) - float(want.x0)) < 0.01):
+				r["area"] = a.id
+				hit = true
+				break
+		if not hit:
+			push_error("level_areas.json 里分区 %s 的房间在 campus_rooms.json 里找不到" % a.id)
+
+
+## --seed-areas：给每个分区生成场景初稿（只在文件不存在时生成，不覆盖手改的成果）；
+## 有对应房间的，把原来自动摆的家具放进初稿，之后由负责人手改
+func _seed_areas() -> void:
+	var rooms = JSON.parse_string(FileAccess.get_file_as_string(ROOMS))
+	_tag_areas(rooms)
+	var cfg = JSON.parse_string(FileAccess.get_file_as_string(AREAS))
+	var area_script := load("res://game/level/level_area.gd")
+	var made := 0
+	for a in cfg.areas:
+		var out: String = AREAS_DIR + a.id + ".tscn"
+		if ResourceLoader.exists(out):
+			print("跳过（已存在）: ", out)
+			continue
+		var root := Node3D.new()
+		root.name = String(a.id).to_pascal_case()
+		root.set_script(area_script)
+		root.set("area_id", a.id)
+		root.set("label", a.label)
+		_scene = root
+		var furniture := _group(root, "Furniture")
+		for sub in ["Interactables", "Markers", "Lights"]:
+			_group(root, sub)
+		for mod_id in rooms:
+			for r in rooms[mod_id]:
+				if r.get("area", "") == a.id:
+					_furnish_room(furniture, mod_id, r)
+		var ps := PackedScene.new()
+		var err := ps.pack(root)
+		if err == OK:
+			err = ResourceSaver.save(ps, out)
+		print("RESULT ", "OK " if err == OK else "ERR %d " % err, out)
+		made += 1
+		root.free()
+	print("生成分区初稿 %d 个" % made)
 
 
 func _kit(parent: Node, key: String, room: Dictionary, local: Vector3, rot := 0.0) -> void:

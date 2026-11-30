@@ -41,6 +41,7 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 | `game/flow/` | `Flow` 业务流程入口（启动参数、主菜单、联机开局） |
 | `game/actors/student/` | 学生角色：`StudentModel`（外观 + 动画状态树）、`StudentRig`（骨架换算、头发修正）、`StudentLook` 外观配置、手脚跟随 / 眨眼的骨骼修改器 |
 | `game/player/` | `PlayerController` 玩家控制（第一 / 第三人称、走跑蹲跳、联机同步）、`PlayerTuning` 参数配置 |
+| `game/level/` | 关卡：`GameLevel`（总关卡根节点，生成玩家）、`LevelArea`（分区场景根节点）、`SpawnPoint` 出生点 |
 | `game/dev/` | 联机沙盒（原型 PT-01）的灯、学生动画展示 |
 | `ui/panels/common/` | 通用面板：Toast / Confirm / Loading |
 | `ui/panels/menu/` | 临时主菜单（建房 / 加入 / 开始） |
@@ -48,7 +49,7 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 | `data/` | 配置数据；`asset_manifest.tres` 由工具生成，不要手改 |
 | `scenes/main.tscn` | 主场景（空壳；启动后由 `Flow` 打开主菜单） |
 | `scenes/dev/` | 开发 / 评审用场景（`kit_classroom.tscn` 教室套件预览，由工具生成；`net_sandbox.tscn` 联机沙盒） |
-| `scenes/levels/` | 关卡场景；`campus.tscn` 是校园场景，由 `tools/build_campus.gd` 拼装，不要手改 |
+| `scenes/levels/` | 关卡场景；`campus.tscn` 是校园底图，由 `tools/build_campus.gd` 拼装，不要手改；`demo/demo_level.tscn` 是 demo 关卡，玩法内容按分区放在 `demo/areas/<id>.tscn`，一人一个分区（分区与负责人见 `data/map/level_areas.json`，规则见 04 文档第六节） |
 | `assets/` | 美术资源（按地址组织，规范见 `docs/production/02_美术资源清单.md`）；当前是 Blender 脚本生成的教室样例套件，和参数化重建的校园地块 `env/campus/`（.gltf + 共用贴图 `textures/`） |
 | `tools/` | 构建与校验工具（见下） |
 | `tests/` | 测试（`tests/**/test_*.gd`）与测试夹具 |
@@ -82,6 +83,9 @@ $G --headless --path . --import && $G --headless --path . --script res://tools/b
 $G --headless --path . --script res://tools/build_manifest.gd
 python3 -I tools/map/render_floor_sections.py
 $G --path . --script res://tools/screenshot_scene.gd -- res://scenes/levels/campus.tscn /绝对路径/out.png 1600 1000 OverviewCamera
+# demo 关卡：本机双开直接进关卡；新增分区后生成分区场景初稿（已存在的不覆盖）
+tools/dual.sh --level=scenes/levels/demo/demo_level
+$G --headless --path . --script res://tools/build_campus.gd -- --seed-areas
 # 学生骨骼动画：改了 tools/build_student_anims.gd 里的姿势后重新生成动画库，再重建清单；评审截图（每行一个动画，每列一个外观或时刻）
 $G --headless --path . --script res://tools/build_student_anims.gd
 $G --path . --script res://tools/preview_students.gd -- /绝对路径/out.png idle,walk,run boy_glasses 0,0.25,0.5,0.75 side
@@ -127,6 +131,8 @@ Blender 建模约定（`tools/blender/kit_lib.py`）：
 - `class_name` 不要和 Godot 自带类重名（如 `Noise` 是噪声纹理的基类，噪声规则因此叫 `NoiseRule`）；脚本里成员变量也不要和要覆盖的回调同名（如 `_input`）。
 - 测试函数里出现脚本运行错误时，函数会中断但不记断言失败；`tools/test.sh` 遇到 `SCRIPT ERROR` 也会判失败。
 - 生成场景的脚本必须给每个子节点设 `owner`，否则不会被保存。
+- **多人编辑关卡只改自己的分区场景**（`scenes/levels/demo/areas/<id>.tscn`）：`.tscn` 两人同时改基本无法合并，`campus.tscn` 更是每次重新生成。
+- `class_name` 别叫 `Level`：`Log` 里有同名枚举 `Log.Level`，会编译失败（关卡根节点因此叫 `GameLevel`）。
 - 缓存面板（`cache: true`）跨测试保留，测试里按增量断言。
 - **删除 / 移动文件前先确认已提交到 git**：未跟踪的文件误删无法恢复。批量移动不要用 `git mv -k`（对未跟踪文件会静默跳过，后续删除命令会把没移走的文件一起删掉）。
 - Godot 编辑器开着时不要直接改 `project.godot`（编辑器保存时会覆盖）：autoload、主场景等用 godot-ai MCP 的 `autoload_manage` / `project_manage` 改，或先关编辑器再改。

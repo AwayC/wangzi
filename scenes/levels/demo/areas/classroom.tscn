@@ -1,0 +1,198 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/level/level_area.gd" id="1_514m8"]
+[ext_resource type="PackedScene" path="res://assets/env/teaching/podium_platform.glb" id="2_i458s"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/podium.glb" id="3_br37k"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/blackboard.glb" id="4_bb8wb"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/wall_clock.glb" id="5_fkivs"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/speaker_box.glb" id="6_o7ffk"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/desk_student.glb" id="7_kqdka"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/chair_student.glb" id="8_keprl"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/bookshelf.glb" id="9_biq37"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/locker_steel.glb" id="10_5ocyb"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/ceiling_light.glb" id="11_mbgi1"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/ceiling_fan.glb" id="12_gos8m"]
+[ext_resource type="Script" path="res://game/level/spawn_point.gd" id="13_i458s"]
+
+[node name="Classroom" type="Node3D" unique_id=925135246]
+script = ExtResource("1_514m8")
+area_id = "classroom"
+label = "本班教室（高三楼 1F 西）"
+
+[node name="Furniture" type="Node3D" parent="." unique_id=795363136]
+
+[node name="gaosan_1F_classroom" type="Node3D" parent="Furniture" unique_id=1394112485]
+metadata/room = {
+"floor": 1.0,
+"module": "gaosan",
+"type": "classroom"
+}
+
+[node name="podium_platform2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=805739505 instance=ExtResource("2_i458s")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 127.53, 0.25, 57.6)
+
+[node name="podium2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1214396290 instance=ExtResource("3_br37k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 127.38, 0.45, 57.6)
+
+[node name="blackboard2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1767755356 instance=ExtResource("4_bb8wb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 128.26, 1.3, 57.6)
+
+[node name="wall_clock2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1618675228 instance=ExtResource("5_fkivs")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 128.28, 2.8, 57.6)
+
+[node name="speaker_box2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=201253891 instance=ExtResource("6_o7ffk")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 128.28, 2.9, 60.28)
+
+[node name="desk_student2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1341404630 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 125.829994, 0.25, 56.164997)
+
+[node name="chair_student2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=192177954 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 125.409996, 0.25, 56.164997)
+
+[node name="desk_student3" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=100886254 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 125.829994, 0.25, 56.785)
+
+[node name="chair_student3" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=218137382 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 125.409996, 0.25, 56.785)
+
+[node name="desk_student4" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=899490630 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 125.829994, 0.25, 58.414997)
+
+[node name="chair_student4" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1974128570 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 125.409996, 0.25, 58.414997)
+
+[node name="desk_student5" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1686694338 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 125.829994, 0.25, 59.035)
+
+[node name="chair_student5" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=178810367 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 125.409996, 0.25, 59.035)
+
+[node name="desk_student6" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=905492796 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 124.68, 0.25, 56.164997)
+
+[node name="chair_student6" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=273826837 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 124.259995, 0.25, 56.164997)
+
+[node name="desk_student7" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1113890062 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 124.68, 0.25, 56.785)
+
+[node name="chair_student7" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1386192524 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 124.259995, 0.25, 56.785)
+
+[node name="desk_student8" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=112788645 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 124.68, 0.25, 58.414997)
+
+[node name="chair_student8" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=210254075 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 124.259995, 0.25, 58.414997)
+
+[node name="desk_student9" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=711978555 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 124.68, 0.25, 59.035)
+
+[node name="chair_student9" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=396599203 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 124.259995, 0.25, 59.035)
+
+[node name="desk_student10" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1514662087 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 123.53, 0.25, 56.164997)
+
+[node name="chair_student10" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1883785869 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 123.11, 0.25, 56.164997)
+
+[node name="desk_student11" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=107824819 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 123.53, 0.25, 56.785)
+
+[node name="chair_student11" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1108399634 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 123.11, 0.25, 56.785)
+
+[node name="desk_student12" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=2008017992 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 123.53, 0.25, 58.414997)
+
+[node name="chair_student12" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=231982348 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 123.11, 0.25, 58.414997)
+
+[node name="desk_student13" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=501569739 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 123.53, 0.25, 59.035)
+
+[node name="chair_student13" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=486616465 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 123.11, 0.25, 59.035)
+
+[node name="desk_student14" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1342199768 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 122.38, 0.25, 56.164997)
+
+[node name="chair_student14" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=411210568 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 121.96, 0.25, 56.164997)
+
+[node name="desk_student15" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1573280781 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 122.38, 0.25, 56.785)
+
+[node name="chair_student15" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=427517658 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 121.96, 0.25, 56.785)
+
+[node name="desk_student16" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=2047131558 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 122.38, 0.25, 58.414997)
+
+[node name="chair_student16" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=70145301 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 121.96, 0.25, 58.414997)
+
+[node name="desk_student17" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1703789035 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 122.38, 0.25, 59.035)
+
+[node name="chair_student17" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=744546111 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 121.96, 0.25, 59.035)
+
+[node name="desk_student18" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1356480499 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 121.229996, 0.25, 56.164997)
+
+[node name="chair_student18" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1771577803 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 120.81, 0.25, 56.164997)
+
+[node name="desk_student19" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1114837250 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 121.229996, 0.25, 56.785)
+
+[node name="chair_student19" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1493643606 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 120.81, 0.25, 56.785)
+
+[node name="desk_student20" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1436588544 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 121.229996, 0.25, 58.414997)
+
+[node name="chair_student20" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1648271779 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 120.81, 0.25, 58.414997)
+
+[node name="desk_student21" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=341779524 instance=ExtResource("7_kqdka")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 121.229996, 0.25, 59.035)
+
+[node name="chair_student21" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1031778886 instance=ExtResource("8_keprl")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 120.81, 0.25, 59.035)
+
+[node name="bookshelf2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1075179754 instance=ExtResource("9_biq37")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 119.27, 0.25, 55.219997)
+
+[node name="locker_steel2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1637267470 instance=ExtResource("10_5ocyb")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 119.35, 0.25, 59.98)
+
+[node name="ceiling_light2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1660630612 instance=ExtResource("11_mbgi1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.03999, 3.43, 57.6)
+
+[node name="ceiling_light3" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1749131864 instance=ExtResource("11_mbgi1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.36, 3.43, 57.6)
+
+[node name="ceiling_fan2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1007738252 instance=ExtResource("12_gos8m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 125.40182, 3.43, 57.6)
+
+[node name="ceiling_fan3" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1385387665 instance=ExtResource("12_gos8m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 121.99818, 3.43, 57.6)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=615670387]
+
+[node name="Markers" type="Node3D" parent="." unique_id=1621466136]
+
+[node name="Spawn_Prince" type="Marker3D" parent="Markers" unique_id=713818901]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 123.1, 0.25, 57.6)
+script = ExtResource("13_i458s")
+role = 1
+
+[node name="Spawn_Xiaochilao" type="Marker3D" parent="Markers" unique_id=127634266]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 121.95, 0.25, 57.6)
+script = ExtResource("13_i458s")
+role = 2
+
+[node name="Lights" type="Node3D" parent="." unique_id=1262253924]

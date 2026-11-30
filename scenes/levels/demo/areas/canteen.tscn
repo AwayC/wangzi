@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/level/level_area.gd" id="1_j6djp"]
+[ext_resource type="PackedScene" path="res://assets/props/canteen/canteen_table.glb" id="2_ds1ei"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/ceiling_light.glb" id="3_64am2"]
+
+[node name="Canteen" type="Node3D" unique_id=285849112]
+script = ExtResource("1_j6djp")
+area_id = "canteen"
+label = "食堂 1F"
+
+[node name="Furniture" type="Node3D" parent="." unique_id=189291056]
+
+[node name="north_1F_canteen" type="Node3D" parent="Furniture" unique_id=628282618]
+metadata/room = {
+"floor": 1.0,
+"module": "north",
+"type": "canteen"
+}
+
+[node name="canteen_table2" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=2024532842 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 18.9)
+
+[node name="canteen_table3" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=589737388 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 21.5)
+
+[node name="canteen_table4" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=871375080 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 24.099998)
+
+[node name="canteen_table5" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=610017711 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 26.699999)
+
+[node name="canteen_table6" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=802888561 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 29.3)
+
+[node name="canteen_table7" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1672416049 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 31.9)
+
+[node name="canteen_table8" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1042969621 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 18.9)
+
+[node name="canteen_table9" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1855356018 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 21.5)
+
+[node name="canteen_table10" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=2117100073 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 24.099998)
+
+[node name="canteen_table11" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=2102196724 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 26.699999)
+
+[node name="canteen_table12" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1436494441 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 29.3)
+
+[node name="canteen_table13" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1036066668 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 31.9)
+
+[node name="canteen_table14" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=662611375 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 18.9)
+
+[node name="canteen_table15" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=280157234 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 21.5)
+
+[node name="canteen_table16" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1764943579 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 24.099998)
+
+[node name="canteen_table17" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1610074898 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 26.699999)
+
+[node name="canteen_table18" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=540221899 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 29.3)
+
+[node name="canteen_table19" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1120907606 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 31.9)
+
+[node name="canteen_table20" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1127523846 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 18.9)
+
+[node name="canteen_table21" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=413180186 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 21.5)
+
+[node name="canteen_table22" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=630076271 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 24.099998)
+
+[node name="canteen_table23" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1837167072 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 26.699999)
+
+[node name="canteen_table24" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1092826859 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 29.3)
+
+[node name="canteen_table25" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1756432505 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 31.9)
+
+[node name="canteen_table26" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=595849848 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 18.9)
+
+[node name="canteen_table27" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1368157032 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 21.5)
+
+[node name="canteen_table28" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=747213847 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 24.099998)
+
+[node name="canteen_table29" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1597635190 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 26.699999)
+
+[node name="canteen_table30" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=316123414 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 29.3)
+
+[node name="canteen_table31" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1935822109 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 31.9)
+
+[node name="ceiling_light2" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1660630612 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 148.21251, 4.17, 18.46)
+
+[node name="ceiling_light3" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=363945012 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 152.4375, 4.17, 18.46)
+
+[node name="ceiling_light4" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1989657819 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 156.6625, 4.17, 18.46)
+
+[node name="ceiling_light5" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=794027354 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 160.8875, 4.17, 18.46)
+
+[node name="ceiling_light6" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1395067421 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 148.21251, 4.17, 22.38)
+
+[node name="ceiling_light7" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1755547389 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 152.4375, 4.17, 22.38)
+
+[node name="ceiling_light8" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=679411039 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 156.6625, 4.17, 22.38)
+
+[node name="ceiling_light9" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=863650660 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 160.8875, 4.17, 22.38)
+
+[node name="ceiling_light10" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1678547696 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 148.21251, 4.17, 26.3)
+
+[node name="ceiling_light11" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1255861068 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 152.4375, 4.17, 26.3)
+
+[node name="ceiling_light12" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=441897402 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 156.6625, 4.17, 26.3)
+
+[node name="ceiling_light13" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1324296878 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 160.8875, 4.17, 26.3)
+
+[node name="ceiling_light14" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=520377478 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 148.21251, 4.17, 30.22)
+
+[node name="ceiling_light15" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=804666771 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 152.4375, 4.17, 30.22)
+
+[node name="ceiling_light16" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=2043230227 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 156.6625, 4.17, 30.22)
+
+[node name="ceiling_light17" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=732065009 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 160.8875, 4.17, 30.22)
+
+[node name="ceiling_light18" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=578901076 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 148.21251, 4.17, 34.14)
+
+[node name="ceiling_light19" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=2018657416 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 152.4375, 4.17, 34.14)
+
+[node name="ceiling_light20" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1173281326 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 156.6625, 4.17, 34.14)
+
+[node name="ceiling_light21" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1033647127 instance=ExtResource("3_64am2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 160.8875, 4.17, 34.14)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=21909706]
+
+[node name="Markers" type="Node3D" parent="." unique_id=1606234614]
+
+[node name="Lights" type="Node3D" parent="." unique_id=1438198524]
