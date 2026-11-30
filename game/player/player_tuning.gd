@@ -46,6 +46,10 @@ extends Def
 @export var pad_look_speed := 2.5
 ## 俯仰角范围（度）
 @export var pitch_limit := 85.0
+## 第一人称相机相对头骨骼往前挪的距离（米）：大约在原来脸的位置，低头时脖子断面在相机后面
+@export var first_person_forward := 0.18
+## 低头到底时相机再往前挪的距离（米），免得看到自己的脖子
+@export var first_person_look_down_forward := 0.1
 ## 第一人称视野（度）
 @export var fov := 75.0
 ## 开局是否第三人称（V 键切换）

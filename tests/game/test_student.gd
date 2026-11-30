@@ -95,3 +95,22 @@ func test_controller_move_and_crouch() -> void:
 	eq(p.net_stance, StudentModel.Stance.SIT, "坐下")
 	p.stand_up()
 	Controls.want_capture(false)
+
+
+func test_first_person_headless_body() -> void:
+	var m := StudentModel.new()
+	m.look = load("res://data/defs/student_looks/boy_glasses.tres")
+	add_node(m)
+	m.set_first_person(true)
+	var sk := m.skeleton()
+	var src := sk.get_node(^"Body2") as MeshInstance3D
+	var fp := sk.get_node_or_null(^"Body2_FP") as MeshInstance3D
+	check(fp != null and fp.visible, "第一人称时显示去头的身体网格")
+	if fp != null:
+		var n_src := (src.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX] as PackedInt32Array).size()
+		var n_fp := (fp.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX] as PackedInt32Array).size()
+		check(n_fp < n_src and n_fp > n_src / 10, "去掉了头部三角形（Q 版大头占大半面数），身体还在（%d / %d）" % [n_fp, n_src])
+	eq(src.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY, "原网格只投影子（影子上有头）")
+	m.set_first_person(false)
+	check(fp == null or not fp.visible, "切回第三人称隐藏去头网格")
+	eq(src.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_ON, "切回后原网格正常显示")

@@ -48,6 +48,8 @@ var _skeleton: Skeleton3D
 var _player: AnimationPlayer
 var _tree: AnimationTree
 var _face: FaceModifier
+var _fp_meshes: Array[MeshInstance3D] = []  # 第一人称用的去头网格
+var _first_person := false
 var _current_action := &""
 
 
@@ -120,6 +122,99 @@ func is_action_playing() -> bool:
 func jump() -> void:
 	if _tree != null:
 		_tree.set(&"parameters/jump/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+
+## 第一人称（本机玩家自己看自己）：身体照常显示，只去掉头。
+## 做法：把身体网格里蒙皮到头部骨骼（head 及其子骨骼：眼睛、眼皮）的三角形删掉，生成一份"去头"网格来显示；
+## 原网格改成只投影子，所以影子上头还在。头发挂在 head 上，同样只投影子。
+## （试过把 head 骨骼缩到 0：领口会露出嘴巴内部拉成的黑色漏斗；相机放进头里：能看到眼球、眼镜的背面。）
+func set_first_person(on: bool) -> void:
+	if _skeleton == null or on == _first_person:
+		return
+	_first_person = on
+	if on and _fp_meshes.is_empty():
+		_build_first_person_meshes()
+	var shadow_only := GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	var normal := GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	for fp in _fp_meshes:
+		var src: MeshInstance3D = fp.get_meta("source")
+		fp.visible = on and src.visible
+		src.cast_shadow = shadow_only if on else normal
+	var hair := _skeleton.get_node_or_null(^"HairAttach")
+	if hair != null:
+		for mi in hair.get_children():
+			(mi as GeometryInstance3D).cast_shadow = shadow_only if on else normal
+
+
+func is_first_person() -> bool:
+	return _first_person
+
+
+func _build_first_person_meshes() -> void:
+	var head_bones := {}
+	var head := _skeleton.find_bone("head")
+	for i in _skeleton.get_bone_count():
+		var b := i
+		while b >= 0:
+			if b == head:
+				head_bones[i] = true
+				break
+			b = _skeleton.get_bone_parent(b)
+	for mi in _skeleton.get_children():
+		if not (mi is MeshInstance3D) or not String(mi.name).begins_with("Body"):
+			continue
+		var src := mi as MeshInstance3D
+		var fp := MeshInstance3D.new()
+		fp.name = String(src.name) + "_FP"
+		fp.mesh = _strip_triangles(src, head_bones)
+		fp.skin = src.skin
+		fp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		fp.extra_cull_margin = src.extra_cull_margin
+		fp.set_meta("source", src)
+		_skeleton.add_child(fp)
+		fp.skeleton = fp.get_path_to(_skeleton)
+		_fp_meshes.append(fp)
+
+
+## 复制网格，删掉主要蒙皮在 drop_bones（骨架骨骼下标集合）上的三角形
+func _strip_triangles(src: MeshInstance3D, drop_bones: Dictionary) -> ArrayMesh:
+	var mesh := src.mesh
+	var out := ArrayMesh.new()
+	for si in mesh.get_surface_count():
+		var arrays := mesh.surface_get_arrays(si)
+		var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+		var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var per := bones.size() / verts.size()
+		# 每个顶点在要删骨骼上的权重
+		var dropped := PackedByteArray()
+		dropped.resize(verts.size())
+		for v in verts.size():
+			var w := 0.0
+			for k in per:
+				var bind: int = bones[v * per + k]
+				var bone := src.skin.get_bind_bone(bind)
+				if bone < 0:
+					bone = _skeleton.find_bone(src.skin.get_bind_name(bind))
+				if drop_bones.has(bone):
+					w += weights[v * per + k]
+			dropped[v] = 1 if w > 0.5 else 0
+		var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var keep := PackedInt32Array()
+		for t in range(0, idx.size(), 3):
+			if dropped[idx[t]] == 0 and dropped[idx[t + 1]] == 0 and dropped[idx[t + 2]] == 0:
+				keep.append_array([idx[t], idx[t + 1], idx[t + 2]])
+		arrays[Mesh.ARRAY_INDEX] = keep
+		var flags := Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if per == 8 else 0
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, flags)
+		out.surface_set_material(si, mesh.surface_get_material(si))
+	return out
+
+
+## 头骨骼（动画后、未经修改器）在指定节点本地空间里的位置，第一人称相机跟随用
+func head_position_in(space: Node3D) -> Vector3:
+	var b := _skeleton.find_bone("head")
+	return space.to_local(_skeleton.global_transform * _skeleton.get_bone_global_pose(b).origin)
 
 
 func set_eyes_closed(closed: bool) -> void:

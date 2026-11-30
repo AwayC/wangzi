@@ -156,14 +156,14 @@ func play_action(action: StringName) -> void:
 
 
 func _apply_view() -> void:
-	_arm.spring_length = tuning.third_person_distance if third_person else 0.0
-	_arm.position = Vector3(0.35, 0.1, 0) if third_person else Vector3.ZERO
-	# 第一人称时自己的模型只投影子，不挡视线
-	var mode := GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	if is_local() and not third_person:
-		mode = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	for mi in model.find_children("*", "MeshInstance3D", true, false):
-		(mi as MeshInstance3D).cast_shadow = mode
+	var fp := is_local() and not third_person
+	_arm.spring_length = 0.0 if fp else tuning.third_person_distance
+	_arm.position = Vector3.ZERO if fp else Vector3(0.35, 0.1, 0)
+	# 第一人称：头部缩掉免得穿模，相机位置每帧跟着头走（见 _update_camera_anchor）
+	if not fp:
+		_head.position.x = 0.0
+		_head.position.z = 0.0
+	model.set_first_person(fp)
 
 
 func _apply_capsule(height: float) -> void:
@@ -264,6 +264,22 @@ func _local_update(delta: float) -> void:
 		eye_target = tuning.crouch_eye_height
 	_eye = move_toward(_eye, eye_target, tuning.eye_lerp_speed * delta)
 	_head.position.y = _eye
+	_update_camera_anchor(delta)
+
+
+## 第一人称相机水平位置：跟着头骨骼（跑步前倾、蹲下前倾时一起往前），再往脸前挪一点；
+## 低头越多挪得越多，保证看到的是胸口、手和腿，而不是自己的脖子。高度仍用配置里的眼高，免得晃。
+func _update_camera_anchor(delta: float) -> void:
+	if third_person:
+		return
+	var h := model.head_position_in(self)
+	var look_down := clampf(-_head.rotation.x / deg_to_rad(70.0), 0.0, 1.0)
+	var fwd := tuning.first_person_forward + tuning.first_person_look_down_forward * look_down
+	var target := Vector2(h.x, h.z - fwd)
+	var cur := Vector2(_head.position.x, _head.position.z)
+	cur = cur.lerp(target, clampf(12.0 * delta, 0.0, 1.0))
+	_head.position.x = cur.x
+	_head.position.z = cur.y
 
 
 func _update_crouch() -> void:
