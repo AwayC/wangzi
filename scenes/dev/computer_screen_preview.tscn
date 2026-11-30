@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://ptnn18w1tw43"]
+
+[ext_resource type="PackedScene" uid="uid://biyn4k0kg1mkb" path="res://assets/env/internet_cafe/feiyu_internet_cafe_no_lights.glb" id="1_cafe"]
+[ext_resource type="Script" uid="uid://hwr5u5vblk0d" path="res://scenes/dev/computer_screen_preview.gd" id="2_preview"]
+[ext_resource type="Script" uid="uid://r3srla13ya0n" path="res://scenes/dev/computer_screen.gd" id="3_display"]
+[ext_resource type="PackedScene" path="res://scenes/dev/computer_terminal.tscn" id="4_terminal"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.04, 0.04, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.88, 1, 1)
+ambient_light_energy = 0.7
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font_size = 25
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="ComputerScreenPreview" type="Node3D" unique_id=1875392854]
+script = ExtResource("2_preview")
+
+[node name="Cafe" parent="." unique_id=726790940 instance=ExtResource("1_cafe")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=598423401]
+environment = SubResource("Environment_preview")
+
+[node name="Light" type="DirectionalLight3D" parent="." unique_id=1787639505]
+transform = Transform3D(-0.97536874, -0.0064501707, -0.22048628, -0.037538256, -0.98013794, 0.19473185, -0.21736307, 0.19821203, 0.955754, 4.515894, 6.9921756, 21.733015)
+light_energy = 0.85
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=855891928]
+current = true
+fov = 44.0
+
+[node name="Display" type="Node" parent="." unique_id=2145953419 node_paths=PackedStringArray("picture")]
+script = ExtResource("3_display")
+picture = NodePath("Picture")
+
+[node name="Picture" type="SubViewport" parent="Display" unique_id=868531970]
+disable_3d = true
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="Terminal" parent="Display/Picture" unique_id=1204541172 instance=ExtResource("4_terminal")]
+process_mode = 4
+layout_mode = 3
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=662611099]
+
+[node name="Hint" type="Label" parent="Overlay" unique_id=647309112]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 22.0
+text = "WASD 移动 · 点击画面后用鼠标转向"
+label_settings = SubResource("LabelSettings_hint")
+horizontal_alignment = 1

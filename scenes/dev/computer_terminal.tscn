@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/dev/computer_desktop.gd" id="1_desktop"]
+[ext_resource type="Script" path="res://scenes/dev/computer_breakout.gd" id="2_breakout"]
+
+[ext_resource type="Script" path="res://scenes/dev/computer_robot_range.gd" id="3_range"]
+
+[ext_resource type="Script" path="res://scenes/dev/computer_block_world.gd" id="4_blocks"]
+
+[node name="Terminal" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_desktop")
+
+[node name="Homework" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.94, 0.95, 0.91, 1)
+
+[node name="TitleBar" type="ColorRect" parent="Homework"]
+offset_right = 640.0
+offset_bottom = 50.0
+color = Color(0.11, 0.25, 0.40, 1)
+
+[node name="Title" type="Label" parent="Homework/TitleBar"]
+offset_left = 24.0
+offset_top = 9.0
+theme_override_font_sizes/font_size = 22
+text = "作业.doc"
+
+[node name="Back" type="Label" parent="Homework/TitleBar"]
+offset_left = 505.0
+offset_top = 12.0
+theme_override_font_sizes/font_size = 18
+text = "Tab  返回"
+
+[node name="Document" type="Label" parent="Homework"]
+offset_left = 40.0
+offset_top = 79.0
+theme_override_colors/font_color = Color(0.11, 0.16, 0.23, 1)
+theme_override_font_sizes/font_size = 22
+text = "数学练习 · 周期函数\n\n1. 求 y = sin(2x) 的最小正周期。\n\n2. 画出它在区间 [0, π] 上的图像。"
+
+[node name="Breakout" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("2_breakout")
+
+[node name="RobotRange" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("3_range")
+
+[node name="BlockWorld" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("4_blocks")
