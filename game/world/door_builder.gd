@@ -8,8 +8,8 @@ extends RefCounted
 ## 量不出来（两侧有一边没墙，说明是敞开通道）或尺寸不像门的，不做门。
 ## 两端（联机）按同样的标记顺序、同样的几何算出同样的结果，节点名一致，RPC 能对上。
 
-## 不做成平开门的类型：卷帘门另做（IA-05）；小机房门在建模里就是一扇关死的铁门（带碰撞，留给撬锁玩法 LV-08）
-const SKIP_TYPES := ["chain_shutter", "small_lab"]
+## 不做成平开门的类型：卷帘门另做（IA-05）；小机房门在建模里就是一扇关死的铁门（带碰撞，留给撬锁玩法 LV-08）；corridor_exit 是没有门的走廊出口（只做标记）
+const SKIP_TYPES := ["chain_shutter", "small_lab", "corridor_exit"]
 const FACING := {"south": Vector3(0, 0, 1), "north": Vector3(0, 0, -1), "east": Vector3(1, 0, 0), "west": Vector3(-1, 0, 0)}
 const PROBE_Y := 1.0
 const PROBE_RANGE := 2.2

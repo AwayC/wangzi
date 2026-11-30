@@ -53,6 +53,8 @@ var _label: Label3D
 var _crouching := false
 var _sitting := false
 var _eye := 0.0
+## 迈台阶后镜头的高度偏移（瞬间迈上去，镜头慢慢跟上，不突跳）
+var _step_smooth := 0.0
 var _seen_action := 0
 ## 当前准星对准的可交互物（只在本机玩家上有值）
 var focus: Node = null
@@ -239,6 +241,7 @@ func _local_update(delta: float) -> void:
 			model.jump()
 	else:
 		velocity.y -= tuning.gravity * delta
+	_try_step_up(delta)
 	move_and_slide()
 
 	if not _sitting:
@@ -275,8 +278,56 @@ func _local_update(delta: float) -> void:
 	elif _crouching:
 		eye_target = tuning.crouch_eye_height
 	_eye = move_toward(_eye, eye_target, tuning.eye_lerp_speed * delta)
-	_head.position.y = _eye
+	_step_smooth = move_toward(_step_smooth, 0.0, delta * 2.5)
+	_head.position.y = _eye + _step_smooth
 	_update_camera_anchor(delta)
+
+
+## 自动迈台阶：在地面上往前走被挡住（前面不是平地）时，看前方一个身位处抬高 step_height 后往下能不能落到一块平地上，
+## 能的话把人抬到那个高度、照常往前走（台基、室外台阶、门槛这类没做斜坡碰撞的小高差都不用跳）。
+## 注意：台阶棱碰到胶囊体圆弧形的底部时接触法线是斜的，所以不能用"碰到的面陡不陡"来区分台阶和坡道；
+## 改用落脚点是否平整来区分：楼梯斜坡、普通坡道的落脚点是斜的，交给 move_and_slide。
+func _try_step_up(delta: float) -> void:
+	if not is_on_floor() or velocity.y > 0.0:
+		return
+	var hv := Vector3(velocity.x, 0, velocity.z)
+	if hv.length() < 0.1:
+		return
+	var dir := hv.normalized()
+	var motion := dir * hv.length() * delta
+	# 从离地 5 cm 处往前探：前面没东西，或者碰到的是平地，就不用迈
+	var lift := Vector3.UP * 0.05
+	if test_move(global_transform, lift):
+		return
+	var hit := KinematicCollision3D.new()
+	if not test_move(global_transform.translated(lift), dir * maxf(motion.length(), 0.05), hit):
+		return
+	if hit.get_normal().y > 0.95:
+		return
+	# 头顶要有空间，抬高后往前一个身位要没东西挡
+	var up := Vector3.UP * tuning.step_height
+	if test_move(global_transform, up):
+		return
+	var raised := global_transform.translated(up)
+	var reach := dir * tuning.capsule_radius
+	if test_move(raised, reach):
+		return  # 抬高了还是撞墙：不是台阶
+	# 从前方一个身位往下落：要落到一块平地上
+	var down := KinematicCollision3D.new()
+	if not test_move(raised.translated(reach), -up, down):
+		return  # 前面悬空
+	if down.get_normal().y < 0.95:
+		return  # 斜坡（楼梯斜坡碰撞等），交给 move_and_slide
+	var rise: float = tuning.step_height - down.get_travel().length()
+	if rise < 0.02:
+		return
+	# 抬到台阶高度，并按这一帧本来的速度往前走一点
+	var lifted := global_transform.translated(Vector3.UP * (rise + 0.01))
+	if test_move(lifted, motion):
+		return
+	global_position = lifted.origin + motion
+	velocity.y = 0.0
+	_step_smooth -= rise
 
 
 ## 第一人称相机水平位置：跟着头骨骼（跑步前倾、蹲下前倾时一起往前），再往脸前挪一点；
@@ -301,6 +352,7 @@ func _update_focus() -> void:
 	var q := PhysicsRayQueryParameters3D.create(from, from + dir * (INTERACT_RANGE + (tuning.third_person_distance if third_person else 0.0)))
 	q.exclude = [get_rid()]
 	q.collide_with_areas = true  # 门洞感应区等
+	q.hit_from_inside = true  # 贴着门站时相机可能已经在感应区里面
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	var found: Node = null
 	if not hit.is_empty():

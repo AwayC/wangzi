@@ -238,7 +238,7 @@ func _furnish_room(root: Node, mod_id: String, r: Dictionary) -> void:
 	var room_w := span_z if absf(fmod(absf(rot_deg), 180.0) - 90.0) < 1.0 else span_x
 	var room := {
 		"c": Vector3((x0 + x1) / 2.0, r.y, (z0 + z1) / 2.0),
-		"box": [x0, z0, x1, z1], "y": float(r.y),
+		"box": [x0, z0, x1, z1], "y": float(r.y), "door": r.get("door", []),
 		"rot": rot_deg,
 		"L": room_l - 0.2, "W": room_w - 0.2,
 		"ceil": float(r.ceil) - float(r.y),
@@ -266,6 +266,8 @@ func _furnish_room(root: Node, mod_id: String, r: Dictionary) -> void:
 			_toilet(g, room, "m")
 		"toilet_f":
 			_toilet(g, room, "f")
+		"toilet_half":
+			_toilet_half(g, room)
 	_lights(g, room, r.type)
 
 
@@ -461,33 +463,72 @@ func _canteen(g: Node, room: Dictionary) -> void:
 
 
 ## 高三楼卫生间（每层男女各一间，西半男、东半女，门开在南墙）：
-## 靠外墙一排 3 个隔间（素材库 left / mid / right 拼成连续一排，门朝走道），隔间南边 2 个洗手池，
-## 门口外墙上男女标识；隔板、马桶、洗手池加碰撞；每个马桶前放一个"使用点"（toilet_spot 组，供上厕所交互用）。
+## 靠外墙一排 3 个隔间，隔间南边 2 个洗手池，门口外墙上男女标识。隔间见 _stall_row。
 func _toilet(g: Node, room: Dictionary, gender: String) -> void:
+	var b: Array = room.box
+	var x0: float = b[0]
+	var x1: float = b[2]
+	var z1: float = b[3]
+	var y: float = room.y
+	# 男厕靠西墙，女厕靠东墙
+	var west := gender == "m"
+	var z_after := _stall_row(g, room, west, 3, gender)
+	var wall_x := x0 if west else x1
+	for j in 2:
+		_sink(g, wall_x, west, y, z_after + 0.55 + j * 0.8, j + 1)
+	# 门口外墙上的男女标识（南墙外表面，竖向牌子，挨着门靠中隔墙一侧）
+	var sign := Sprite3D.new()
+	sign.texture = load(SIGN_TEX[gender])
+	sign.region_enabled = true
+	sign.region_rect = Rect2(85, 1129, 1899, 832)
+	sign.pixel_size = 0.45 / 1899.0
+	sign.rotation_degrees = Vector3(0, 0, -90)  # 贴图里人形横躺（头朝左），顺时针转 90° 竖起来
+	sign.position = Vector3(x1 - 0.17 if west else x0 + 0.17, y + 1.55, z1 + 0.235)
+	_add(g, sign, "GenderSign")
+
+
+## 萃华楼错半层厕所（-0.5F / 1.5F / 2.5F，不分男女，门在东墙）：靠西墙 2 个隔间，洗手池放在隔间南边、贴南墙
+## （房间只有 2.6 m 宽，洗手池放东墙会把走道挤到 0.56 m，人过不去）
+func _toilet_half(g: Node, room: Dictionary) -> void:
+	var b: Array = room.box
+	var x0: float = b[0]
+	var z1: float = b[3]
+	_stall_row(g, room, true, 2, "any")
+	var pos := Vector3(x0 + 0.45, room.y, z1 - 0.30)
+	var rot := -90.0  # 洗手池背面（模型 +x）朝南墙
+	_place(g, "sink", pos, rot, Vector3.ONE * 0.95).name = "Sink1"
+	_box_collider(g, "SinkCol1", pos, Basis(Vector3.UP, deg_to_rad(rot)), [[Vector3(0.02, 0.45, 0), Vector3(0.5, 0.9, 0.6)]])
+
+
+## 靠墙一排 n 个隔间（素材库 left / mid / right 拼成连续一排，门朝走道），从房间北端（z0）排起，返回这排的南端 z。
+## 素材的三种变体只带一排两头的端板，相邻隔间之间的隔板这里补上；隔板、马桶加碰撞（隔间门的开关和碰撞由 HingedPart 在运行时加）；
+## 每个马桶前放一个"使用点"（toilet_spot 组，meta gender：m / f / any，供上厕所交互用）。
+func _stall_row(g: Node, room: Dictionary, west: bool, n: int, gender: String) -> float:
 	var b: Array = room.box
 	var x0: float = b[0]
 	var z0: float = b[1]
 	var x1: float = b[2]
-	var z1: float = b[3]
 	var y: float = room.y
-	# 男厕靠西墙（模型转 180°：背板朝 -x、门朝 +x），女厕靠东墙（不转：背板朝 +x、门朝 -x）
-	var west := gender == "m"
+	# 靠西墙：模型转 180°（背板朝 -x、门朝 +x）；靠东墙：不转（背板朝 +x、门朝 -x）
 	var rot := 180.0 if west else 0.0
 	var basis := Basis(Vector3.UP, deg_to_rad(rot))
 	var wall_x := x0 if west else x1
 	var inward := 1.0 if west else -1.0
 	var cx := wall_x + inward * (STALL_DEPTH / 2.0 + 0.03)
-	var names := ["stall_left", "stall_mid", "stall_right"]
-	for k in 3:
-		var cz := z0 + 0.03 + STALL_WIDTH / 2.0 + k * STALL_WIDTH
+	var names: Array = ["stall_left"]
+	for i in n - 2:
+		names.append("stall_mid")
+	names.append("stall_right")
+	var h := 1.43 * STALL_SCALE.y
+	var hw := STALL_WIDTH / 2.0
+	for k in n:
+		var cz := z0 + 0.03 + hw + k * STALL_WIDTH
 		# 转 180° 后模型的 -z 侧到了世界 +z，left / right 要对调，端板才在一排的两头
-		var key: String = names[k] if not west else names[2 - k]
+		var key: String = names[k] if not west else names[n - 1 - k]
 		var pos := Vector3(cx, y, cz)
 		var stall := _place(g, key, pos, rot, STALL_SCALE)
 		stall.name = "Stall%d" % (k + 1)
-		# 碰撞：背板、两侧隔板（前面敞开，人能走进去）、马桶
-		var h := 1.43 * STALL_SCALE.y
-		var hw := STALL_WIDTH / 2.0
+		# 碰撞：背板、两侧隔板（前面敞开，由隔间门挡）、马桶
 		_box_collider(g, "StallCol%d" % (k + 1), pos, basis, [
 			[Vector3(STALL_DEPTH / 2.0 - 0.02, h / 2.0, 0), Vector3(0.05, h, STALL_WIDTH)],
 			[Vector3(0, h / 2.0, -hw), Vector3(STALL_DEPTH, h, 0.05)],
@@ -500,21 +541,37 @@ func _toilet(g: Node, room: Dictionary, gender: String) -> void:
 		spot.set_meta("gender", gender)
 		_add(g, spot, "UseSpot%d" % (k + 1))
 		spot.add_to_group("toilet_spot", true)
-	# 洗手池：隔间南边靠同一面外墙
-	var z_after := z0 + 0.03 + 3 * STALL_WIDTH
-	for j in 2:
-		var pos := Vector3(wall_x + inward * 0.30, y, z_after + 0.55 + j * 0.8)
-		_place(g, "sink", pos, rot, Vector3.ONE * 0.95).name = "Sink%d" % (j + 1)
-		_box_collider(g, "SinkCol%d" % (j + 1), pos, basis, [[Vector3(0.02, 0.45, 0), Vector3(0.5, 0.9, 0.6)]])
-	# 门口外墙上的男女标识（南墙外表面，竖向牌子，挨着门靠中隔墙一侧）
-	var sign := Sprite3D.new()
-	sign.texture = load(SIGN_TEX[gender])
-	sign.region_enabled = true
-	sign.region_rect = Rect2(85, 1129, 1899, 832)
-	sign.pixel_size = 0.45 / 1899.0
-	sign.rotation_degrees = Vector3(0, 0, -90)  # 贴图里人形横躺（头朝左），顺时针转 90° 竖起来
-	sign.position = Vector3(x1 - 0.17 if west else x0 + 0.17, y + 1.55, z1 + 0.235)
-	_add(g, sign, "GenderSign")
+	var panel_mat := StandardMaterial3D.new()
+	panel_mat.albedo_color = Color(0.74, 0.79, 0.85)
+	panel_mat.roughness = 0.7
+	var trim_mat := StandardMaterial3D.new()
+	trim_mat.albedo_color = Color(0.18, 0.19, 0.21)
+	var ph := 1.28 * STALL_SCALE.y
+	for k in n - 1:
+		var zb := z0 + 0.03 + (k + 1) * STALL_WIDTH
+		var panel := MeshInstance3D.new()
+		var pm := BoxMesh.new()
+		pm.size = Vector3(STALL_DEPTH - 0.02, ph, 0.03)
+		pm.material = panel_mat
+		panel.mesh = pm
+		panel.position = Vector3(cx, y + 0.15 * STALL_SCALE.y + ph / 2.0, zb)
+		_add(g, panel, "Partition%d" % (k + 1))
+		var trim := MeshInstance3D.new()
+		var tm := BoxMesh.new()
+		tm.size = Vector3(STALL_DEPTH - 0.02, 0.025, 0.04)
+		tm.material = trim_mat
+		trim.mesh = tm
+		trim.position = Vector3(0, ph / 2.0, 0)
+		_add(panel, trim, "Trim")
+	return z0 + 0.03 + n * STALL_WIDTH
+
+
+## 洗手池（靠墙，背面贴墙）
+func _sink(g: Node, wall_x: float, west: bool, y: float, z: float, idx: int) -> void:
+	var rot := 180.0 if west else 0.0
+	var pos := Vector3(wall_x + (1.0 if west else -1.0) * 0.30, y, z)
+	_place(g, "sink", pos, rot, Vector3.ONE * 0.95).name = "Sink%d" % idx
+	_box_collider(g, "SinkCol%d" % idx, pos, Basis(Vector3.UP, deg_to_rad(rot)), [[Vector3(0.02, 0.45, 0), Vector3(0.5, 0.9, 0.6)]])
 
 
 ## 实例化 KIT 里的模型（世界坐标、绕 Y 旋转、缩放）

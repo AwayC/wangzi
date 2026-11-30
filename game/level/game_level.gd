@@ -1,6 +1,6 @@
 class_name GameLevel
 extends Node3D
-## 关卡根节点（LV-01）：校园底图 Campus + 各分区场景 Areas/*，并在出生点生成两名玩家；按门位标记生成可开关的门（Doors/*），给家具里的抽屉生成交互（Drawers/*）。
+## 关卡根节点（LV-01）：校园底图 Campus + 各分区场景 Areas/*，并在出生点生成两名玩家；按门位标记生成可开关的门（Doors/*），给家具里的抽屉、厕所隔间门等模型自带的活动部件生成交互（Drawers/*、HingedParts/*）。
 ##
 ## 联机流程同联机沙盒：房主通过 Net.start_scene 拉起，两端就绪后由房主在各自角色的出生点生成玩家；
 ## 单机直接打开时只生成王子。分区场景的约定见 LevelArea。
@@ -11,6 +11,7 @@ signal players_spawned
 var players: Node3D
 var doors: Array[Door] = []
 var drawers: Array[Drawer] = []
+var hinged: Array[HingedPart] = []
 var _spawner: MultiplayerSpawner
 var _hint: Label
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	doors = DoorBuilder.build_all(self)
 	drawers = Drawer.build_all(self)
+	hinged = HingedPart.build_all(self)
 	if Net.is_online():
 		if Net.is_host():
 			Net.scene_all_ready.connect(_on_all_ready)

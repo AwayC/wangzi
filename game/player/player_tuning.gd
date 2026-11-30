@@ -15,6 +15,8 @@ extends Def
 @export_range(0.0, 1.0) var air_control := 0.3
 ## 重力加速度
 @export var gravity := 12.0
+## 能直接迈上去的最大台阶高度（米）
+@export var step_height := 0.32
 
 @export_group("动作")
 ## 能否蹲下（待定设计 DS-06）

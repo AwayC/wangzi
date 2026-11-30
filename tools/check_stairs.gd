@@ -1,5 +1,6 @@
 extends SceneTree
-## 楼梯可走性检查：让玩家沿路线从 1F 走楼梯上到 2F（部分路线一直到顶层 3F），检查最后的高度。重建校园（build_campus_v4.py）后跑一遍。
+## 楼梯可走性检查：让玩家沿路线从 1F 走楼梯上到 2F（部分路线一直到顶层 3F），检查最后的高度；
+## 另有"台阶"路线：从室外地面走进各楼入口（台基比地面高，靠玩家自动迈台阶）。重建校园（build_campus_v4.py）后跑一遍。
 ## 用法: $G --headless --path . --script res://tools/check_stairs.gd
 ## 路线坐标由 tools/blender/campus_arch.py 的 build_stair_flights / build_stair_flights_x 参数算出。
 
@@ -20,6 +21,16 @@ const ROUTES := {
 		Vector2(158.9, 58.3), Vector2(162.85, 58.3), Vector2(162.85, 56.4), Vector2(158.9, 56.4)],
 }
 
+## 室外 → 楼里（台基 / 台阶）：名字 → [路点..., 终点应有的高度]
+const ENTRANCES := {
+	"高三楼西口": [Vector2(105.5, 62.5), Vector2(110.0, 62.5), 0.25],
+	"萃华楼南口": [Vector2(39.8, 38.0), Vector2(39.8, 33.0), 0.25],
+	"食堂西门": [Vector2(140.0, 25.1), Vector2(145.0, 25.1), 0.25],
+	"食堂南门": [Vector2(157.9, 42.0), Vector2(157.9, 37.0), 0.25],
+	"小卖部": [Vector2(151.0, 10.5), Vector2(151.0, 6.0), 0.22],
+	"宿舍门厅（西侧卷帘门口）": [Vector2(116.5, 17.5), Vector2(121.5, 17.5), 0.25],
+}
+
 
 func _init() -> void:
 	call_deferred("_run")
@@ -32,10 +43,18 @@ func _run() -> void:
 	await create_timer(0.5).timeout
 	var p = level.get_node("Players").get_child(0)
 	var fails := 0
-	for route_name in ROUTES:
-		var pts: Array = ROUTES[route_name]
+	# 门都打开，免得挡路
+	for d in level.get("doors"):
+		d.set_open(true)
+	for i in 30:
+		await physics_frame
+	var routes := ROUTES.duplicate()
+	for k in ENTRANCES:
+		routes[k] = ENTRANCES[k].slice(0, ENTRANCES[k].size() - 1)
+	for route_name in routes:
+		var pts: Array = routes[route_name]
 		p.velocity = Vector3.ZERO
-		p.global_position = Vector3(pts[0].x, 0.3, pts[0].y)
+		p.global_position = Vector3(pts[0].x, 0.05 if ENTRANCES.has(route_name) else 0.3, pts[0].y)
 		await physics_frame
 		var ok := true
 		for i in range(1, pts.size()):
@@ -56,12 +75,12 @@ func _run() -> void:
 				break
 		p.scripted_move = Vector2.ZERO
 		var y: float = p.global_position.y
-		var want := FLOOR3_Y if String(route_name).ends_with("3F") else FLOOR2_Y
+		var want: float = ENTRANCES[route_name][-1] if ENTRANCES.has(route_name) else (FLOOR3_Y if String(route_name).ends_with("3F") else FLOOR2_Y)
 		if ok and absf(y - want) > 0.15:
 			ok = false
 			print("  %s：走完路线但高度 %.2f，应为 %.2f" % [route_name, y, want])
 		print("%s %s（终点 %s）" % ["OK " if ok else "ERR", route_name, p.global_position.snapped(Vector3.ONE * 0.01)])
 		if not ok:
 			fails += 1
-	print("RESULT stairs=%d failed=%d" % [ROUTES.size(), fails])
+	print("RESULT routes=%d failed=%d" % [routes.size(), fails])
 	quit(1 if fails > 0 else 0)
