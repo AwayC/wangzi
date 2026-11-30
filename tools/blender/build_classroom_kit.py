@@ -15,7 +15,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit_lib as K  # noqa: E402
+import kit_lib as K
+from mathutils import Vector  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PROPS = os.path.join(ROOT, 'assets', 'props', 'classroom')
@@ -80,16 +81,28 @@ def chair_student():
 
 @asset(PROPS)
 def podium():
-    """讲台：深色木柜身 + 浅色台面与正面装饰板，背面一个抽屉。"""
+    """讲台：深色木柜身 + 浅色台面与正面装饰板，背面（老师一侧，-Y）一个抽屉。
+    抽屉是独立子物体 podium_drawer，枢轴在面板中心，游戏里沿 -Y（Godot 本地 +Z）拉出；柜身在抽屉处掏空。"""
     b = K.Part('podium')
     b.box((1.12, 0.57, 0.06), (0, 0, 0.03), 'steel_dark', 0.006)
-    b.box((1.10, 0.55, 0.90), (0, 0, 0.51), 'wood_dark', 0.008)
+    # 柜身 x ±0.55，y ±0.275，z 0.06 .. 0.96；抽屉洞 x ±0.25，z 0.75 .. 0.89，深到 y = 0.03
+    b.box((1.10, 0.55, 0.69), (0, 0, 0.405), 'wood_dark', 0.008)
+    b.box((1.10, 0.55, 0.07), (0, 0, 0.925), 'wood_dark', 0.004)
+    for sx in (-0.40, 0.40):
+        b.box((0.30, 0.55, 0.14), (sx, 0, 0.82), 'wood_dark', 0.004)
+    b.box((0.50, 0.245, 0.14), (0, 0.1525, 0.82), 'wood_dark', 0.004)
     b.box((1.20, 0.64, 0.04), (0, 0, 0.98), 'wood_desk', 0.008)
     b.box((0.86, 0.012, 0.56), (0, 0.278, 0.52), 'wood_desk', 0.004)
     b.box((0.70, 0.016, 0.03), (0, 0.282, 0.86), 'trim', 0.003)
-    b.box((0.48, 0.012, 0.13), (0, -0.278, 0.82), 'wood_desk', 0.004)
-    b.box((0.14, 0.020, 0.018), (0, -0.290, 0.82), 'steel_light', 0.004)
-    return [b, K.collider('podium', (1.20, 0.64, 1.0), (0, 0, 0.5))]
+    d = K.Part('podium_drawer', origin=(0, -0.282, 0.82), parent=b)
+    d.bake_offset = Vector((0, -0.30, 0))  # 烘焙时拉开
+    d.box((0.48, 0.014, 0.125), (0, -0.282, 0.82), 'wood_desk', 0.004)
+    d.box((0.14, 0.020, 0.018), (0, -0.296, 0.82), 'steel_light', 0.004)
+    d.box((0.46, 0.28, 0.01), (0, -0.135, 0.765), 'wood_dark', 0.002)
+    for sx in (-0.225, 0.225):
+        d.box((0.01, 0.28, 0.09), (sx, -0.135, 0.81), 'wood_dark', 0.002)
+    d.box((0.46, 0.01, 0.09), (0, 0.0, 0.81), 'wood_dark', 0.002)
+    return [b, d, K.collider('podium', (1.20, 0.64, 1.0), (0, 0, 0.5))]
 
 
 @asset(PROPS)
@@ -363,15 +376,32 @@ def computer_desk():
 
 @asset(OFFICE)
 def office_desk():
-    """办公桌：1.4 × 0.7，右侧三抽屉柜，桌上一台显示器、一摞作业本、笔筒。人坐在 -Y 一侧。"""
+    """办公桌：1.4 × 0.7，右侧三抽屉柜，桌上一台显示器、一摞作业本、笔筒。人坐在 -Y 一侧。
+    三个抽屉是独立子物体 office_desk_drawer1~3（1 在最上），枢轴在抽屉面板中心，游戏里沿 -Y（Godot 本地 +Z）拉出。
+    抽屉柜做成空心（侧板、背板、底板、隔板），拉开后能看到柜里的空间；最上面的抽屉顶边离桌面底 1.5 cm，不穿模。"""
     b = K.Part('office_desk')
     b.box((1.40, 0.70, 0.03), (0, 0, 0.745), 'wood_dark', 0.006)
     b.box((0.03, 0.66, 0.73), (-0.685, 0, 0.365), 'wood_dark', 0.004)
-    b.box((0.42, 0.66, 0.73), (0.48, 0, 0.365), 'wood_dark', 0.004)
+    # 空心抽屉柜：x 0.27 .. 0.69，y -0.33 .. 0.33，z 0 .. 0.73
+    for sx in (0.28, 0.68):
+        b.box((0.02, 0.66, 0.73), (sx, 0, 0.365), 'wood_dark', 0.004)
+    b.box((0.40, 0.02, 0.73), (0.48, 0.32, 0.365), 'wood_dark', 0.004)
+    b.box((0.40, 0.64, 0.045), (0.48, 0.0, 0.0225), 'wood_dark', 0.004)
+    parts = [b]
+    h, gap, z0 = 0.205, 0.025, 0.05
     for k in range(3):
-        z = 0.14 + k * 0.23
-        b.box((0.38, 0.01, 0.20), (0.48, -0.335, z + 0.07), 'wood_desk', 0.004)
-        b.box((0.10, 0.02, 0.015), (0.48, -0.345, z + 0.13), 'alu', 0.003)
+        zc = z0 + k * (h + gap) + h / 2           # k = 0 最下面
+        if k > 0:
+            b.box((0.38, 0.62, 0.012), (0.48, 0.005, zc - h / 2 - gap / 2), 'wood_dark', 0.002)
+        d = K.Part('office_desk_drawer%d' % (3 - k), origin=(0.48, -0.337, zc), parent=b)
+        d.bake_offset = Vector((0, -0.42, 0))  # 烘焙时拉开
+        d.box((0.38, 0.016, h), (0.48, -0.337, zc), 'wood_desk', 0.004)
+        d.box((0.10, 0.02, 0.015), (0.48, -0.352, zc + h * 0.28), 'alu', 0.003)
+        d.box((0.34, 0.54, 0.01), (0.48, -0.06, zc - h / 2 + 0.02), 'wood_dark', 0.002)
+        for sx in (0.48 - 0.165, 0.48 + 0.165):
+            d.box((0.01, 0.54, h - 0.05), (sx, -0.06, zc - 0.005), 'wood_dark', 0.002)
+        d.box((0.34, 0.01, h - 0.05), (0.48, 0.205, zc - 0.005), 'wood_dark', 0.002)
+        parts.append(d)
     b.box((1.0, 0.012, 0.45), (-0.2, 0.33, 0.48), 'wood_dark', 0.003)
     b.box((0.45, 0.03, 0.28), (-0.25, 0.22, 1.02), 'black', 0.008)
     b.box((0.42, 0.004, 0.25), (-0.25, 0.203, 1.02), 'screen', 0)
@@ -380,7 +410,7 @@ def office_desk():
     for k, col in enumerate(('book_white', 'book_blue', 'book_white', 'book_red', 'book_white')):
         b.box((0.21, 0.29, 0.012), (0.40 + (k % 2) * 0.01, -0.05, 0.766 + k * 0.013), col, 0.002)
     b.cyl(0.04, (0.62, 0.20, 0.76), (0.62, 0.20, 0.87), 'black', 12)
-    return [b, K.collider('office_desk', (1.40, 0.70, 0.76), (0, 0, 0.38))]
+    return parts + [K.collider('office_desk', (1.40, 0.70, 0.76), (0, 0, 0.38))]
 
 
 @asset(DORM)
@@ -438,9 +468,10 @@ def reading_sofa():
         for sy in (-0.28, 0.28):
             b.cyl(0.028, (sx, sy, 0.0), (sx, sy, 0.11), 'wood_dark', 10)
     # 底座框架与左右宽扶手
-    b.box((1.44, 0.72, 0.14), (0, 0, 0.18), 'blanket_blue', 0.02)
-    for sx in (-0.64, 0.64):
-        b.box((0.16, 0.72, 0.48), (sx, 0, 0.38), 'blanket_blue', 0.03)
+    b.box((1.40, 0.70, 0.14), (0, 0, 0.18), 'blanket_blue', 0.02)
+    # 扶手比底座宽 / 深出 1~2 cm：外侧面不能和底座的面重合，否则侧面会闪烁（z-fighting）
+    for sx in (-0.645, 0.645):
+        b.box((0.17, 0.74, 0.48), (sx, 0, 0.38), 'blanket_blue', 0.03)
     # 两块厚实浅色坐垫
     for sx in (-0.28, 0.28):
         b.box((0.55, 0.58, 0.14), (sx, 0.05, 0.32), 'mattress', 0.03)

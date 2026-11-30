@@ -1,4 +1,26 @@
 {
+ "library": [
+  {
+   "pos": [
+    64.26,
+    0.45,
+    89.75
+   ],
+   "type": "guard_room",
+   "facing": "east",
+   "lock": ""
+  },
+  {
+   "pos": [
+    89.74,
+    0.45,
+    89.75
+   ],
+   "type": "guard_room",
+   "facing": "west",
+   "lock": ""
+  }
+ ],
  "gaosan": [
   {
    "pos": [
@@ -72,6 +94,16 @@
   },
   {
    "pos": [
+    134.7,
+    0.25,
+    56.8
+   ],
+   "type": "stair_room",
+   "facing": "south",
+   "lock": ""
+  },
+  {
+   "pos": [
     138.95,
     0.25,
     56.8
@@ -112,6 +144,16 @@
   },
   {
    "pos": [
+    157.05,
+    0.25,
+    56.8
+   ],
+   "type": "toilet",
+   "facing": "south",
+   "lock": ""
+  },
+  {
+   "pos": [
     113.95,
     3.65,
     61.2
@@ -137,6 +179,16 @@
     61.2
    ],
    "type": "classroom",
+   "facing": "south",
+   "lock": ""
+  },
+  {
+   "pos": [
+    134.7,
+    3.65,
+    56.8
+   ],
+   "type": "stair_room",
    "facing": "south",
    "lock": ""
   },
@@ -182,6 +234,16 @@
   },
   {
    "pos": [
+    157.05,
+    3.65,
+    56.8
+   ],
+   "type": "toilet",
+   "facing": "south",
+   "lock": ""
+  },
+  {
+   "pos": [
     113.95,
     7.05,
     61.2
@@ -207,6 +269,16 @@
     61.2
    ],
    "type": "classroom",
+   "facing": "south",
+   "lock": ""
+  },
+  {
+   "pos": [
+    134.7,
+    7.05,
+    56.8
+   ],
+   "type": "stair_room",
    "facing": "south",
    "lock": ""
   },
@@ -243,6 +315,16 @@
   {
    "pos": [
     155.15,
+    7.05,
+    56.8
+   ],
+   "type": "toilet",
+   "facing": "south",
+   "lock": ""
+  },
+  {
+   "pos": [
+    157.05,
     7.05,
     56.8
    ],
@@ -622,28 +704,6 @@
    ],
    "type": "shop",
    "facing": "south",
-   "lock": ""
-  }
- ],
- "library": [
-  {
-   "pos": [
-    64.26,
-    0.45,
-    89.75
-   ],
-   "type": "guard_room",
-   "facing": "east",
-   "lock": ""
-  },
-  {
-   "pos": [
-    89.74,
-    0.45,
-    89.75
-   ],
-   "type": "guard_room",
-   "facing": "west",
    "lock": ""
   }
  ]

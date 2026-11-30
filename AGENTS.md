@@ -41,6 +41,7 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 | `game/flow/` | `Flow` 业务流程入口（启动参数、主菜单、联机开局） |
 | `game/actors/student/` | 学生角色：`StudentModel`（外观 + 动画状态树）、`StudentRig`（骨架换算、头发修正）、`StudentLook` 外观配置、手脚跟随 / 眨眼的骨骼修改器 |
 | `game/player/` | `PlayerController` 玩家控制（第一 / 第三人称、走跑蹲跳、联机同步）、`PlayerTuning` 参数配置 |
+| `game/world/` | 世界里的可交互物：`Toggleable`（可开关物件基类，房主权威 + 联机同步）、`Door` / `DoorBuilder`（门）、`Drawer`（抽屉） |
 | `game/level/` | 关卡：`GameLevel`（总关卡根节点，生成玩家）、`LevelArea`（分区场景根节点）、`SpawnPoint` 出生点 |
 | `game/dev/` | 联机沙盒（原型 PT-01）的灯、学生动画展示 |
 | `ui/panels/common/` | 通用面板：Toast / Confirm / Loading |
@@ -64,7 +65,7 @@ tools/test.sh
 tools/test.sh ui
 # 本机双开联机：左窗口建房（王子）、右窗口加入（小赤佬），到齐后自动进联机沙盒；后面可加游戏参数
 tools/dual.sh
-# 联机冒烟测试（headless，不开窗口）：检查两端玩家、灯状态、位置同步
+# 联机冒烟测试（headless，不开窗口）：检查两端玩家、灯状态、位置同步；第二阶段进 demo 关卡检查门的开关与天文社钥匙规则
 tools/net_smoke.sh
 # 新增 / 移动 / 删除资源后重新生成资源清单
 $G --headless --path . --script res://tools/build_manifest.gd
@@ -82,6 +83,8 @@ $G --path . --script res://tools/screenshot_scene.gd -- res://scenes/dev/kit_cla
 $G --headless --path . --import && $G --headless --path . --script res://tools/build_campus.gd
 $G --headless --path . --script res://tools/build_manifest.gd
 python3 -I tools/map/render_floor_sections.py
+# 重建校园后检查楼梯能不能走上去（玩家沿路线从 1F 走到 2F）
+$G --headless --path . --script res://tools/check_stairs.gd
 $G --path . --script res://tools/screenshot_scene.gd -- res://scenes/levels/campus.tscn /绝对路径/out.png 1600 1000 OverviewCamera
 # demo 关卡：本机双开直接进关卡；新增分区后生成分区场景初稿（已存在的不覆盖）
 tools/dual.sh --level=scenes/levels/demo/demo_level
@@ -116,6 +119,10 @@ Blender 建模约定（`tools/blender/kit_lib.py`）：
 - **联机**：`Net.host()` / `join(地址)` / `leave()`；房主 = 玩家 1 = 王子，客户端 = 玩家 2 = 小赤佬；`Net.start_scene(地址)` 两端一起切场景，场景 `_ready` 里 `Net.report_scene_ready(地址)`，房主收到 `scene_all_ready` 后再生成联机对象。世界状态只在房主端改：客户端 `rpc_id(1, ...)` 请求，房主改完广播（写法参考 `game/dev/sandbox_lamp.gd`）。传输目前是 ENet 直连，正式方式见待定设计 DS-01。
 - **学生角色**：外观配置 `data/defs/student_looks/*.tres`（身体 / 衣服 / 头发各 1~4），模型来自素材库 `library/models/unit/player/model_student`（本身没有动画）。`StudentModel` 设 `speed` / `stance`（站 / 蹲 / 坐 / 空中）/ `typing` 驱动动画，`play_action(&"interact" | &"wave")` 播上半身动作，`jump()`。动画库 `assets/characters/student/student_anims.tres` 由 `tools/build_student_anims.gd` 生成，不要手改。手脚骨骼原本靠 IK，由 `LimbFollowModifier` 跟随前臂 / 小腿；眼皮由 `FaceModifier` 打开和眨眼。注意 Godot 4.7 的骨骼修改器结果只在修改阶段有效，读最终姿势要在 `modification_processed` 信号里读。
 - **玩家**：`PlayerController`（CharacterBody3D），参数在 `data/defs/player_tuning/default.tres`；角色外观按 `ROLE_LOOKS`（王子 = 眼镜男生，小赤佬 = 碎发男生）。第一人称能看到自己的身体：`StudentModel.set_first_person(true)` 显示一份删掉头部三角形的身体网格（原网格只投影子），相机水平位置跟着头骨骼走并放在脸的位置（`first_person_forward` 等参数）。按键：WASD、Shift 跑、C / Ctrl 蹲、空格跳、E 交互（发 `interacted` 信号）、G 挥手、V 切第一 / 第三人称。坐下用电脑调 `sit_down(typing)` / `stand_up()`。
+- **交互（PL-02 雏形）**：玩家准星（相机正前方 2.4 m 射线，含 Area）对准 `interactable` 组的节点时显示提示，按 E 调用它的 `interact(player)`；可交互物实现 `interact_prompt(player) -> String` 和 `interact(player)`，结果按房主权威自己处理（参考 `Door`）。
+- **门**：`GameLevel` 加载时由 `DoorBuilder` 按校园底图的门位标记（`doors` 组，meta：type / facing / lock）往两侧、上方打射线量门洞，生成 `Door`（宽门洞做双开，两侧没墙的通道、卷帘门、小机房铁门不做）。门朝房间里开；开局开着的类型见 `Door.DEFAULT_OPEN`。锁：`key_astronomy` 只有小赤佬能开，`key_small_lab` 锁死，宵禁由时间系统调 `set_locked(true)`。建模里不再建静态门扇，只留门框。
+- **可开关物件**：继承 `Toggleable`，覆盖 `can_open(role)`、`interact_prompt(player)`、`_apply_state(open, animate)`；交互、房主判定、RPC 广播都在基类。两端节点路径要一致（按同样顺序、同样名字生成）。
+- **抽屉**：家具模型里名字带 `_drawer` 的子物体就是抽屉（Blender 里做成独立子物体，枢轴在面板中心，往 Blender -Y = Godot 本地 +Z 拉出；`Part.bake_offset` 让它烘焙时摆在拉开的位置，内部才不会烘成全黑）。`GameLevel` 加载时 `Drawer.build_all` 自动给全部抽屉加交互。
 - **调试**：`DebugDraw.line / circle / sphere / sector / text_3d / screen`（F3 开关，`--debug-draw` 默认开）；`Console`（`` ` `` 键打开）内置 help / clock / scale / pause / resume / skip / draw / net，系统用 `Console.register(名字, 回调, 说明)` 加命令。
 - **调试参数**：`-- --debug`（DEBUG 日志）、`--quiet`、`--time-scale=40`、`--debug-draw`、`--host`、`--join[=地址]`、`--port=7777`、`--level=场景地址`、`--exit-after=秒`、`--smoke`（联机冒烟）；业务参数用 `DebugArgs.get_*` 读取。
 
@@ -131,6 +138,8 @@ Blender 建模约定（`tools/blender/kit_lib.py`）：
 - `class_name` 不要和 Godot 自带类重名（如 `Noise` 是噪声纹理的基类，噪声规则因此叫 `NoiseRule`）；脚本里成员变量也不要和要覆盖的回调同名（如 `_input`）。
 - 测试函数里出现脚本运行错误时，函数会中断但不记断言失败；`tools/test.sh` 遇到 `SCRIPT ERROR` 也会判失败。
 - 生成场景的脚本必须给每个子节点设 `owner`，否则不会被保存。
+- **Blender 建模的双面片不要用"同一组顶点反向再加一次"**：`MeshAcc.build` 会合并 0.5 mm 内的顶点，Blender 再把顶点相同的两个面当成重复面删掉一个，结果只剩一面（楼梯斜坡碰撞因此只剩朝下的面，人走不上去）。用 `campus_arch.poly2`（反面沿法线挪开几毫米）。
+- **共面闪烁**：校园建模导出前会自动处理"朝向相同、完全共面、互相重叠、材质不同"的面（`campus_arch.fix_coplanar`，小面保留、大面缩进 4 mm）。家具套件没有这道处理，拼盒子时外表面不要和别的盒子的面重合（例如沙发扶手要比底座宽出一点）。
 - **多人编辑关卡只改自己的分区场景**（`scenes/levels/demo/areas/<id>.tscn`）：`.tscn` 两人同时改基本无法合并，`campus.tscn` 更是每次重新生成。
 - `class_name` 别叫 `Level`：`Log` 里有同名枚举 `Log.Level`，会编译失败（关卡根节点因此叫 `GameLevel`）。
 - 缓存面板（`cache: true`）跨测试保留，测试里按增量断言。

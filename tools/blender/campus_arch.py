@@ -25,6 +25,102 @@ if 'sign_darkgreen' not in L._MDEF:
     L._MDEF['sign_darkgreen'] = (None, 1, (0.06, 0.20, 0.11), 0.38, 0.15, 'solid')
 
 
+# ================================================================ 共面闪烁（z-fighting）自动处理
+
+# 两个面完全共面、朝向相同、互相重叠且材质不同时会闪烁。面积差不多时按这个优先级保留（越靠前越优先露出来）
+_COPLANAR_PRIORITY = ['sign_graywhite', 'sign_darkgreen', 'floor', 'paving_light', 'plaza', 'paving', 'roof',
+                      'ceiling_white', 'dado_blue', 'plaster', 'facade', 'wood', 'frame', 'metal', 'metal_dark',
+                      'stone', 'concrete', 'glass', 'glass_blue']
+COPLANAR_SHIFT = 0.004  # 输掉的面往自己背面缩进的距离（米）
+
+
+def _mat_rank(name):
+    key = name[2:] if name.startswith('M_') else name
+    return _COPLANAR_PRIORITY.index(key) if key in _COPLANAR_PRIORITY else len(_COPLANAR_PRIORITY) // 2
+
+
+def fix_coplanar(acc, shift=COPLANAR_SHIFT):
+    """导出前处理共面闪烁：找出朝向相同、完全共面（< 1.5 mm）、互相重叠且材质不同的轴对齐面，
+    面积小的那个（贴在大面上的墙顶、窗台、标牌等具体构件）保留，面积相近时按 _COPLANAR_PRIORITY 保留；
+    另一个沿自己的法线反方向缩进 shift。MeshAcc 在 build 合并顶点之前每个面都有独立顶点，所以只动它自己。
+    返回被缩进的面数。"""
+    import collections
+    verts = acc.verts
+    groups = collections.defaultdict(list)
+    for fi, face in enumerate(acc.faces):
+        if len(face) < 3:
+            continue
+        a, b, c = verts[face[0]], verts[face[1]], verts[face[2]]
+        nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1])
+        ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
+        nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        n = (nx, ny, nz)
+        ln = math.sqrt(nx * nx + ny * ny + nz * nz)
+        if ln < 1e-12:
+            continue
+        ax = max(range(3), key=lambda i: abs(n[i]))
+        if abs(n[ax]) / ln < 0.999:
+            continue
+        o = [i for i in range(3) if i != ax]
+        pts = [verts[i] for i in face]
+        lo = (min(p[o[0]] for p in pts), min(p[o[1]] for p in pts))
+        hi = (max(p[o[0]] for p in pts), max(p[o[1]] for p in pts))
+        area = (hi[0] - lo[0]) * (hi[1] - lo[1])
+        sign = 1 if n[ax] > 0 else -1
+        groups[(ax, sign)].append((a[ax], lo, hi, area, fi))
+    losers = {}
+    for (ax, sign), fs in groups.items():
+        fs.sort(key=lambda f: f[0])
+        for i in range(len(fs)):
+            pa, loa, hia, ara, fa = fs[i]
+            ma = acc.mat_idx[fa]
+            for j in range(i + 1, len(fs)):
+                pb, lob, hib, arb, fb = fs[j]
+                if pb - pa > 0.0015:
+                    break
+                if acc.mat_idx[fb] == ma:
+                    continue
+                if min(hia[0], hib[0]) - max(loa[0], lob[0]) <= 0.005:
+                    continue
+                if min(hia[1], hib[1]) - max(loa[1], lob[1]) <= 0.005:
+                    continue
+                if abs(ara - arb) > 0.1 * max(ara, arb):
+                    lose = fa if ara > arb else fb
+                else:
+                    ra = _mat_rank(acc.mats[ma].name)
+                    rb = _mat_rank(acc.mats[acc.mat_idx[fb]].name)
+                    lose = fa if ra > rb else fb
+                losers[lose] = (ax, sign)
+    for fi, (ax, sign) in losers.items():
+        for vi in acc.faces[fi]:
+            v = list(verts[vi])
+            v[ax] -= sign * shift
+            verts[vi] = tuple(v)
+    return len(losers)
+
+
+_orig_build = L.MeshAcc.build
+
+
+def _build_with_fix(self, name, coll, smooth=False):
+    # 只处理外观网格；碰撞网格（-colonly）不动
+    if not name.endswith('-colonly') and self.faces:
+        # 一个面可能同时和几个面重叠，两边都在别的配对里输掉、一起缩进后又共面，所以反复处理到没有冲突为止
+        total, passes = 0, 0
+        while passes < 6:
+            n = fix_coplanar(self)
+            passes += 1
+            total += n
+            if n == 0:
+                break
+        if total:
+            print('共面处理 %-16s 缩进 %d 个面（%d 轮）' % (name, total, passes))
+    return _orig_build(self, name, coll, smooth)
+
+
+L.MeshAcc.build = _build_with_fix
+
+
 def P(x, y, z):
     return L.to_bl(x, y + Y0, z)
 
@@ -43,6 +139,39 @@ def obox(acc, cx, cz, length, width, y0, y1, ang, m):
 
 def poly(acc, pts_xyz, m):
     acc.poly([P(x, y, z) for x, y, z in pts_xyz], m)
+
+
+def poly2(acc, pts_xyz, m, d=0.003, m_back=None):
+    """双面多边形：正面 + 沿法线往后挪 d 米的反面。
+    不能直接用同一组顶点反向再加一次：MeshAcc.build 会合并 0.5 mm 内的重复顶点，Blender 随后把
+    顶点相同的两个面当成重复面删掉一个，结果只剩一面（楼梯斜坡碰撞因此只剩朝下的一面，人走不上去）。"""
+    (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = pts_xyz[0], pts_xyz[1], pts_xyz[2]
+    ax, ay, az = x1 - x0, y1 - y0, z1 - z0
+    bx, by, bz = x2 - x0, y2 - y0, z2 - z0
+    nx, ny, nz = ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx
+    ln = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
+    ox, oy, oz = -nx / ln * d, -ny / ln * d, -nz / ln * d
+    poly(acc, pts_xyz, m)
+    poly(acc, [(x + ox, y + oy, z + oz) for x, y, z in reversed(pts_xyz)], m if m_back is None else m_back)
+
+
+def rail_bar(acc, a, b, side_axis, half_w, half_h, m, ext=0.04):
+    """斜向实心扶手方管：从 a 到 b（游戏坐标），侧向沿 side_axis（'x' 或 'z'）宽 2*half_w，竖直方向高 2*half_h。
+    两端各沿走向多伸出 ext，插进转弯处的横栏里，不留缝。各面用 poly2，不依赖顶点绕序。"""
+    dx, dy, dz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    ln = math.sqrt(dx * dx + dy * dy + dz * dz) or 1.0
+    ux, uy, uz = dx / ln, dy / ln, dz / ln
+    a = (a[0] - ux * ext, a[1] - uy * ext, a[2] - uz * ext)
+    b = (b[0] + ux * ext, b[1] + uy * ext, b[2] + uz * ext)
+    sx, sz = (half_w, 0.0) if side_axis == 'x' else (0.0, half_w)
+
+    def c(p, s1, s2):
+        return (p[0] + s1 * sx, p[1] + s2 * half_h, p[2] + s1 * sz)
+    a00, a10, a11, a01 = c(a, -1, -1), c(a, 1, -1), c(a, 1, 1), c(a, -1, 1)
+    b00, b10, b11, b01 = c(b, -1, -1), c(b, 1, -1), c(b, 1, 1), c(b, -1, 1)
+    for q in ([a01, a11, b11, b01], [a00, b00, b10, a10], [a00, a01, b01, b00], [a10, b10, b11, a11],
+              [a00, a10, a11, a01], [b00, b01, b11, b10]):
+        poly2(acc, q, m, 0.002)
 
 
 def slab_with_ceiling(acc, col, x0, z0, x1, z1, y_bot, y_top, top_mat_key='floor', side_mat_key='concrete', add_col=True):
@@ -149,11 +278,9 @@ def dome(acc, cx, cz, r, y_base, h, m, seg=32, rings=12):
             p11 = (cx + r1 * math.cos(a1), yy1, cz + r1 * math.sin(a1))
             p01 = (cx + r1 * math.cos(a0), yy1, cz + r1 * math.sin(a0))
             if ri == rings - 1:
-                poly(acc, [p00, p10, (cx, y_base + h, cz)], m)
-                poly(acc, [(cx, y_base + h, cz), p10, p00], m_in)
+                poly2(acc, [p00, p10, (cx, y_base + h, cz)], m, 0.003, m_back=m_in)
             else:
-                poly(acc, [p00, p10, p11, p01], m)
-                poly(acc, [p01, p11, p10, p00], m_in)
+                poly2(acc, [p00, p10, p11, p01], m, 0.003, m_back=m_in)
 
 
 # ================================================================ 建筑墙体、门窗、墙裙
@@ -205,13 +332,8 @@ def _door_frame_x(acc, ox0, ox1, oy0, oy1, z0, z1, kind='door'):
     box(acc, ox0, oy0, z0 - 0.015, ox0 + 0.06, oy1, z1 + 0.015, frame)
     box(acc, ox1 - 0.06, oy0, z0 - 0.015, ox1, oy1, z1 + 0.015, frame)
     box(acc, ox0, oy1 - 0.06, z0 - 0.015, ox1, oy1, z1 + 0.015, frame)
-    if kind == 'door_leaf_open':
-        # 向室内微开的木门扇（带后门观察小玻璃窗），不挡走道且房间视觉完整
-        w = min(0.92, (ox1 - ox0) - 0.12)
-        zc = (z0 + z1) / 2
-        box(acc, ox0 + 0.06, oy0 + 0.02, zc - w, ox0 + 0.11, oy1 - 0.07, zc, wood)
-        box(acc, ox0 + 0.055, oy0 + 1.25, zc - w * 0.68, ox0 + 0.115, oy0 + 1.85, zc - w * 0.28, L.mat('glass'))
-    elif kind == 'stair_gate':
+    # 'door_leaf_open'：原来这里建一扇微开的静态木门扇；现在门扇由游戏里的 Door 节点生成（可开关、带碰撞），这里只留门框
+    if kind == 'stair_gate':
         # 23:00 楼梯口铁格栅门框（平时向侧壁敞开贴靠）
         box(acc, ox0 + 0.06, oy0 + 0.05, z0 - 0.02, ox0 + 0.12, oy1 - 0.06, z1 + 0.02, dark)
 
@@ -430,34 +552,34 @@ def build_stair_flights(acc, col, x0, x1, z_entry, z_far, y_base, n_floors, floo
                 p_b1 = (sx1, ya - d_soffit, za)
                 p_t1 = (sx1, yb - d_soffit, zb)
                 p_t0 = (sx0, yb - d_soffit, zb)
-                poly(acc, [p_b0, p_b1, p_t1, p_t0], m_ceil)
-                poly(acc, [p_t0, p_t1, p_b1, p_b0], m_ceil)
+                poly2(acc, [p_b0, p_b1, p_t1, p_t0], m_ceil, 0.003)
                 # 两侧斜挡板闭合三角形缝隙
                 for xx in (sx0, sx1):
-                    poly(acc, [(xx, ya, za), (xx, yb, zb), (xx, yb - d_soffit, zb), (xx, ya - d_soffit, za)], m_side)
-                    poly(acc, [(xx, ya - d_soffit, za), (xx, yb - d_soffit, zb), (xx, yb, zb), (xx, ya, za)], m_side)
+                    poly2(acc, [(xx, ya, za), (xx, yb, zb), (xx, yb - d_soffit, zb), (xx, ya - d_soffit, za)], m_side, 0.003)
                 # 平滑斜坡碰撞
                 if col is not None:
                     c0 = (sx0, ya, za)
                     c1 = (sx1, ya, za)
                     c2 = (sx1, yb, zb)
                     c3 = (sx0, yb, zb)
-                    poly(col, [c0, c1, c2, c3], cm)
-                    poly(col, [c3, c2, c1, c0], cm)
+                    poly2(col, [c0, c1, c2, c3], cm, 0.03)
                 # 临井道侧斜向金属扶手 + 栏杆立柱
                 rx = sx1 - 0.03 if sx0 == ax0 else sx0 + 0.03
-                poly(acc, [(rx, ya + 0.90, za), (rx, yb + 0.90, zb), (rx, yb + 0.96, zb), (rx, ya + 0.96, za)], m_rail)
-                poly(acc, [(rx, ya + 0.96, za), (rx, yb + 0.96, zb), (rx, yb + 0.90, zb), (rx, ya + 0.90, za)], m_rail)
-                for k in (1, 4, 8):
+                rail_bar(acc, (rx, ya + 0.925, za), (rx, yb + 0.925, zb), 'x', 0.025, 0.025, m_rail)
+                for k in (0, 3, 6, 9):  # 两端各一根立柱，扶手头尾不悬空
                     tk = k / steps
                     zk = za + (zb - za) * tk
                     yk = ya + (yb - ya) * tk
                     box(acc, rx - 0.02, yk, zk - 0.02, rx + 0.02, yk + 0.92, zk + 0.02, m_rail)
             # 半层休息平台井道横栏杆
             railing_x(acc, None, ax1 - 0.04, bx0 + 0.04, z_l2, ym, h=0.95, glass_panel=False)
+            # 本层楼梯口：上一层上来的第二跑扶手和往上走的第一跑扶手在这里转弯，用横栏接上
+            if fl > 0:
+                railing_x(acc, None, ax1 - 0.04, bx0 + 0.04, z_l1, yf, h=0.95, glass_panel=False)
         else:
             # 顶层没有继续向上的第一跑，在西半开口边（z_l1）加护栏防跌落！
-            railing_x(acc, col, ax0, xm + 0.04, z_l1, yf, h=1.02, glass_panel=True)
+            # 盖住第一跑的开口，并一直延伸到从下面上来的第二跑扶手处，和扶手同高接上
+            railing_x(acc, col, ax0, bx0 + 0.06, z_l1, yf, h=0.95, glass_panel=True)
 
 
 def build_stair_flights_x(acc, col, z0, z1, x_entry, x_far, y_base, n_floors, floor_h, slab_t=0.22,
@@ -505,19 +627,15 @@ def build_stair_flights_x(acc, col, z0, z1, x_entry, x_far, y_base, n_floors, fl
         p_b1 = (xa, ya - d_soffit, sz1)
         p_t1 = (xb, yb - d_soffit, sz1)
         p_t0 = (xb, yb - d_soffit, sz0)
-        poly(acc, [p_b0, p_b1, p_t1, p_t0], m_ceil)
-        poly(acc, [p_t0, p_t1, p_b1, p_b0], m_ceil)
+        poly2(acc, [p_b0, p_b1, p_t1, p_t0], m_ceil, 0.003)
         for zz in (sz0, sz1):
-            poly(acc, [(xa, ya, zz), (xb, yb, zz), (xb, yb - d_soffit, zz), (xa, ya - d_soffit, zz)], m_side)
-            poly(acc, [(xa, ya - d_soffit, zz), (xb, yb - d_soffit, zz), (xb, yb, zz), (xa, ya, zz)], m_side)
+            poly2(acc, [(xa, ya, zz), (xb, yb, zz), (xb, yb - d_soffit, zz), (xa, ya - d_soffit, zz)], m_side, 0.003)
         if col is not None:
             c0, c1, c2, c3 = (xa, ya, sz0), (xa, ya, sz1), (xb, yb, sz1), (xb, yb, sz0)
-            poly(col, [c0, c1, c2, c3], cm)
-            poly(col, [c3, c2, c1, c0], cm)
+            poly2(col, [c0, c1, c2, c3], cm, 0.03)
         rz = sz0 + 0.03 if sz0 > zm else sz1 - 0.03
-        poly(acc, [(xa, ya + 0.90, rz), (xb, yb + 0.90, rz), (xb, yb + 0.96, rz), (xa, ya + 0.96, rz)], m_rail)
-        poly(acc, [(xa, ya + 0.96, rz), (xb, yb + 0.96, rz), (xb, yb + 0.90, rz), (xa, ya + 0.90, rz)], m_rail)
-        for k in (1, 4, 8):
+        rail_bar(acc, (xa, ya + 0.925, rz), (xb, yb + 0.925, rz), 'z', 0.025, 0.025, m_rail)
+        for k in (0, 3, 6, 9):  # 两端各一根立柱，扶手头尾不悬空
             tk = k / steps
             xk = xa + (xb - xa) * tk
             yk = ya + (yb - ya) * tk
@@ -559,8 +677,15 @@ def build_stair_flights_x(acc, col, z0, z1, x_entry, x_far, y_base, n_floors, fl
             _flight_x(bz0, bz1, x_l2, x_l1, ym, yt)
             # 仅在两跑之间的中央井道窄缝（zm-gap .. zm+gap）加短横栏，绝不横挡踏步通道！
             railing_z(acc, None, zm - gap - 0.04, zm + gap + 0.04, x_l2, ym, h=0.95, glass_panel=False)
+            # 本层楼梯口：上下两跑扶手在这里转弯，用横栏接上
+            if fl > 0:
+                railing_z(acc, None, zm - gap - 0.04, zm + gap + 0.04, x_l1, yf, h=0.95, glass_panel=False)
         else:
-            railing_z(acc, col, az0, az1, x_l1, yf, h=1.02, glass_panel=True)
+            # 盖住第一跑的开口，并一直延伸到从下面上来的第二跑扶手处，和扶手同高接上
+            if az0 > bz1:
+                railing_z(acc, col, bz1 - 0.06, az1, x_l1, yf, h=0.95, glass_panel=True)
+            else:
+                railing_z(acc, col, az0, bz0 + 0.06, x_l1, yf, h=0.95, glass_panel=True)
 
 
 def glass_stair_box_east(acc, col, x_junc, x_east, z0, z1, y_base, n_floors, floor_h):
@@ -772,8 +897,8 @@ def gaosan_south_stair_tower(acc, col, x0, x1, z_corr_s, z_out_s, y_base, n_floo
             sx0 = x0 - 0.72 + st * 0.36
             box(acc, sx0, 0.0, z_corr_s - 2.55, x0, (st + 1) * (y_base / 2), z_corr_s - 0.05, concrete)
         if col is not None:
-            poly(col, [(x0 - 0.72, 0.0, z_corr_s - 2.55), (x0, y_base, z_corr_s - 2.55),
-                       (x0, y_base, z_corr_s - 0.05), (x0 - 0.72, 0.0, z_corr_s - 0.05)], cm)
+            poly2(col, [(x0 - 0.72, 0.0, z_corr_s - 2.55), (x0, y_base, z_corr_s - 2.55),
+                       (x0, y_base, z_corr_s - 0.05), (x0 - 0.72, 0.0, z_corr_s - 0.05)], cm, 0.03)
 
     # 四角立柱
     for cx in (x0 + 0.16, x1 - 0.16):
@@ -835,8 +960,7 @@ def solar_panels(acc, x0, x1, z0, z1, y_roof):
             p1 = (x + 2.2, y_roof + 0.64, z)
             p2 = (x + 2.2, y_roof + 0.25, z + 1.15)
             p3 = (x, y_roof + 0.25, z + 1.15)
-            poly(acc, [p0, p1, p2, p3], m_panel)
-            poly(acc, [p3, p2, p1, p0], m_frame)
+            poly2(acc, [p0, p1, p2, p3], m_panel, 0.003, m_back=m_frame)
             x += 2.8
         z += 2.3
 

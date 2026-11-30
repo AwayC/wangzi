@@ -4,7 +4,9 @@ extends CharacterBody3D
 ##
 ## 联机：移动在各自机器上算（本机权威），位置、朝向和动画状态通过 MultiplayerSynchronizer 同步给对方，
 ## 对方那边的同一个节点只把同步来的状态喂给模型。世界状态（门、灯）仍走房主权威，交互结果由各系统处理，
-## 这里只发 interacted 信号并播放伸手动作。
+## 交互（PL-02）：准星（相机正前方）对准 interactable 组的节点时显示它的提示，按交互键调用它的 interact(玩家)；
+## 可交互物实现 interact_prompt(player) -> String 和 interact(player)，结果由它自己按房主权威处理（例：Door）。
+## 不管有没有对准东西，按交互键都会播放伸手动作并发 interacted 信号。
 ##
 ##   var p := PlayerController.new()
 ##   p.peer_id = id; p.role = Net.Role.PRINCE
@@ -52,6 +54,12 @@ var _crouching := false
 var _sitting := false
 var _eye := 0.0
 var _seen_action := 0
+## 当前准星对准的可交互物（只在本机玩家上有值）
+var focus: Node = null
+var _prompt: Label
+var _crosshair: Label
+
+const INTERACT_RANGE := 2.4
 
 
 func _init() -> void:
@@ -113,6 +121,7 @@ func _ready() -> void:
 	if is_local():
 		_camera.current = true
 		Controls.want_capture(true)
+		_build_hud()
 	_apply_view()
 
 
@@ -233,8 +242,11 @@ func _local_update(delta: float) -> void:
 	move_and_slide()
 
 	if not _sitting:
+		_update_focus()
 		if Controls.just_pressed(&"interact"):
 			play_action(&"interact")
+			if focus != null:
+				focus.interact(self)
 			interacted.emit()
 		elif Controls.just_pressed(&"emote_wave"):
 			play_action(&"wave")
@@ -280,6 +292,58 @@ func _update_camera_anchor(delta: float) -> void:
 	cur = cur.lerp(target, clampf(12.0 * delta, 0.0, 1.0))
 	_head.position.x = cur.x
 	_head.position.z = cur.y
+
+
+## 准星射线：从眼睛沿相机朝向打出去，找 interactable 组的节点（碰撞体或它的上几级父节点）
+func _update_focus() -> void:
+	var from := _head.global_position
+	var dir := -_camera.global_basis.z
+	var q := PhysicsRayQueryParameters3D.create(from, from + dir * (INTERACT_RANGE + (tuning.third_person_distance if third_person else 0.0)))
+	q.exclude = [get_rid()]
+	q.collide_with_areas = true  # 门洞感应区等
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	var found: Node = null
+	if not hit.is_empty():
+		var n: Node = hit.collider
+		for i in 5:
+			if n == null:
+				break
+			if n.has_meta("interact_target"):  # 感应区指回它的主人（如抽屉）
+				found = n.get_meta("interact_target")
+				break
+			if n.is_in_group("interactable") and n.has_method("interact"):
+				found = n
+				break
+			n = n.get_parent()
+		if found != null and from.distance_to(hit.position) > INTERACT_RANGE + (tuning.third_person_distance if third_person else 0.0):
+			found = null
+	focus = found
+	if _prompt != null:
+		var text := "" if focus == null or Controls.is_blocked() else String(focus.interact_prompt(self))
+		_prompt.text = "[E] " + text if text != "" else ""
+		_crosshair.modulate = Color(1, 0.9, 0.4) if text != "" else Color(1, 1, 1, 0.7)
+
+
+func _build_hud() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "HUD"
+	add_child(layer)
+	_crosshair = Label.new()
+	_crosshair.text = "·"
+	_crosshair.add_theme_font_size_override(&"font_size", 28)
+	_crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_crosshair.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_crosshair.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	layer.add_child(_crosshair)
+	_prompt = Label.new()
+	_prompt.add_theme_font_size_override(&"font_size", 22)
+	_prompt.add_theme_constant_override(&"outline_size", 6)
+	_prompt.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0.8))
+	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_prompt.position.y += 48
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	layer.add_child(_prompt)
 
 
 func _update_crouch() -> void:

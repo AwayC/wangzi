@@ -15,6 +15,8 @@ func _init() -> void:
 
 
 func _run() -> void:
+	# 等服务全部就绪（资源清单等）再跑；否则只跑一两个测试时，服务可能还没初始化完
+	await root.get_node("App").wait_ready()
 	var files := _find_tests("res://tests")
 	files.sort()
 	var passed := 0

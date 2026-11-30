@@ -146,6 +146,8 @@ class Part:
         self.bake = bake
         self.origin = Vector(origin)
         self.parent = parent
+        # 烘焙时相对导出位置的偏移：会动的部件（抽屉）烘焙时摆在拉开的位置，内部才不会被 AO 烘成全黑，烘完再挪回去导出
+        self.bake_offset = Vector((0, 0, 0))
         self.bm = bmesh.new()
         self.mats = []
         self.obj = None
@@ -309,6 +311,9 @@ def finish(name, parts, out_path, res=1024, ao_dist=0.4, tmp_dir=None):
     """构建全部 Part → UV → 烘焙底色 / AO → 换成单一材质 → 导出 glb。返回三角面数。"""
     for p in parts:
         p.build()
+    for p in parts:
+        if p.bake_offset.length > 0:
+            p.obj.location += p.bake_offset
     bake_objs = [p.obj for p in parts if p.bake]
     other = [p.obj for p in parts if not p.bake]
     tmp_dir = tmp_dir or os.path.join(os.path.dirname(out_path), '.bake')
@@ -366,6 +371,9 @@ def finish(name, parts, out_path, res=1024, ao_dist=0.4, tmp_dir=None):
         for poly in o.data.polygons:
             poly.material_index = 0
 
+    for p in parts:
+        if p.bake_offset.length > 0:
+            p.obj.location -= p.bake_offset
     for o in other:
         o.hide_render = False
     all_objs = bake_objs + other

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/demo/areas/astronomy.tscn" id="4_astronomy"]
 [ext_resource type="PackedScene" path="res://scenes/levels/demo/areas/canteen.tscn" id="5_canteen"]
 [ext_resource type="PackedScene" path="res://scenes/levels/demo/areas/shop.tscn" id="6_shop"]
+[ext_resource type="PackedScene" path="res://scenes/levels/demo/areas/toilet.tscn" id="7_toilet"]
 
 [node name="DemoLevel" type="Node3D"]
 script = ExtResource("1_level")
@@ -21,3 +22,5 @@ script = ExtResource("1_level")
 [node name="Canteen" parent="Areas" instance=ExtResource("5_canteen")]
 
 [node name="Shop" parent="Areas" instance=ExtResource("6_shop")]
+
+[node name="Toilet" parent="Areas" instance=ExtResource("7_toilet")]

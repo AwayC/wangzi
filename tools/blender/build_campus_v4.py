@@ -246,8 +246,8 @@ def build_library(cfg, coll, doors):
         A.box(acc, 88.0 + dx, 0.0, 72.5 + dz + 5.6 * t0, 100.0 + dx, 1.5 * (1.0 - t0), 72.5 + dz + 5.6 * t1, plaza_m)
     A.box(acc, 87.3 + dx, 0.0, 72.5 + dz, 88.0 + dx, 1.72, 78.3 + dz, concrete)
     A.box(acc, 100.0 + dx, 0.0, 72.5 + dz, 100.7 + dx, 1.72, 78.3 + dz, concrete)
-    A.poly(col, [(88 + dx, 1.5, 72.5 + dz), (100 + dx, 1.5, 72.5 + dz),
-                 (100 + dx, 0.0, 78.1 + dz), (88 + dx, 0.0, 78.1 + dz)], cm)
+    A.poly2(col, [(88 + dx, 1.5, 72.5 + dz), (100 + dx, 1.5, 72.5 + dz),
+                  (100 + dx, 0.0, 78.1 + dz), (88 + dx, 0.0, 78.1 + dz)], cm, 0.03)
 
     A.box(acc, 77.0 + dx, 1.5, 50.5 + dz, 111.0 + dx, 9.3, 71.5 + dz, facade)
     A.box(acc, 73.8 + dx, 1.5, 53.5 + dz, 77.2 + dx, 8.3, 68.5 + dz, facade)
@@ -560,6 +560,7 @@ def _build_gaosan_wing(acc, col, segs, zn, zc, zs, y0, y1, y_ceil, fl, rooms, do
                 (x0 + 0.7, x0 + 1.7, y0, y0 + 2.2, 'door_leaf_open'),
                 (x0 + 2.1, x1 - 0.7, y0 + 1.05, y0 + 2.45, 'window'),
             ], dado=True)
+            _add_door(doors, 'gaosan', x0 + 1.2, y0, zc, 'stair_room', 'south')
 
         elif kind == 'office':
             A.wall_z(acc, col, zn, zc, x0, y0, y_ceil, 0.20, 'plaster', dado=True)
@@ -599,9 +600,12 @@ def _build_gaosan_wing(acc, col, segs, zn, zc, zs, y0, y1, y_ceil, fl, rooms, do
                 (mx + 0.5, mx + 1.4, y0, y0 + 2.2, 'door'),
             ], dado=True)
             A.wall_z(acc, col, zn + 0.2, zc - 0.2, mx, y0, y_ceil, 0.16, 'plaster', dado=True)
-            for kx in (x0 + 1.2, x1 - 1.2):
-                A.box(acc, kx - 0.45, y0, zn + 0.25, kx + 0.45, y0 + 0.82, zn + 0.85, L.mat('concrete'))
             _add_door(doors, 'gaosan', mx - 0.95, y0, zc, 'toilet', 'south')
+            _add_door(doors, 'gaosan', mx + 0.95, y0, zc, 'toilet', 'south')
+            # 西半男厕、东半女厕（隔间、马桶、洗手池由 tools/build_campus.gd 用素材库模型摆放）；
+            # 房间范围取墙体内表面：西墙 0.20、北墙 0.24、南墙 0.22、中隔墙 0.16 厚
+            _add_room(rooms, 'gaosan', 'toilet_m', fl + 1, x0 + 0.10, zn + 0.12, mx - 0.08, zc - 0.11, y0)
+            _add_room(rooms, 'gaosan', 'toilet_f', fl + 1, mx + 0.08, zn + 0.12, x1 - 0.14, zc - 0.11, y0)
 
 
 # ================================================================ 4. cuihua（紧凑平移 dx, dz，内部结构 100% 完整）
@@ -635,8 +639,8 @@ def build_cuihua(cfg, coll, rooms, doors):
 
     for st in range(2):
         A.box(acc, 22.3 + dx, 0.0, 62.3 + dz + st * 0.45, 24.6 + dx, (st + 1) * 0.125, 63.4 + dz, concrete)
-    A.poly(col, [(22.3 + dx, 0.0, 62.3 + dz), (24.6 + dx, 0.0, 62.3 + dz),
-                 (24.6 + dx, 0.25, 63.4 + dz), (22.3 + dx, 0.25, 63.4 + dz)], cm)
+    A.poly2(col, [(22.3 + dx, 0.0, 62.3 + dz), (24.6 + dx, 0.0, 62.3 + dz),
+                  (24.6 + dx, 0.25, 63.4 + dz), (22.3 + dx, 0.25, 63.4 + dz)], cm, 0.03)
     A.box(acc, 18.8 + dx, 0.0, 84.4 + dz, 24.4 + dx, 0.14, 85.3 + dz, concrete)
     A.box(acc, 41.2 + dx, 0.0, 84.4 + dz, 44.4 + dx, 0.14, 86.0 + dz, concrete)
     A.box(acc, 41.0 + dx, 3.35, 84.4 + dz, 44.5 + dx, 3.65, 86.2 + dz, concrete)
@@ -940,13 +944,9 @@ def _build_dorm_foyer_l_stair(acc, col, xm0, xm1, zs_w, zs_e, y1f, y2f):
         za, zb = z_run1_s + (z_run1_n - z_run1_s) * t0, z_run1_s + (z_run1_n - z_run1_s) * t1
         yt = y1f + (y_mid - y1f) * t1
         A.box(acc, fx0, y1f, min(za, zb), fx1, yt, max(za, zb), m_step)
-    A.poly(col, [(fx0, y1f, z_run1_s), (fx1, y1f, z_run1_s), (fx1, y_mid, z_run1_n), (fx0, y_mid, z_run1_n)], cm)
-    A.poly(col, [(fx0, y_mid, z_run1_n), (fx1, y_mid, z_run1_n), (fx1, y1f, z_run1_s), (fx0, y1f, z_run1_s)], cm)
+    A.poly2(col, [(fx0, y1f, z_run1_s), (fx1, y1f, z_run1_s), (fx1, y_mid, z_run1_n), (fx0, y_mid, z_run1_n)], cm, 0.03)
     rx1 = fx0 + 0.03
-    A.poly(acc, [(rx1, y1f + 0.90, z_run1_s), (rx1, y_mid + 0.90, z_run1_n),
-                 (rx1, y_mid + 0.96, z_run1_n), (rx1, y1f + 0.96, z_run1_s)], m_rail)
-    A.poly(acc, [(rx1, y1f + 0.96, z_run1_s), (rx1, y_mid + 0.96, z_run1_n),
-                 (rx1, y_mid + 0.90, z_run1_n), (rx1, y1f + 0.90, z_run1_s)], m_rail)
+    A.rail_bar(acc, (rx1, y1f + 0.925, z_run1_s), (rx1, y_mid + 0.925, z_run1_n), 'x', 0.025, 0.025, m_rail)
     for tk in (0.1, 0.5, 0.9):
         zk = z_run1_s + (z_run1_n - z_run1_s) * tk
         yk = y1f + (y_mid - y1f) * tk
@@ -964,18 +964,12 @@ def _build_dorm_foyer_l_stair(acc, col, xm0, xm1, zs_w, zs_e, y1f, y2f):
     d_sof = 0.18
     p0, p1 = (x_run2_e, y_mid - d_sof, sz0), (x_run2_e, y_mid - d_sof, sz1)
     p2, p3 = (x_run2_w, y2f - d_sof, sz1), (x_run2_w, y2f - d_sof, sz0)
-    A.poly(acc, [p0, p1, p2, p3], m_ceil)
-    A.poly(acc, [p3, p2, p1, p0], m_ceil)
+    A.poly2(acc, [p0, p1, p2, p3], m_ceil, 0.003)
     for zz in (sz0, sz1):
-        A.poly(acc, [(x_run2_e, y_mid, zz), (x_run2_w, y2f, zz), (x_run2_w, y2f - d_sof, zz), (x_run2_e, y_mid - d_sof, zz)], m_side)
-        A.poly(acc, [(x_run2_e, y_mid - d_sof, zz), (x_run2_w, y2f - d_sof, zz), (x_run2_w, y2f, zz), (x_run2_e, y_mid, zz)], m_side)
-    A.poly(col, [(x_run2_e, y_mid, sz0), (x_run2_e, y_mid, sz1), (x_run2_w, y2f, sz1), (x_run2_w, y2f, sz0)], cm)
-    A.poly(col, [(x_run2_w, y2f, sz0), (x_run2_w, y2f, sz1), (x_run2_e, y_mid, sz1), (x_run2_e, y_mid, sz0)], cm)
+        A.poly2(acc, [(x_run2_e, y_mid, zz), (x_run2_w, y2f, zz), (x_run2_w, y2f - d_sof, zz), (x_run2_e, y_mid - d_sof, zz)], m_side, 0.003)
+    A.poly2(col, [(x_run2_e, y_mid, sz0), (x_run2_e, y_mid, sz1), (x_run2_w, y2f, sz1), (x_run2_w, y2f, sz0)], cm, 0.03)
     rz2 = sz1 - 0.03
-    A.poly(acc, [(x_run2_e, y_mid + 0.90, rz2), (x_run2_w, y2f + 0.90, rz2),
-                 (x_run2_w, y2f + 0.96, rz2), (x_run2_e, y_mid + 0.96, rz2)], m_rail)
-    A.poly(acc, [(x_run2_e, y_mid + 0.96, rz2), (x_run2_w, y2f + 0.96, rz2),
-                 (x_run2_w, y2f + 0.90, rz2), (x_run2_e, y_mid + 0.90, rz2)], m_rail)
+    A.rail_bar(acc, (x_run2_e, y_mid + 0.925, rz2), (x_run2_w, y2f + 0.925, rz2), 'z', 0.025, 0.025, m_rail)
     for tk in (0.15, 0.5, 0.85):
         xk = x_run2_e + (x_run2_w - x_run2_e) * tk
         yk = y_mid + (y2f - y_mid) * tk
@@ -1233,10 +1227,9 @@ def _build_canteen(acc, col, x0, x1, z0, z1, rooms, doors):
             p0 = (acx, yy + h_s, acz)
             p1 = (acx + R * math.cos(t0), yy + h_s, acz + R * math.sin(t0))
             p2 = (acx + R * math.cos(t1), yy + h_s, acz + R * math.sin(t1))
-            A.poly(acc, [p0, p2, p1], m_top)
-            A.poly(acc, [p0, p1, p2], L.mat('ceiling_white'))
+            A.poly2(acc, [p0, p2, p1], m_top, 0.003, m_back=L.mat('ceiling_white'))
             if do_col:
-                A.poly(col, [p0, p2, p1], cm)
+                A.poly2(col, [p0, p2, p1], cm, 0.03)
 
     A.wall_x(acc, col, x0, x1, z0, y0, y1, 0.26, 'facade', [
         (x0 + 2.5, x0 + 10.0, y0 + 1.0, y0 + 3.2, 'window'),
@@ -1345,8 +1338,7 @@ def _build_shop(acc, col, s, coll, doors):
     A.box(acc, sign_x0, 2.68, z1, sign_x1, 3.45, z1 + 0.08, L.mat('red_sign'))
     A.text_mesh(coll, s.get('name', '小卖部'), ((sign_x0 + sign_x1) / 2, 3.05, z1 + 0.1), 0.54, 'plaster_yellow', facing='south')
     awn = L.mat('awning')
-    A.poly(acc, [(sign_x0, 2.65, z1), (sign_x1, 2.65, z1), (sign_x1, 2.18, z1 + 1.15), (sign_x0, 2.18, z1 + 1.15)], awn)
-    A.poly(acc, [(sign_x0, 2.18, z1 + 1.15), (sign_x1, 2.18, z1 + 1.15), (sign_x1, 2.65, z1), (sign_x0, 2.65, z1)], awn)
+    A.poly2(acc, [(sign_x0, 2.65, z1), (sign_x1, 2.65, z1), (sign_x1, 2.18, z1 + 1.15), (sign_x0, 2.18, z1 + 1.15)], awn, 0.003)
 
     ex0, ex1 = x0 + 2 * w + 0.14, x1 - 0.14
     A.box(acc, ex0, 0.22, z1 - 0.10, ex1, 2.85, z1 - 0.04, L.mat('shutter'))

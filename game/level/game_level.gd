@@ -1,6 +1,6 @@
 class_name GameLevel
 extends Node3D
-## 关卡根节点（LV-01）：校园底图 Campus + 各分区场景 Areas/*，并在出生点生成两名玩家。
+## 关卡根节点（LV-01）：校园底图 Campus + 各分区场景 Areas/*，并在出生点生成两名玩家；按门位标记生成可开关的门（Doors/*），给家具里的抽屉生成交互（Drawers/*）。
 ##
 ## 联机流程同联机沙盒：房主通过 Net.start_scene 拉起，两端就绪后由房主在各自角色的出生点生成玩家；
 ## 单机直接打开时只生成王子。分区场景的约定见 LevelArea。
@@ -9,6 +9,8 @@ extends Node3D
 signal players_spawned
 
 var players: Node3D
+var doors: Array[Door] = []
+var drawers: Array[Drawer] = []
 var _spawner: MultiplayerSpawner
 var _hint: Label
 
@@ -23,6 +25,10 @@ func _ready() -> void:
 	_spawner.spawn_path = _spawner.get_path_to(players)
 	_spawner.spawn_function = _spawn_player
 	_build_hint()
+	# 门：等碰撞体进入物理空间后按门位标记量门洞、生成（两端各自生成，结果一致）
+	await get_tree().physics_frame
+	doors = DoorBuilder.build_all(self)
+	drawers = Drawer.build_all(self)
 	if Net.is_online():
 		if Net.is_host():
 			Net.scene_all_ready.connect(_on_all_ready)
@@ -84,6 +90,35 @@ func _rpc_begin() -> void:
 	if not Net.is_host():
 		GameClock.reset()
 	players_spawned.emit()
+	if DebugArgs.has("smoke"):
+		_smoke_doors()
+
+
+## 联机冒烟（tools/net_smoke.sh 第二阶段）：王子开天文社门应被拒，小赤佬开天文社门、一间办公室门和一个抽屉应成功，两端状态一致
+func _smoke_doors() -> void:
+	var me: PlayerController = null
+	for p in players.get_children():
+		if (p as PlayerController).is_local():
+			me = p
+	var astro := _first_door("astronomy")
+	var office := _first_door("office")
+	if Net.is_host():
+		GameClock.after(0.5, func(): astro.interact(me))
+	else:
+		GameClock.after(1.2, func():
+			astro.interact(me)
+			office.interact(me)
+			drawers[0].interact(me))
+	GameClock.after(3.0, func():
+		print("SMOKE_DOORS role=%s doors=%d drawers=%d astronomy=%s office=%s drawer=%s" % [
+			Net.role_name(Net.local_role()), doors.size(), drawers.size(), astro.is_open, office.is_open, drawers[0].is_open]))
+
+
+func _first_door(type: String) -> Door:
+	for d in doors:
+		if d.door_type == type:
+			return d
+	return null
 
 
 func _spawn_player(data: Dictionary) -> Node:

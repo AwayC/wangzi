@@ -1,0 +1,337 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/level/level_area.gd" id="1_0c7vf"]
+[ext_resource type="PackedScene" path="res://assets/library/models/content/toilet/ce_suo_right.glb" id="2_oqa7o"]
+[ext_resource type="PackedScene" path="res://assets/library/models/content/toilet/ce_suo_mid.glb" id="3_ecplv"]
+[ext_resource type="PackedScene" path="res://assets/library/models/content/toilet/ce_suo_left.glb" id="4_vqvkf"]
+[ext_resource type="PackedScene" path="res://assets/library/models/content/toilet/shuichi.glb" id="5_1htgp"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/content/toilet/xing_bie_biao_ji/lambert1_base_color_1.png" id="6_rvrdy"]
+[ext_resource type="PackedScene" path="res://assets/props/classroom/ceiling_light.glb" id="7_a3w07"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/content/toilet/xing_bie_biao_ji/lambert1_base_color.png" id="8_70lbt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nywiu"]
+size = Vector3(0.05, 1.6445, 1.474)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fh4wo"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uub7g"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gukmn"]
+size = Vector3(0.62, 0.84, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2bua"]
+size = Vector3(0.05, 1.6445, 1.474)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8dfmt"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26klq"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d8xbn"]
+size = Vector3(0.62, 0.84, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_udsdg"]
+size = Vector3(0.05, 1.6445, 1.474)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kiyop"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vm6wb"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nq110"]
+size = Vector3(0.62, 0.84, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6okl2"]
+size = Vector3(0.5, 0.9, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_voaxv"]
+size = Vector3(0.5, 0.9, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d4nbx"]
+size = Vector3(0.05, 1.6445, 1.474)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j3xgu"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xe687"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_un31w"]
+size = Vector3(0.62, 0.84, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wqys4"]
+size = Vector3(0.05, 1.6445, 1.474)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e3rq8"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eqo44"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cf5hq"]
+size = Vector3(0.62, 0.84, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6wnc2"]
+size = Vector3(0.05, 1.6445, 1.474)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l60ci"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1tf13"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ntmq"]
+size = Vector3(0.62, 0.84, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mfynr"]
+size = Vector3(0.5, 0.9, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bhms5"]
+size = Vector3(0.5, 0.9, 0.6)
+
+[node name="Toilet" type="Node3D" unique_id=1287208329]
+script = ExtResource("1_0c7vf")
+area_id = "toilet"
+label = "高三楼 1F 男女卫生间（demo 唯一能上的厕所）"
+
+[node name="Furniture" type="Node3D" parent="." unique_id=942368407]
+
+[node name="gaosan_1F_toilet_m" type="Node3D" parent="Furniture" unique_id=191840877]
+metadata/room = {
+"floor": 1.0,
+"module": "gaosan",
+"type": "toilet_m"
+}
+
+[node name="Stall1" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=26738628 instance=ExtResource("2_oqa7o")]
+transform = Transform3D(-1, 0, -9.616505e-08, 0, 1.15, 0, 8.742278e-08, 0, -1.1, 154.55, 0.25, 50.487)
+
+[node name="StallCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1132227801]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 154.55, 0.25, 50.487)
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=111186860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
+shape = SubResource("BoxShape3D_nywiu")
+
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=1922249754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
+shape = SubResource("BoxShape3D_fh4wo")
+
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=15583801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
+shape = SubResource("BoxShape3D_uub7g")
+
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=908372630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
+shape = SubResource("BoxShape3D_gukmn")
+
+[node name="UseSpot1" type="Marker3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=800772641 groups=["toilet_spot"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 154.7, 0.25, 50.487)
+metadata/gender = "m"
+
+[node name="Stall2" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=230701155 instance=ExtResource("3_ecplv")]
+transform = Transform3D(-1, 0, -9.616505e-08, 0, 1.15, 0, 8.742278e-08, 0, -1.1, 154.55, 0.25, 51.961)
+
+[node name="StallCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=647991708]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 154.55, 0.25, 51.961)
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=633676773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
+shape = SubResource("BoxShape3D_g2bua")
+
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=471573399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
+shape = SubResource("BoxShape3D_8dfmt")
+
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=1804241821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
+shape = SubResource("BoxShape3D_26klq")
+
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=1195115803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
+shape = SubResource("BoxShape3D_d8xbn")
+
+[node name="UseSpot2" type="Marker3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1029467504 groups=["toilet_spot"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 154.7, 0.25, 51.961)
+metadata/gender = "m"
+
+[node name="Stall3" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=641665839 instance=ExtResource("4_vqvkf")]
+transform = Transform3D(-1, 0, -9.616505e-08, 0, 1.15, 0, 8.742278e-08, 0, -1.1, 154.55, 0.25, 53.435)
+
+[node name="StallCol3" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1574165532]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 154.55, 0.25, 53.435)
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=1346468297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
+shape = SubResource("BoxShape3D_udsdg")
+
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=1835357068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
+shape = SubResource("BoxShape3D_kiyop")
+
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=1156250212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
+shape = SubResource("BoxShape3D_vm6wb")
+
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=995813455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
+shape = SubResource("BoxShape3D_nq110")
+
+[node name="UseSpot3" type="Marker3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1124180885 groups=["toilet_spot"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 154.7, 0.25, 53.435)
+metadata/gender = "m"
+
+[node name="Sink1" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=853268294 instance=ExtResource("5_1htgp")]
+transform = Transform3D(-0.95, 0, -8.305164e-08, 0, 0.95, 0, 8.305164e-08, 0, -0.95, 154.1, 0.25, 54.722)
+
+[node name="SinkCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=2118168686]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 154.1, 0.25, 54.722)
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/SinkCol1" unique_id=1578682341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.45, 0)
+shape = SubResource("BoxShape3D_6okl2")
+
+[node name="Sink2" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1214642818 instance=ExtResource("5_1htgp")]
+transform = Transform3D(-0.95, 0, -8.305164e-08, 0, 0.95, 0, 8.305164e-08, 0, -0.95, 154.1, 0.25, 55.522)
+
+[node name="SinkCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=550914546]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 154.1, 0.25, 55.522)
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/SinkCol2" unique_id=1236438213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.45, 0)
+shape = SubResource("BoxShape3D_voaxv")
+
+[node name="GenderSign" type="Sprite3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=941984556]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 155.85, 1.8, 56.925)
+pixel_size = 0.00023696682
+texture = ExtResource("6_rvrdy")
+region_enabled = true
+region_rect = Rect2(85, 1129, 1899, 832)
+
+[node name="ceiling_light2" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1660630612 instance=ExtResource("7_a3w07")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 154.91, 3.43, 53.205)
+
+[node name="gaosan_1F_toilet_f" type="Node3D" parent="Furniture" unique_id=68774483]
+metadata/room = {
+"floor": 1.0,
+"module": "gaosan",
+"type": "toilet_f"
+}
+
+[node name="Stall1" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=746770281 instance=ExtResource("4_vqvkf")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1.1, 157.61, 0.25, 50.487)
+
+[node name="StallCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=535799342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.61, 0.25, 50.487)
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=1620619054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
+shape = SubResource("BoxShape3D_d4nbx")
+
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=1921456393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
+shape = SubResource("BoxShape3D_j3xgu")
+
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=1111396002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
+shape = SubResource("BoxShape3D_xe687")
+
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=1604636455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
+shape = SubResource("BoxShape3D_un31w")
+
+[node name="UseSpot1" type="Marker3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1752014596 groups=["toilet_spot"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 157.46, 0.25, 50.487)
+metadata/gender = "f"
+
+[node name="Stall2" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=580573824 instance=ExtResource("3_ecplv")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1.1, 157.61, 0.25, 51.961)
+
+[node name="StallCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=2115182759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.61, 0.25, 51.961)
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=87314349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
+shape = SubResource("BoxShape3D_wqys4")
+
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=325539449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
+shape = SubResource("BoxShape3D_e3rq8")
+
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=1797546519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
+shape = SubResource("BoxShape3D_eqo44")
+
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=768197431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
+shape = SubResource("BoxShape3D_cf5hq")
+
+[node name="UseSpot2" type="Marker3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=273452545 groups=["toilet_spot"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 157.46, 0.25, 51.961)
+metadata/gender = "f"
+
+[node name="Stall3" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1870919580 instance=ExtResource("2_oqa7o")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1.1, 157.61, 0.25, 53.435)
+
+[node name="StallCol3" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=640641909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.61, 0.25, 53.435)
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=259431364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
+shape = SubResource("BoxShape3D_6wnc2")
+
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=64227932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
+shape = SubResource("BoxShape3D_l60ci")
+
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=1858759247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
+shape = SubResource("BoxShape3D_1tf13")
+
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=43716887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
+shape = SubResource("BoxShape3D_8ntmq")
+
+[node name="UseSpot3" type="Marker3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=547404408 groups=["toilet_spot"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 157.46, 0.25, 53.435)
+metadata/gender = "f"
+
+[node name="Sink1" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=158056744 instance=ExtResource("5_1htgp")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 158.06, 0.25, 54.722)
+
+[node name="SinkCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1309368909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.06, 0.25, 54.722)
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/SinkCol1" unique_id=2131239911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.45, 0)
+shape = SubResource("BoxShape3D_mfynr")
+
+[node name="Sink2" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1248891223 instance=ExtResource("5_1htgp")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 158.06, 0.25, 55.522)
+
+[node name="SinkCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1474137754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.06, 0.25, 55.522)
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/SinkCol2" unique_id=976669466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.45, 0)
+shape = SubResource("BoxShape3D_bhms5")
+
+[node name="GenderSign" type="Sprite3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=687198087]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 156.35, 1.8, 56.925)
+pixel_size = 0.00023696682
+texture = ExtResource("8_70lbt")
+region_enabled = true
+region_rect = Rect2(85, 1129, 1899, 832)
+
+[node name="ceiling_light2" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=469877699 instance=ExtResource("7_a3w07")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 157.27, 3.43, 53.205)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1111346897]
+
+[node name="Markers" type="Node3D" parent="." unique_id=608197516]
+
+[node name="Lights" type="Node3D" parent="." unique_id=2078802563]

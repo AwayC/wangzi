@@ -28,7 +28,22 @@ const KIT := {
 	"lib_board1": "res://assets/library/models/outside_object/prefab/board_01_01.glb",
 	"lib_board2": "res://assets/library/models/outside_object/prefab/board_01_02.glb",
 	"lib_poster": "res://assets/library/models/content/hot_pot/gong_gao_pai/zhai_bi_hua.glb",
+	# 厕所：素材库的成排隔间（自带马桶、门、纸巾盒）和洗手池
+	"stall_left": "res://assets/library/models/content/toilet/ce_suo_left.glb",
+	"stall_mid": "res://assets/library/models/content/toilet/ce_suo_mid.glb",
+	"stall_right": "res://assets/library/models/content/toilet/ce_suo_right.glb",
+	"sink": "res://assets/library/models/content/toilet/shuichi.glb",
 }
+## 男女厕标识牌贴图（素材库，图里人形横躺，截取蓝色牌子那块再转 90° 竖起来）
+const SIGN_TEX := {
+	"m": "res://assets/library/textures/content/toilet/xing_bie_biao_ji/lambert1_base_color_1.png",
+	"f": "res://assets/library/textures/content/toilet/xing_bie_biao_ji/lambert1_base_color.png",
+}
+## 素材库隔间是按 Q 版角色比例做的（隔板高 1.43 m），进深不变（卫生间每半只有 2.2 m 宽，要留走道），
+## 加高到约 1.64 m（高过玩家视线 1.38 m）、加宽 1.1 倍
+const STALL_SCALE := Vector3(1.0, 1.15, 1.1)
+const STALL_DEPTH := 1.44
+const STALL_WIDTH := 1.34 * 1.1
 
 const WATER_SHADER := """
 shader_type spatial;
@@ -223,6 +238,7 @@ func _furnish_room(root: Node, mod_id: String, r: Dictionary) -> void:
 	var room_w := span_z if absf(fmod(absf(rot_deg), 180.0) - 90.0) < 1.0 else span_x
 	var room := {
 		"c": Vector3((x0 + x1) / 2.0, r.y, (z0 + z1) / 2.0),
+		"box": [x0, z0, x1, z1], "y": float(r.y),
 		"rot": rot_deg,
 		"L": room_l - 0.2, "W": room_w - 0.2,
 		"ceil": float(r.ceil) - float(r.y),
@@ -246,6 +262,10 @@ func _furnish_room(root: Node, mod_id: String, r: Dictionary) -> void:
 			_dorm(g, room)
 		"canteen":
 			_canteen(g, room)
+		"toilet_m":
+			_toilet(g, room, "m")
+		"toilet_f":
+			_toilet(g, room, "f")
 	_lights(g, room, r.type)
 
 
@@ -255,18 +275,18 @@ func _tag_areas(rooms: Dictionary) -> void:
 		return
 	var cfg = JSON.parse_string(FileAccess.get_file_as_string(AREAS))
 	for a in cfg.areas:
-		if not a.has("room"):
-			continue
-		var want: Dictionary = a.room
-		var hit := false
-		for r in rooms.get(want.module, []):
-			if int(r.floor) == int(want.floor) and r.type == want.type \
-					and (not want.has("x0") or absf(float(r.box[0]) - float(want.x0)) < 0.01):
-				r["area"] = a.id
-				hit = true
-				break
-		if not hit:
-			push_error("level_areas.json 里分区 %s 的房间在 campus_rooms.json 里找不到" % a.id)
+		# room：单个房间；rooms：多个房间（如男女厕两间）
+		var wants: Array = a.get("rooms", [a.room] if a.has("room") else [])
+		for want in wants:
+			var hit := false
+			for r in rooms.get(want.module, []):
+				if int(r.floor) == int(want.floor) and r.type == want.type \
+						and (not want.has("x0") or absf(float(r.box[0]) - float(want.x0)) < 0.01):
+					r["area"] = a.id
+					hit = true
+					break
+			if not hit:
+				push_error("level_areas.json 里分区 %s 的房间 %s 在 campus_rooms.json 里找不到" % [a.id, want])
 
 
 ## --seed-areas：给每个分区生成场景初稿（只在文件不存在时生成，不覆盖手改的成果）；
@@ -403,10 +423,11 @@ func _office(g: Node, room: Dictionary) -> void:
 	if W >= 2.8:
 		for i in pairs:
 			var z := (i - (pairs - 1) / 2.0) * 1.7
-			_kit(g, "office", room, Vector3(-0.38, 0, z), 90)
-			_kit(g, "office", room, Vector3(0.38, 0, z), -90)
-			_kit(g, "chair", room, Vector3(-1.0, 0, z), 90)
-			_kit(g, "chair", room, Vector3(1.0, 0, z), -90)
+			# 两张办公桌背靠背，人坐在外侧面朝中间（办公桌模型人坐在本地 +Z 一侧，椅子面朝本地 -Z）
+			_kit(g, "office", room, Vector3(-0.38, 0, z), -90)
+			_kit(g, "office", room, Vector3(0.38, 0, z), 90)
+			_kit(g, "chair", room, Vector3(-1.0, 0, z), -90)
+			_kit(g, "chair", room, Vector3(1.0, 0, z), 90)
 	else:
 		_kit(g, "office", room, Vector3(0, 0, 0), 0)
 	if L > 3.5:
@@ -437,6 +458,91 @@ func _canteen(g: Node, room: Dictionary) -> void:
 			_kit(g, "table", room, Vector3(x, 0, z), 0)
 			z += 2.6
 		x += 2.7
+
+
+## 高三楼卫生间（每层男女各一间，西半男、东半女，门开在南墙）：
+## 靠外墙一排 3 个隔间（素材库 left / mid / right 拼成连续一排，门朝走道），隔间南边 2 个洗手池，
+## 门口外墙上男女标识；隔板、马桶、洗手池加碰撞；每个马桶前放一个"使用点"（toilet_spot 组，供上厕所交互用）。
+func _toilet(g: Node, room: Dictionary, gender: String) -> void:
+	var b: Array = room.box
+	var x0: float = b[0]
+	var z0: float = b[1]
+	var x1: float = b[2]
+	var z1: float = b[3]
+	var y: float = room.y
+	# 男厕靠西墙（模型转 180°：背板朝 -x、门朝 +x），女厕靠东墙（不转：背板朝 +x、门朝 -x）
+	var west := gender == "m"
+	var rot := 180.0 if west else 0.0
+	var basis := Basis(Vector3.UP, deg_to_rad(rot))
+	var wall_x := x0 if west else x1
+	var inward := 1.0 if west else -1.0
+	var cx := wall_x + inward * (STALL_DEPTH / 2.0 + 0.03)
+	var names := ["stall_left", "stall_mid", "stall_right"]
+	for k in 3:
+		var cz := z0 + 0.03 + STALL_WIDTH / 2.0 + k * STALL_WIDTH
+		# 转 180° 后模型的 -z 侧到了世界 +z，left / right 要对调，端板才在一排的两头
+		var key: String = names[k] if not west else names[2 - k]
+		var pos := Vector3(cx, y, cz)
+		var stall := _place(g, key, pos, rot, STALL_SCALE)
+		stall.name = "Stall%d" % (k + 1)
+		# 碰撞：背板、两侧隔板（前面敞开，人能走进去）、马桶
+		var h := 1.43 * STALL_SCALE.y
+		var hw := STALL_WIDTH / 2.0
+		_box_collider(g, "StallCol%d" % (k + 1), pos, basis, [
+			[Vector3(STALL_DEPTH / 2.0 - 0.02, h / 2.0, 0), Vector3(0.05, h, STALL_WIDTH)],
+			[Vector3(0, h / 2.0, -hw), Vector3(STALL_DEPTH, h, 0.05)],
+			[Vector3(0, h / 2.0, hw), Vector3(STALL_DEPTH, h, 0.05)],
+			[Vector3(0.36, 0.42, 0), Vector3(0.62, 0.84, 0.46)],
+		])
+		var spot := Marker3D.new()
+		spot.position = pos + basis * Vector3(-0.15, 0, 0)
+		spot.rotation_degrees.y = rot - 90.0  # 面朝马桶（模型 +x 方向）
+		spot.set_meta("gender", gender)
+		_add(g, spot, "UseSpot%d" % (k + 1))
+		spot.add_to_group("toilet_spot", true)
+	# 洗手池：隔间南边靠同一面外墙
+	var z_after := z0 + 0.03 + 3 * STALL_WIDTH
+	for j in 2:
+		var pos := Vector3(wall_x + inward * 0.30, y, z_after + 0.55 + j * 0.8)
+		_place(g, "sink", pos, rot, Vector3.ONE * 0.95).name = "Sink%d" % (j + 1)
+		_box_collider(g, "SinkCol%d" % (j + 1), pos, basis, [[Vector3(0.02, 0.45, 0), Vector3(0.5, 0.9, 0.6)]])
+	# 门口外墙上的男女标识（南墙外表面，竖向牌子，挨着门靠中隔墙一侧）
+	var sign := Sprite3D.new()
+	sign.texture = load(SIGN_TEX[gender])
+	sign.region_enabled = true
+	sign.region_rect = Rect2(85, 1129, 1899, 832)
+	sign.pixel_size = 0.45 / 1899.0
+	sign.rotation_degrees = Vector3(0, 0, -90)  # 贴图里人形横躺（头朝左），顺时针转 90° 竖起来
+	sign.position = Vector3(x1 - 0.17 if west else x0 + 0.17, y + 1.55, z1 + 0.235)
+	_add(g, sign, "GenderSign")
+
+
+## 实例化 KIT 里的模型（世界坐标、绕 Y 旋转、缩放）
+func _place(parent: Node, key: String, pos: Vector3, rot_deg: float, scl := Vector3.ONE) -> Node3D:
+	if not _packed.has(key):
+		_packed[key] = load(KIT[key])
+	var n: Node3D = (_packed[key] as PackedScene).instantiate()
+	n.position = pos
+	n.rotation_degrees.y = rot_deg
+	n.scale = scl
+	parent.add_child(n, true)
+	n.owner = _scene
+	_n_items += 1
+	return n
+
+
+## 一组盒子碰撞体：boxes = [[本地中心, 尺寸], ...]，本地坐标经 basis 旋转后放到 origin
+func _box_collider(parent: Node, n_name: String, origin: Vector3, basis: Basis, boxes: Array) -> void:
+	var body := StaticBody3D.new()
+	body.transform = Transform3D(basis, origin)
+	_add(parent, body, n_name)
+	for i in boxes.size():
+		var cs := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = boxes[i][1]
+		cs.shape = shape
+		cs.position = boxes[i][0]
+		_add(body, cs, "Shape%d" % i)
 
 
 func _lights(g: Node, room: Dictionary, kind: String) -> void:
