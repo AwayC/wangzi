@@ -4,6 +4,380 @@
 [ext_resource type="PackedScene" path="res://assets/props/canteen/canteen_table.glb" id="2_ds1ei"]
 [ext_resource type="PackedScene" path="res://assets/props/classroom/ceiling_light.glb" id="3_64am2"]
 
+[sub_resource type="StandardMaterial3D" id="LightSteel"]
+albedo_color = Color(0.82745, 0.84314, 0.80392, 1)
+metallic = 0.46
+roughness = 0.36
+
+[sub_resource type="BoxMesh" id="Mesh_000"]
+material = SubResource("LightSteel")
+size = Vector3(3.78, 0.7, 0.075)
+
+[sub_resource type="StandardMaterial3D" id="EnamelGreen"]
+albedo_color = Color(0.17255, 0.36863, 0.34118, 1)
+metallic = 0.08
+roughness = 0.53
+
+[sub_resource type="BoxMesh" id="Mesh_001"]
+material = SubResource("EnamelGreen")
+size = Vector3(3.72, 0.64, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="Ochre"]
+albedo_color = Color(0.82745, 0.63922, 0.32549, 1)
+metallic = 0.12
+roughness = 0.56
+
+[sub_resource type="BoxMesh" id="Mesh_002"]
+material = SubResource("Ochre")
+size = Vector3(3.58, 0.015, 0.009)
+
+[sub_resource type="SystemFont" id="SignFont"]
+font_names = PackedStringArray("Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "WenQuanYi Zen Hei")
+font_weight = 650
+
+[sub_resource type="BoxMesh" id="Mesh_003"]
+material = SubResource("LightSteel")
+size = Vector3(3.12, 0.6, 0.075)
+
+[sub_resource type="BoxMesh" id="Mesh_004"]
+material = SubResource("EnamelGreen")
+size = Vector3(3.06, 0.54, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_005"]
+material = SubResource("Ochre")
+size = Vector3(2.92, 0.015, 0.009)
+
+[sub_resource type="StandardMaterial3D" id="ThresholdStone"]
+albedo_color = Color(0.6, 0.61176, 0.58824, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="Mesh_006"]
+material = SubResource("ThresholdStone")
+size = Vector3(2.2, 0.08, 1.5)
+
+[sub_resource type="BoxShape3D" id="Shape_00"]
+size = Vector3(2.2, 0.08, 1.5)
+
+[sub_resource type="BoxShape3D" id="Shape_01"]
+size = Vector3(0.8, 0.22, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="Recess"]
+albedo_color = Color(0.25098, 0.28627, 0.27451, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="Mesh_007"]
+material = SubResource("Recess")
+size = Vector3(1.86, 0.16, 0.69)
+
+[sub_resource type="BoxMesh" id="Mesh_008"]
+material = SubResource("EnamelGreen")
+size = Vector3(1.96, 0.67, 0.74)
+
+[sub_resource type="BoxMesh" id="Mesh_009"]
+material = SubResource("LightSteel")
+size = Vector3(2.05, 0.08, 0.82)
+
+[sub_resource type="BoxShape3D" id="Shape_02"]
+size = Vector3(2.05, 0.93, 0.82)
+
+[sub_resource type="StandardMaterial3D" id="BrushedSteel"]
+albedo_color = Color(0.70588, 0.73725, 0.72157, 1)
+metallic = 0.42
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="Mesh_010"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.62, 0.027, 0.43)
+
+[sub_resource type="BoxMesh" id="Mesh_011"]
+material = SubResource("LightSteel")
+size = Vector3(0.62, 0.027, 0.43)
+
+[sub_resource type="BoxMesh" id="Mesh_012"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.36, 0.155, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_013"]
+material = SubResource("LightSteel")
+size = Vector3(0.38, 0.022, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_014"]
+material = SubResource("Recess")
+size = Vector3(0.31, 0.01, 0.33)
+
+[sub_resource type="StandardMaterial3D" id="Bamboo"]
+albedo_color = Color(0.72549, 0.56471, 0.36078, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="Mesh_015"]
+material = SubResource("Bamboo")
+size = Vector3(0.016, 0.2, 0.017)
+
+[sub_resource type="BoxMesh" id="Mesh_016"]
+material = SubResource("LightSteel")
+size = Vector3(0.016, 0.2, 0.017)
+
+[sub_resource type="SphereMesh" id="Mesh_017"]
+material = SubResource("LightSteel")
+radius = 0.024
+height = 0.072
+radial_segments = 12
+rings = 5
+
+[sub_resource type="BoxMesh" id="Mesh_018"]
+material = SubResource("EnamelGreen")
+size = Vector3(0.08, 1, 18.78)
+
+[sub_resource type="BoxMesh" id="Mesh_019"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.035, 0.16, 18.78)
+
+[sub_resource type="BoxMesh" id="Mesh_020"]
+material = SubResource("LightSteel")
+size = Vector3(1.82, 0.054, 18.85)
+
+[sub_resource type="BoxMesh" id="Mesh_021"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.015, 0.74, 0.015)
+
+[sub_resource type="BoxMesh" id="Mesh_022"]
+material = SubResource("LightSteel")
+size = Vector3(3.1, 0.65, 0.075)
+
+[sub_resource type="BoxMesh" id="Mesh_023"]
+material = SubResource("EnamelGreen")
+size = Vector3(3.04, 0.59, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_024"]
+material = SubResource("Ochre")
+size = Vector3(2.9, 0.015, 0.009)
+
+[sub_resource type="BoxMesh" id="Mesh_025"]
+material = SubResource("BrushedSteel")
+size = Vector3(2.65, 0.045, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_026"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.055, 0.07, 0.25)
+
+[sub_resource type="BoxMesh" id="Mesh_027"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.64, 0.1, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_028"]
+material = SubResource("LightSteel")
+size = Vector3(0.68, 0.025, 0.45)
+
+[sub_resource type="BoxMesh" id="Mesh_029"]
+material = SubResource("Recess")
+size = Vector3(0.6, 0.014, 0.37)
+
+[sub_resource type="StandardMaterial3D" id="JadeGreens"]
+albedo_color = Color(0.40392, 0.55294, 0.26275, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="Mesh_030"]
+material = SubResource("JadeGreens")
+size = Vector3(0.54, 0.022, 0.31)
+
+[sub_resource type="SphereMesh" id="Mesh_031"]
+material = SubResource("JadeGreens")
+radius = 0.07
+height = 0.05
+radial_segments = 12
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="BraisedTofu"]
+albedo_color = Color(0.69804, 0.42353, 0.22353, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="Mesh_032"]
+material = SubResource("BraisedTofu")
+size = Vector3(0.54, 0.022, 0.31)
+
+[sub_resource type="SphereMesh" id="Mesh_033"]
+material = SubResource("BraisedTofu")
+radius = 0.07
+height = 0.05
+radial_segments = 12
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="TomatoEgg"]
+albedo_color = Color(0.85882, 0.64314, 0.23529, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="Mesh_034"]
+material = SubResource("TomatoEgg")
+size = Vector3(0.54, 0.022, 0.31)
+
+[sub_resource type="SphereMesh" id="Mesh_035"]
+material = SubResource("TomatoEgg")
+radius = 0.07
+height = 0.05
+radial_segments = 12
+rings = 5
+
+[sub_resource type="BoxMesh" id="Mesh_036"]
+material = SubResource("Ochre")
+size = Vector3(1.12, 0.014, 0.075)
+
+[sub_resource type="BoxMesh" id="Mesh_037"]
+material = SubResource("Ochre")
+size = Vector3(0.06, 0.014, 0.19)
+
+[sub_resource type="BoxMesh" id="Mesh_038"]
+material = SubResource("Recess")
+size = Vector3(2.22, 1.73, 0.128)
+
+[sub_resource type="StandardMaterial3D" id="ScreenGlass"]
+shading_mode = 0
+albedo_color = Color(0.035, 0.074, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_039"]
+material = SubResource("ScreenGlass")
+size = Vector3(2.1, 1.61, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="ScreenAccent"]
+shading_mode = 0
+albedo_color = Color(0.34, 0.74, 0.66, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_040"]
+material = SubResource("ScreenAccent")
+size = Vector3(1.88, 0.012, 0.008)
+
+[sub_resource type="BoxMesh" id="Mesh_041"]
+material = SubResource("ScreenAccent")
+size = Vector3(0.008, 0.87, 0.008)
+
+[sub_resource type="Animation" id="MenuRotation"]
+resource_name = "roll_menu"
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PageOne:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PageTwo:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="MenuAnimations"]
+_data = {
+&"roll_menu": SubResource("MenuRotation")
+}
+
+[sub_resource type="BoxMesh" id="Mesh_042"]
+material = SubResource("LightSteel")
+size = Vector3(1.05, 0.08, 3.04)
+
+[sub_resource type="BoxMesh" id="Mesh_043"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.93, 0.045, 2.86)
+
+[sub_resource type="BoxMesh" id="Mesh_044"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.055, 0.91, 0.055)
+
+[sub_resource type="CylinderMesh" id="Mesh_045"]
+material = SubResource("BrushedSteel")
+top_radius = 0.36
+bottom_radius = 0.32
+height = 0.5
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_046"]
+material = SubResource("LightSteel")
+top_radius = 0.19
+bottom_radius = 0.37
+height = 0.055
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_047"]
+material = SubResource("Recess")
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.04
+radial_segments = 20
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_048"]
+material = SubResource("Bamboo")
+size = Vector3(0.6, 0.05, 0.75)
+
+[sub_resource type="BoxMesh" id="Mesh_049"]
+material = SubResource("BrushedSteel")
+size = Vector3(1.38, 0.32, 1.78)
+
+[sub_resource type="BoxMesh" id="Mesh_050"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.58, 1.05, 0.7)
+
+[sub_resource type="BoxMesh" id="Mesh_051"]
+material = SubResource("Recess")
+size = Vector3(2.9, 0.19, 0.82)
+
+[sub_resource type="BoxMesh" id="Mesh_052"]
+material = SubResource("EnamelGreen")
+size = Vector3(3.04, 0.73, 0.92)
+
+[sub_resource type="BoxMesh" id="Mesh_053"]
+material = SubResource("LightSteel")
+size = Vector3(3.14, 0.09, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_03"]
+size = Vector3(3.14, 0.98, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_054"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.71, 0.025, 0.57)
+
+[sub_resource type="BoxMesh" id="Mesh_055"]
+material = SubResource("Recess")
+size = Vector3(0.61, 0.015, 0.47)
+
+[sub_resource type="BoxMesh" id="Mesh_056"]
+material = SubResource("LightSteel")
+size = Vector3(0.66, 0.034, 0.48)
+
+[sub_resource type="BoxMesh" id="Mesh_057"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.66, 0.034, 0.48)
+
+[sub_resource type="BoxMesh" id="Mesh_058"]
+material = SubResource("BrushedSteel")
+size = Vector3(0.05, 0.91, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_059"]
+material = SubResource("LightSteel")
+size = Vector3(2.87, 0.48, 0.075)
+
+[sub_resource type="BoxMesh" id="Mesh_060"]
+material = SubResource("EnamelGreen")
+size = Vector3(2.81, 0.42, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_061"]
+material = SubResource("Ochre")
+size = Vector3(2.67, 0.015, 0.009)
+
 [node name="Canteen" type="Node3D" unique_id=285849112]
 script = ExtResource("1_j6djp")
 area_id = "canteen"
@@ -11,162 +385,1604 @@ label = "食堂 1F"
 
 [node name="Furniture" type="Node3D" parent="." unique_id=189291056]
 
-[node name="north_1F_canteen" type="Node3D" parent="Furniture" unique_id=628282618]
-metadata/room = {
-"floor": 1.0,
-"module": "north",
-"type": "canteen"
-}
+[node name="DiningHall" type="Node3D" parent="Furniture" unique_id=1685313467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 0.25, 14.2)
 
-[node name="canteen_table2" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=2024532842 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 18.9)
+[node name="EntranceSigns" type="Node3D" parent="Furniture/DiningHall" unique_id=1998363056]
 
-[node name="canteen_table3" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=589737388 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 21.5)
+[node name="WestCanopy" type="Node3D" parent="Furniture/DiningHall/EntranceSigns" unique_id=2070241148]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -1.84, 3.08, 10.8)
 
-[node name="canteen_table4" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=871375080 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 24.099998)
+[node name="FoldedFrame" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/WestCanopy" unique_id=1608879148]
+mesh = SubResource("Mesh_000")
 
-[node name="canteen_table5" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=610017711 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 26.699999)
+[node name="EnamelFace" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/WestCanopy" unique_id=871404263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044)
+mesh = SubResource("Mesh_001")
 
-[node name="canteen_table6" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=802888561 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 29.3)
+[node name="RuleBottom" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/WestCanopy" unique_id=2117798014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.272, 0.06)
+mesh = SubResource("Mesh_002")
 
-[node name="canteen_table7" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1672416049 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.3, 0.25, 31.9)
+[node name="RuleTop" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/WestCanopy" unique_id=531691567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.272, 0.06)
+mesh = SubResource("Mesh_002")
 
-[node name="canteen_table8" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1042969621 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 18.9)
+[node name="Lettering" type="Label3D" parent="Furniture/DiningHall/EntranceSigns/WestCanopy" unique_id=167546632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.066)
+pixel_size = 0.00396
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "学 生 食 堂"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
 
-[node name="canteen_table9" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1855356018 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 21.5)
+[node name="SouthEntrance" type="Node3D" parent="Furniture/DiningHall/EntranceSigns" unique_id=1430511080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, 3.04, 25.16)
 
-[node name="canteen_table10" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=2117100073 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 24.099998)
+[node name="FoldedFrame" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/SouthEntrance" unique_id=31132968]
+mesh = SubResource("Mesh_003")
 
-[node name="canteen_table11" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=2102196724 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 26.699999)
+[node name="EnamelFace" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/SouthEntrance" unique_id=2008488844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044)
+mesh = SubResource("Mesh_004")
 
-[node name="canteen_table12" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1436494441 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 29.3)
+[node name="RuleBottom" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/SouthEntrance" unique_id=13451421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.222, 0.06)
+mesh = SubResource("Mesh_005")
 
-[node name="canteen_table13" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1036066668 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0.25, 31.9)
+[node name="RuleTop" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/SouthEntrance" unique_id=1472515604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.222, 0.06)
+mesh = SubResource("Mesh_005")
 
-[node name="canteen_table14" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=662611375 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 18.9)
+[node name="Lettering" type="Label3D" parent="Furniture/DiningHall/EntranceSigns/SouthEntrance" unique_id=1937391313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.066)
+pixel_size = 0.00333
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "学 生 食 堂"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
 
-[node name="canteen_table15" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=280157234 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 21.5)
+[node name="WestThreshold" type="Node3D" parent="Furniture/DiningHall/EntranceSigns" unique_id=1820855820]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -0.78, 0, 10.9)
 
-[node name="canteen_table16" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1764943579 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 24.099998)
+[node name="Slope" type="Node3D" parent="Furniture/DiningHall/EntranceSigns/WestThreshold" unique_id=1154536755]
+transform = Transform3D(1, 0, 0, 0, 0.9857535, -0.16819668, 0, 0.16819668, 0.9857535, 0, -0.155, 0.7)
 
-[node name="canteen_table17" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1610074898 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 26.699999)
+[node name="Stone" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/WestThreshold/Slope" unique_id=1216852805]
+mesh = SubResource("Mesh_006")
 
-[node name="canteen_table18" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=540221899 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 29.3)
+[node name="Walkable" type="StaticBody3D" parent="Furniture/DiningHall/EntranceSigns/WestThreshold/Slope" unique_id=1440979493]
 
-[node name="canteen_table19" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1120907606 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.7, 0.25, 31.9)
+[node name="Shape" type="CollisionShape3D" parent="Furniture/DiningHall/EntranceSigns/WestThreshold/Slope/Walkable" unique_id=492489620]
+shape = SubResource("Shape_00")
 
-[node name="canteen_table20" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1127523846 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 18.9)
+[node name="SouthThreshold" type="Node3D" parent="Furniture/DiningHall/EntranceSigns" unique_id=1077685679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, 0, 25.03)
 
-[node name="canteen_table21" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=413180186 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 21.5)
+[node name="Slope" type="Node3D" parent="Furniture/DiningHall/EntranceSigns/SouthThreshold" unique_id=1722024638]
+transform = Transform3D(1, 0, 0, 0, 0.9857535, -0.16819668, 0, 0.16819668, 0.9857535, 0, -0.155, 0.7)
 
-[node name="canteen_table22" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=630076271 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 24.099998)
+[node name="Stone" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/SouthThreshold/Slope" unique_id=1763190192]
+mesh = SubResource("Mesh_006")
 
-[node name="canteen_table23" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1837167072 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 26.699999)
+[node name="Walkable" type="StaticBody3D" parent="Furniture/DiningHall/EntranceSigns/SouthThreshold/Slope" unique_id=1746521661]
 
-[node name="canteen_table24" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1092826859 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 29.3)
+[node name="Shape" type="CollisionShape3D" parent="Furniture/DiningHall/EntranceSigns/SouthThreshold/Slope/Walkable" unique_id=382845095]
+shape = SubResource("Shape_00")
 
-[node name="canteen_table25" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1756432505 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.40001, 0.25, 31.9)
+[node name="WestLanding" type="StaticBody3D" parent="Furniture/DiningHall/EntranceSigns" unique_id=276456375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, -0.11, 10.9)
 
-[node name="canteen_table26" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=595849848 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 18.9)
+[node name="Shape" type="CollisionShape3D" parent="Furniture/DiningHall/EntranceSigns/WestLanding" unique_id=1583294670]
+shape = SubResource("Shape_01")
 
-[node name="canteen_table27" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1368157032 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 21.5)
+[node name="Dining" type="Node3D" parent="Furniture/DiningHall" unique_id=762316988]
 
-[node name="canteen_table28" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=747213847 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 24.099998)
+[node name="NorthSeating" type="Node3D" parent="Furniture/DiningHall/Dining" unique_id=248889471]
 
-[node name="canteen_table29" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1597635190 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 26.699999)
+[node name="Table11" type="Node3D" parent="Furniture/DiningHall/Dining/NorthSeating" unique_id=1497727088 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, 3.3)
 
-[node name="canteen_table30" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=316123414 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 29.3)
+[node name="Table12" type="Node3D" parent="Furniture/DiningHall/Dining/NorthSeating" unique_id=1881004130 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 0, 3.3)
 
-[node name="canteen_table31" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1935822109 instance=ExtResource("2_ds1ei")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.1, 0.25, 31.9)
+[node name="Table13" type="Node3D" parent="Furniture/DiningHall/Dining/NorthSeating" unique_id=803137939 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 3.3)
 
-[node name="ceiling_light2" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1660630612 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 148.21251, 4.17, 18.46)
+[node name="Table14" type="Node3D" parent="Furniture/DiningHall/Dining/NorthSeating" unique_id=1064653939 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.45, 0, 3.3)
 
-[node name="ceiling_light3" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=363945012 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 152.4375, 4.17, 18.46)
+[node name="Table21" type="Node3D" parent="Furniture/DiningHall/Dining/NorthSeating" unique_id=968585740 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, 6.6)
 
-[node name="ceiling_light4" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1989657819 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 156.6625, 4.17, 18.46)
+[node name="Table22" type="Node3D" parent="Furniture/DiningHall/Dining/NorthSeating" unique_id=1740845271 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 0, 6.6)
 
-[node name="ceiling_light5" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=794027354 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 160.8875, 4.17, 18.46)
+[node name="Table23" type="Node3D" parent="Furniture/DiningHall/Dining/NorthSeating" unique_id=1530261191 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 6.6)
 
-[node name="ceiling_light6" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1395067421 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 148.21251, 4.17, 22.38)
+[node name="Table24" type="Node3D" parent="Furniture/DiningHall/Dining/NorthSeating" unique_id=1350694889 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.45, 0, 6.6)
 
-[node name="ceiling_light7" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1755547389 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 152.4375, 4.17, 22.38)
+[node name="SouthSeating" type="Node3D" parent="Furniture/DiningHall/Dining" unique_id=947041460]
 
-[node name="ceiling_light8" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=679411039 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 156.6625, 4.17, 22.38)
+[node name="Table11" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=854366055 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, 13.8)
 
-[node name="ceiling_light9" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=863650660 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 160.8875, 4.17, 22.38)
+[node name="Table12" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=639744566 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 0, 13.8)
 
-[node name="ceiling_light10" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1678547696 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 148.21251, 4.17, 26.3)
+[node name="Table13" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=98579887 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 13.8)
 
-[node name="ceiling_light11" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1255861068 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 152.4375, 4.17, 26.3)
+[node name="Table14" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=1473308898 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.45, 0, 13.8)
 
-[node name="ceiling_light12" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=441897402 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 156.6625, 4.17, 26.3)
+[node name="Table21" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=672502810 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, 17.1)
 
-[node name="ceiling_light13" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1324296878 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 160.8875, 4.17, 26.3)
+[node name="Table22" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=880858874 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 0, 17.1)
 
-[node name="ceiling_light14" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=520377478 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 148.21251, 4.17, 30.22)
+[node name="Table23" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=584474057 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 17.1)
 
-[node name="ceiling_light15" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=804666771 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 152.4375, 4.17, 30.22)
+[node name="Table24" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=264416907 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.45, 0, 17.1)
 
-[node name="ceiling_light16" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=2043230227 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 156.6625, 4.17, 30.22)
+[node name="Table31" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=1441954605 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, 20.4)
 
-[node name="ceiling_light17" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=732065009 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 160.8875, 4.17, 30.22)
+[node name="Table32" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=1508215751 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 0, 20.4)
 
-[node name="ceiling_light18" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=578901076 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 148.21251, 4.17, 34.14)
+[node name="Table33" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=1993447724 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 20.4)
 
-[node name="ceiling_light19" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=2018657416 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 152.4375, 4.17, 34.14)
+[node name="Table34" type="Node3D" parent="Furniture/DiningHall/Dining/SouthSeating" unique_id=2133936650 instance=ExtResource("2_ds1ei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.45, 0, 20.4)
 
-[node name="ceiling_light20" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1173281326 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 156.6625, 4.17, 34.14)
+[node name="UtensilStation" type="Node3D" parent="Furniture/DiningHall" unique_id=1858319260]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 0.95, 0, 6.2)
 
-[node name="ceiling_light21" type="Node3D" parent="Furniture/north_1F_canteen" unique_id=1033647127 instance=ExtResource("3_64am2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 160.8875, 4.17, 34.14)
+[node name="Base" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=1320612850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0)
+mesh = SubResource("Mesh_007")
+
+[node name="Trolley" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=539438647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("Mesh_008")
+
+[node name="Worktop" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=252781906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
+mesh = SubResource("Mesh_009")
+
+[node name="TrolleyCollision" type="StaticBody3D" parent="Furniture/DiningHall/UtensilStation" unique_id=1404590045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/DiningHall/UtensilStation/TrolleyCollision" unique_id=1857558197]
+shape = SubResource("Shape_02")
+
+[node name="Tray0" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=1490128614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.95, 0)
+mesh = SubResource("Mesh_010")
+
+[node name="Tray1" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=1213950749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.984, 0)
+mesh = SubResource("Mesh_011")
+
+[node name="Tray2" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=1302552055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 1.018, 0)
+mesh = SubResource("Mesh_010")
+
+[node name="Tray3" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=212008936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 1.052, 0)
+mesh = SubResource("Mesh_011")
+
+[node name="Tray4" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=497611593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 1.086, 0)
+mesh = SubResource("Mesh_010")
+
+[node name="Tray5" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=1417545677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 1.12, 0)
+mesh = SubResource("Mesh_011")
+
+[node name="Tray6" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=1498435391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 1.154, 0)
+mesh = SubResource("Mesh_010")
+
+[node name="Tray7" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation" unique_id=466170449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 1.188, 0)
+mesh = SubResource("Mesh_011")
+
+[node name="Chopsticks" type="Node3D" parent="Furniture/DiningHall/UtensilStation" unique_id=1214574193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.93, -0.035)
+
+[node name="Holder" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Chopsticks" unique_id=1799044344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.079, 0)
+mesh = SubResource("Mesh_012")
+
+[node name="Rim" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Chopsticks" unique_id=1560028177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.157, 0)
+mesh = SubResource("Mesh_013")
+
+[node name="Inset" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Chopsticks" unique_id=1401112605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.171, 0)
+mesh = SubResource("Mesh_014")
+
+[node name="Label" type="Label3D" parent="Furniture/DiningHall/UtensilStation/Chopsticks" unique_id=580423583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.084, 0.207)
+pixel_size = 0.00074
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "筷子"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Handle0" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Chopsticks" unique_id=1619220763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.24, 0.036)
+mesh = SubResource("Mesh_015")
+
+[node name="Handle1" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Chopsticks" unique_id=318888302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0575, 0.24, -0.036)
+mesh = SubResource("Mesh_015")
+
+[node name="Handle2" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Chopsticks" unique_id=1059416907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.036)
+mesh = SubResource("Mesh_015")
+
+[node name="Handle3" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Chopsticks" unique_id=1715236940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0575, 0.24, -0.036)
+mesh = SubResource("Mesh_015")
+
+[node name="Handle4" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Chopsticks" unique_id=143516116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0.24, 0.036)
+mesh = SubResource("Mesh_015")
+
+[node name="Spoons" type="Node3D" parent="Furniture/DiningHall/UtensilStation" unique_id=66978020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 0.93, -0.035)
+
+[node name="Holder" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=704124960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.079, 0)
+mesh = SubResource("Mesh_012")
+
+[node name="Rim" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=1833972298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.157, 0)
+mesh = SubResource("Mesh_013")
+
+[node name="Inset" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=1017176885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.171, 0)
+mesh = SubResource("Mesh_014")
+
+[node name="Label" type="Label3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=873931489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.084, 0.207)
+pixel_size = 0.00074
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "勺子"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Handle0" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=1167164548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.24, 0.036)
+mesh = SubResource("Mesh_016")
+
+[node name="Bowl0" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=1547193613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.342, 0.036)
+mesh = SubResource("Mesh_017")
+
+[node name="Handle1" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=1485810213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0575, 0.24, -0.036)
+mesh = SubResource("Mesh_016")
+
+[node name="Bowl1" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=1600363416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0575, 0.342, -0.036)
+mesh = SubResource("Mesh_017")
+
+[node name="Handle2" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=1456984101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.036)
+mesh = SubResource("Mesh_016")
+
+[node name="Bowl2" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=1591898199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.342, 0.036)
+mesh = SubResource("Mesh_017")
+
+[node name="Handle3" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=519022520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0575, 0.24, -0.036)
+mesh = SubResource("Mesh_016")
+
+[node name="Bowl3" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=396539713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0575, 0.342, -0.036)
+mesh = SubResource("Mesh_017")
+
+[node name="Handle4" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=1531560842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0.24, 0.036)
+mesh = SubResource("Mesh_016")
+
+[node name="Bowl4" type="MeshInstance3D" parent="Furniture/DiningHall/UtensilStation/Spoons" unique_id=1592132860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0.342, 0.036)
+mesh = SubResource("Mesh_017")
+
+[node name="PickupSign" type="Label3D" parent="Furniture/DiningHall/UtensilStation" unique_id=963466144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0.381)
+pixel_size = 0.00203
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "自 助 餐 具"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="MealService" type="Node3D" parent="Furniture/DiningHall" unique_id=1472152609]
+
+[node name="FrontSkirting" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=731661469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.82, 0.51, 11.7)
+mesh = SubResource("Mesh_018")
+
+[node name="Kickplate" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=856624677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.77, 0.1, 11.7)
+mesh = SubResource("Mesh_019")
+
+[node name="Countertop" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=773126638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.645, 1.076, 11.7)
+mesh = SubResource("Mesh_020")
+
+[node name="FasciaSeam1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=968456678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 2.55)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=1087079051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 3.83)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam3" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=640358922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 5.11)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam4" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=783071706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 6.39)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam5" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=1970640864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 7.67)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam6" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=2008192683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 8.95)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam7" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=134888184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 10.23)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam8" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=1616849239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 11.51)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam9" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=674020629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 12.79)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam10" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=652234672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 14.07)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam11" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=1889951883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 15.35)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam12" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=1399964255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 16.63)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam13" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=986443892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 17.91)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam14" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=1331755509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 19.19)
+mesh = SubResource("Mesh_021")
+
+[node name="FasciaSeam15" type="MeshInstance3D" parent="Furniture/DiningHall/MealService" unique_id=672461671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.775, 0.572, 20.47)
+mesh = SubResource("Mesh_021")
+
+[node name="Window1" type="Node3D" parent="Furniture/DiningHall/MealService" unique_id=519240253]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 21.5, 0, 4.15)
+
+[node name="Fascia" type="Node3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=578699099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.84, 0.16)
+
+[node name="FoldedFrame" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1/Fascia" unique_id=1608475862]
+mesh = SubResource("Mesh_022")
+
+[node name="EnamelFace" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1/Fascia" unique_id=521087056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044)
+mesh = SubResource("Mesh_023")
+
+[node name="RuleBottom" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1/Fascia" unique_id=1057842007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.247, 0.06)
+mesh = SubResource("Mesh_024")
+
+[node name="RuleTop" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1/Fascia" unique_id=923935583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.247, 0.06)
+mesh = SubResource("Mesh_024")
+
+[node name="Lettering" type="Label3D" parent="Furniture/DiningHall/MealService/Window1/Fascia" unique_id=902856491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.066)
+pixel_size = 0.00302
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "01   快餐"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="TraySlide" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=96159446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.89)
+mesh = SubResource("Mesh_025")
+
+[node name="Bracket0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1656769206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0.96, 0.79)
+mesh = SubResource("Mesh_026")
+
+[node name="Bracket1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1030064034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0.96, 0.79)
+mesh = SubResource("Mesh_026")
+
+[node name="Pan0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1863925495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1696571403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=844181925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=899103393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.224, -0.6)
+mesh = SubResource("Mesh_030")
+
+[node name="Serving00" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=205806707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.945, 1.244, -0.656)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving01" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=692381185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 1.244, -0.675)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving02" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=550649754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.825, 1.244, -0.539)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving03" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1979115889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.645, 1.244, -0.546)
+mesh = SubResource("Mesh_031")
+
+[node name="Pan1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1275497369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1968077764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=177546356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1914221015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.224, -0.6)
+mesh = SubResource("Mesh_032")
+
+[node name="Serving10" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=93981590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.145, 1.244, -0.656)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving11" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=203796337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.244, -0.675)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving12" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=139446713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.244, -0.539)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving13" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1555957999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 1.244, -0.546)
+mesh = SubResource("Mesh_033")
+
+[node name="Pan2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=469759076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1597902639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=244424664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1516791899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.224, -0.6)
+mesh = SubResource("Mesh_034")
+
+[node name="Serving20" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=549395629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.655, 1.244, -0.656)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving21" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1135090815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 1.244, -0.675)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving22" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=460094429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.775, 1.244, -0.539)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving23" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=164369457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.955, 1.244, -0.546)
+mesh = SubResource("Mesh_035")
+
+[node name="QueueLine" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1392217555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009, 2.45)
+mesh = SubResource("Mesh_036")
+
+[node name="QueueEnd0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=761047199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.009, 2.54)
+mesh = SubResource("Mesh_037")
+
+[node name="QueueEnd1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window1" unique_id=1634736403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.009, 2.54)
+mesh = SubResource("Mesh_037")
+
+[node name="Window2" type="Node3D" parent="Furniture/DiningHall/MealService" unique_id=1290466701]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 21.5, 0, 7.8)
+
+[node name="Fascia" type="Node3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1828959083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.84, 0.16)
+
+[node name="FoldedFrame" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2/Fascia" unique_id=1825994694]
+mesh = SubResource("Mesh_022")
+
+[node name="EnamelFace" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2/Fascia" unique_id=921060417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044)
+mesh = SubResource("Mesh_023")
+
+[node name="RuleBottom" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2/Fascia" unique_id=79130109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.247, 0.06)
+mesh = SubResource("Mesh_024")
+
+[node name="RuleTop" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2/Fascia" unique_id=1026820639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.247, 0.06)
+mesh = SubResource("Mesh_024")
+
+[node name="Lettering" type="Label3D" parent="Furniture/DiningHall/MealService/Window2/Fascia" unique_id=62245251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.066)
+pixel_size = 0.00302
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "02   快餐"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="TraySlide" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1413159839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.89)
+mesh = SubResource("Mesh_025")
+
+[node name="Bracket0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1792020443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0.96, 0.79)
+mesh = SubResource("Mesh_026")
+
+[node name="Bracket1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1130626937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0.96, 0.79)
+mesh = SubResource("Mesh_026")
+
+[node name="Pan0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1885710748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1801399546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1647571206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=759935557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.224, -0.6)
+mesh = SubResource("Mesh_030")
+
+[node name="Serving00" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1294741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.945, 1.244, -0.656)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving01" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1055964895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 1.244, -0.675)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving02" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=173683675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.825, 1.244, -0.539)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving03" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1913680848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.645, 1.244, -0.546)
+mesh = SubResource("Mesh_031")
+
+[node name="Pan1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1618792556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=405890252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1041753331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=943674508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.224, -0.6)
+mesh = SubResource("Mesh_032")
+
+[node name="Serving10" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1599521536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.145, 1.244, -0.656)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving11" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=543967407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.244, -0.675)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving12" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=398006476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.244, -0.539)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving13" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1838361614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 1.244, -0.546)
+mesh = SubResource("Mesh_033")
+
+[node name="Pan2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1853919048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=2047169413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=944400917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=773814555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.224, -0.6)
+mesh = SubResource("Mesh_034")
+
+[node name="Serving20" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=911949697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.655, 1.244, -0.656)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving21" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1937267591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 1.244, -0.675)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving22" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=884923549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.775, 1.244, -0.539)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving23" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1875758302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.955, 1.244, -0.546)
+mesh = SubResource("Mesh_035")
+
+[node name="QueueLine" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1385144758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009, 2.45)
+mesh = SubResource("Mesh_036")
+
+[node name="QueueEnd0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1654223427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.009, 2.54)
+mesh = SubResource("Mesh_037")
+
+[node name="QueueEnd1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window2" unique_id=1196773040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.009, 2.54)
+mesh = SubResource("Mesh_037")
+
+[node name="Window3" type="Node3D" parent="Furniture/DiningHall/MealService" unique_id=121616924]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 21.5, 0, 14.35)
+
+[node name="Fascia" type="Node3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1689033477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.84, 0.16)
+
+[node name="FoldedFrame" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3/Fascia" unique_id=1151516389]
+mesh = SubResource("Mesh_022")
+
+[node name="EnamelFace" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3/Fascia" unique_id=1249704638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044)
+mesh = SubResource("Mesh_023")
+
+[node name="RuleBottom" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3/Fascia" unique_id=1776984178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.247, 0.06)
+mesh = SubResource("Mesh_024")
+
+[node name="RuleTop" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3/Fascia" unique_id=1634671182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.247, 0.06)
+mesh = SubResource("Mesh_024")
+
+[node name="Lettering" type="Label3D" parent="Furniture/DiningHall/MealService/Window3/Fascia" unique_id=1297380908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.066)
+pixel_size = 0.00302
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "03   快餐"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="TraySlide" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1249248758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.89)
+mesh = SubResource("Mesh_025")
+
+[node name="Bracket0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1191875000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0.96, 0.79)
+mesh = SubResource("Mesh_026")
+
+[node name="Bracket1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1769264258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0.96, 0.79)
+mesh = SubResource("Mesh_026")
+
+[node name="Pan0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=232070355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1672896067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=288179060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=21797990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.224, -0.6)
+mesh = SubResource("Mesh_030")
+
+[node name="Serving00" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1065923710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.945, 1.244, -0.656)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving01" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=412140064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 1.244, -0.675)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving02" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1793285369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.825, 1.244, -0.539)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving03" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1624761160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.645, 1.244, -0.546)
+mesh = SubResource("Mesh_031")
+
+[node name="Pan1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1320453905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1632717363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=92004703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=2028361545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.224, -0.6)
+mesh = SubResource("Mesh_032")
+
+[node name="Serving10" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1439791422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.145, 1.244, -0.656)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving11" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1667561959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.244, -0.675)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving12" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1852972678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.244, -0.539)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving13" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1775270971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 1.244, -0.546)
+mesh = SubResource("Mesh_033")
+
+[node name="Pan2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1312695085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=936735293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=419617767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=465981907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.224, -0.6)
+mesh = SubResource("Mesh_034")
+
+[node name="Serving20" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=534831260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.655, 1.244, -0.656)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving21" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=207763641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 1.244, -0.675)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving22" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1991270993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.775, 1.244, -0.539)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving23" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=695307194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.955, 1.244, -0.546)
+mesh = SubResource("Mesh_035")
+
+[node name="QueueLine" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1719011583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009, 2.45)
+mesh = SubResource("Mesh_036")
+
+[node name="QueueEnd0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=743877654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.009, 2.54)
+mesh = SubResource("Mesh_037")
+
+[node name="QueueEnd1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window3" unique_id=1610378919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.009, 2.54)
+mesh = SubResource("Mesh_037")
+
+[node name="Window4" type="Node3D" parent="Furniture/DiningHall/MealService" unique_id=874358444]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 21.5, 0, 18.65)
+
+[node name="Fascia" type="Node3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=2140172957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.84, 0.16)
+
+[node name="FoldedFrame" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4/Fascia" unique_id=1729616824]
+mesh = SubResource("Mesh_022")
+
+[node name="EnamelFace" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4/Fascia" unique_id=2023736306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044)
+mesh = SubResource("Mesh_023")
+
+[node name="RuleBottom" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4/Fascia" unique_id=486861165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.247, 0.06)
+mesh = SubResource("Mesh_024")
+
+[node name="RuleTop" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4/Fascia" unique_id=1477516030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.247, 0.06)
+mesh = SubResource("Mesh_024")
+
+[node name="Lettering" type="Label3D" parent="Furniture/DiningHall/MealService/Window4/Fascia" unique_id=1559810074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.066)
+pixel_size = 0.00302
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "04   快餐"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="TraySlide" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=2041640555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.89)
+mesh = SubResource("Mesh_025")
+
+[node name="Bracket0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1889234007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0.96, 0.79)
+mesh = SubResource("Mesh_026")
+
+[node name="Bracket1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=506389127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0.96, 0.79)
+mesh = SubResource("Mesh_026")
+
+[node name="Pan0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=648036220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=2014951001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=814951059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1911949842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.224, -0.6)
+mesh = SubResource("Mesh_030")
+
+[node name="Serving00" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1876160558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.945, 1.244, -0.656)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving01" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1851080532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 1.244, -0.675)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving02" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1652040589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.825, 1.244, -0.539)
+mesh = SubResource("Mesh_031")
+
+[node name="Serving03" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=980462751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.645, 1.244, -0.546)
+mesh = SubResource("Mesh_031")
+
+[node name="Pan1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=617069905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=677487799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=620969778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=497041782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.224, -0.6)
+mesh = SubResource("Mesh_032")
+
+[node name="Serving10" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1968205682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.145, 1.244, -0.656)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving11" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1711343827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.244, -0.675)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving12" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1615323527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.244, -0.539)
+mesh = SubResource("Mesh_033")
+
+[node name="Serving13" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=722460666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 1.244, -0.546)
+mesh = SubResource("Mesh_033")
+
+[node name="Pan2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=812476884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.15, -0.6)
+mesh = SubResource("Mesh_027")
+
+[node name="PanLip2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1503797340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.202, -0.6)
+mesh = SubResource("Mesh_028")
+
+[node name="Well2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=779655052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.214, -0.6)
+mesh = SubResource("Mesh_029")
+
+[node name="Food2" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=859559062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.224, -0.6)
+mesh = SubResource("Mesh_034")
+
+[node name="Serving20" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=526527784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.655, 1.244, -0.656)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving21" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1148175946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 1.244, -0.675)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving22" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=960547419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.775, 1.244, -0.539)
+mesh = SubResource("Mesh_035")
+
+[node name="Serving23" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=278370078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.955, 1.244, -0.546)
+mesh = SubResource("Mesh_035")
+
+[node name="QueueLine" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=320112819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009, 2.45)
+mesh = SubResource("Mesh_036")
+
+[node name="QueueEnd0" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=1564034334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.009, 2.54)
+mesh = SubResource("Mesh_037")
+
+[node name="QueueEnd1" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/Window4" unique_id=335414308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.009, 2.54)
+mesh = SubResource("Mesh_037")
+
+[node name="MenuDisplay" type="Node3D" parent="Furniture/DiningHall/MealService" unique_id=639772389]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 21.33, 2.13, 10.75)
+
+[node name="Bezel" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/MenuDisplay" unique_id=547254802]
+mesh = SubResource("Mesh_038")
+
+[node name="Glass" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/MenuDisplay" unique_id=2029615818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.069)
+mesh = SubResource("Mesh_039")
+
+[node name="Rule" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/MenuDisplay" unique_id=1964122330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.304, 0.085)
+mesh = SubResource("Mesh_040")
+
+[node name="Separator" type="MeshInstance3D" parent="Furniture/DiningHall/MealService/MenuDisplay" unique_id=1379181443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19, 0.085)
+mesh = SubResource("Mesh_041")
+
+[node name="Heading" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay" unique_id=1212966822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.09)
+pixel_size = 0.00292
+double_sided = false
+modulate = Color(0.56, 0.91, 0.82, 1)
+text = "今日菜品"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="PageOne" type="Node3D" parent="Furniture/DiningHall/MealService/MenuDisplay" unique_id=863659408]
+
+[node name="Dish0" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageOne" unique_id=1120540110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.105, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "红烧豆腐饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Dish1" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageOne" unique_id=2018979832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.105, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "番茄炒蛋饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Dish2" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageOne" unique_id=1158254901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, -0.185, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "香菇青菜饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Dish3" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageOne" unique_id=710479916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -0.185, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "土豆烧鸡饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Dish4" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageOne" unique_id=542160495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, -0.475, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "鱼香肉丝饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Dish5" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageOne" unique_id=1298762145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -0.475, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "青椒肉片饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="PageNumber" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageOne" unique_id=1099286278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.686, 0.09)
+pixel_size = 0.00086
+double_sided = false
+modulate = Color(0.56, 0.91, 0.82, 1)
+text = "1/2"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="PageTwo" type="Node3D" parent="Furniture/DiningHall/MealService/MenuDisplay" unique_id=1205868445]
+visible = false
+
+[node name="Dish0" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageTwo" unique_id=1352372014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.105, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "葱油鸡腿饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Dish1" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageTwo" unique_id=43468667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.105, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "咖喱鸡块饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Dish2" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageTwo" unique_id=260576993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, -0.185, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "黑椒牛柳饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Dish3" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageTwo" unique_id=1466075973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -0.185, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "酱烧茄子饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Dish4" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageTwo" unique_id=1684282070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, -0.475, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "梅菜扣肉饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Dish5" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageTwo" unique_id=1346156283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -0.475, 0.09)
+pixel_size = 0.00163
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "木耳肉片饭"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="PageNumber" type="Label3D" parent="Furniture/DiningHall/MealService/MenuDisplay/PageTwo" unique_id=1321701612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.686, 0.09)
+pixel_size = 0.00086
+double_sided = false
+modulate = Color(0.56, 0.91, 0.82, 1)
+text = "2/2"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="MenuPlayer" type="AnimationPlayer" parent="Furniture/DiningHall/MealService/MenuDisplay" unique_id=163930908]
+libraries/ = SubResource("MenuAnimations")
+autoplay = &"roll_menu"
+
+[node name="VisibleKitchen" type="Node3D" parent="Furniture/DiningHall" unique_id=1438928982]
+
+[node name="PrepBench0" type="Node3D" parent="Furniture/DiningHall/VisibleKitchen" unique_id=1967883119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 4.4)
+
+[node name="SteelTop" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=747968735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("Mesh_042")
+
+[node name="Shelf" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=1045013986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("Mesh_043")
+
+[node name="Leg0" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=435958624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.49, -1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg1" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=1123887003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.49, 1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg2" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=595139361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.49, -1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg3" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=562924122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.49, 1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="StockPot" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=646269120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, -0.72)
+mesh = SubResource("Mesh_045")
+
+[node name="PotLid" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=748804119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.515, -0.72)
+mesh = SubResource("Mesh_046")
+
+[node name="LidHandle" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=1118250674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, -0.72)
+mesh = SubResource("Mesh_047")
+
+[node name="Board" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=1212779834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.015, 0.6)
+mesh = SubResource("Mesh_048")
+
+[node name="Canopy" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=1986296633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -0.58)
+mesh = SubResource("Mesh_049")
+
+[node name="Duct" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench0" unique_id=1423983636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.37, -0.58)
+mesh = SubResource("Mesh_050")
+
+[node name="PrepBench1" type="Node3D" parent="Furniture/DiningHall/VisibleKitchen" unique_id=1360037857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 8)
+
+[node name="SteelTop" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=309087813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("Mesh_042")
+
+[node name="Shelf" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=545079008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("Mesh_043")
+
+[node name="Leg0" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=1381355073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.49, -1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg1" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=1959371080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.49, 1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg2" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=189761015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.49, -1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg3" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=1139676725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.49, 1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="StockPot" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=1161430795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, -0.72)
+mesh = SubResource("Mesh_045")
+
+[node name="PotLid" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=669035958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.515, -0.72)
+mesh = SubResource("Mesh_046")
+
+[node name="LidHandle" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=760667684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, -0.72)
+mesh = SubResource("Mesh_047")
+
+[node name="Board" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=75108810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.015, 0.6)
+mesh = SubResource("Mesh_048")
+
+[node name="Canopy" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=1587414407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -0.58)
+mesh = SubResource("Mesh_049")
+
+[node name="Duct" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench1" unique_id=1122407219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.37, -0.58)
+mesh = SubResource("Mesh_050")
+
+[node name="PrepBench2" type="Node3D" parent="Furniture/DiningHall/VisibleKitchen" unique_id=969329699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 14.3)
+
+[node name="SteelTop" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=1572409219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("Mesh_042")
+
+[node name="Shelf" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=1878765945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("Mesh_043")
+
+[node name="Leg0" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=1055272531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.49, -1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg1" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=1598986873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.49, 1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg2" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=355921647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.49, -1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg3" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=1758751352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.49, 1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="StockPot" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=975800707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, -0.72)
+mesh = SubResource("Mesh_045")
+
+[node name="PotLid" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=1252102046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.515, -0.72)
+mesh = SubResource("Mesh_046")
+
+[node name="LidHandle" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=542185850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, -0.72)
+mesh = SubResource("Mesh_047")
+
+[node name="Board" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=1548836112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.015, 0.6)
+mesh = SubResource("Mesh_048")
+
+[node name="Canopy" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=2796252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -0.58)
+mesh = SubResource("Mesh_049")
+
+[node name="Duct" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench2" unique_id=1636613273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.37, -0.58)
+mesh = SubResource("Mesh_050")
+
+[node name="PrepBench3" type="Node3D" parent="Furniture/DiningHall/VisibleKitchen" unique_id=1098863158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 18.7)
+
+[node name="SteelTop" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=1365513810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("Mesh_042")
+
+[node name="Shelf" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=1137739345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("Mesh_043")
+
+[node name="Leg0" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=793861310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.49, -1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg1" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=433395382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.49, 1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg2" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=1865416705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.49, -1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="Leg3" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=1825883782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.49, 1.35)
+mesh = SubResource("Mesh_044")
+
+[node name="StockPot" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=2005576452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, -0.72)
+mesh = SubResource("Mesh_045")
+
+[node name="PotLid" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=894156046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.515, -0.72)
+mesh = SubResource("Mesh_046")
+
+[node name="LidHandle" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=1097543814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, -0.72)
+mesh = SubResource("Mesh_047")
+
+[node name="Board" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=979889895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.015, 0.6)
+mesh = SubResource("Mesh_048")
+
+[node name="Canopy" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=784656273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -0.58)
+mesh = SubResource("Mesh_049")
+
+[node name="Duct" type="MeshInstance3D" parent="Furniture/DiningHall/VisibleKitchen/PrepBench3" unique_id=1950720130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.37, -0.58)
+mesh = SubResource("Mesh_050")
+
+[node name="TrayReturn" type="Node3D" parent="Furniture/DiningHall" unique_id=1124956963]
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 18.1, 0, 24.12)
+
+[node name="Plinth" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=757702726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("Mesh_051")
+
+[node name="Cabinet" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=415897656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 0)
+mesh = SubResource("Mesh_052")
+
+[node name="SteelTop" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=1268460266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
+mesh = SubResource("Mesh_053")
+
+[node name="CabinetCollision" type="StaticBody3D" parent="Furniture/DiningHall/TrayReturn" unique_id=1401146891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/DiningHall/TrayReturn/CabinetCollision" unique_id=203316540]
+shape = SubResource("Shape_03")
+
+[node name="DropLip0" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=1965148611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 0.99, -0.03)
+mesh = SubResource("Mesh_054")
+
+[node name="DropWell0" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=831735693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 1.005, -0.03)
+mesh = SubResource("Mesh_055")
+
+[node name="DropLip1" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=2037133499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.99, -0.03)
+mesh = SubResource("Mesh_054")
+
+[node name="DropWell1" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=987136461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.005, -0.03)
+mesh = SubResource("Mesh_055")
+
+[node name="Tray0" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=1067707200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, 0.996, 0.02)
+mesh = SubResource("Mesh_056")
+
+[node name="Tray1" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=1571594066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, 1.038, 0.02)
+mesh = SubResource("Mesh_057")
+
+[node name="Tray2" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=1700431231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, 1.08, 0.02)
+mesh = SubResource("Mesh_056")
+
+[node name="Tray3" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=127313563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, 1.122, 0.02)
+mesh = SubResource("Mesh_057")
+
+[node name="Tray4" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=183897209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, 1.164, 0.02)
+mesh = SubResource("Mesh_056")
+
+[node name="SignPost0" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=969820662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.36, 1.4, -0.37)
+mesh = SubResource("Mesh_058")
+
+[node name="SignPost1" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn" unique_id=1638924081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 1.4, -0.37)
+mesh = SubResource("Mesh_058")
+
+[node name="Sign" type="Node3D" parent="Furniture/DiningHall/TrayReturn" unique_id=432472968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, -0.37)
+
+[node name="FoldedFrame" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn/Sign" unique_id=1117911329]
+mesh = SubResource("Mesh_059")
+
+[node name="EnamelFace" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn/Sign" unique_id=2140709656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044)
+mesh = SubResource("Mesh_060")
+
+[node name="RuleBottom" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn/Sign" unique_id=1178171714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.162, 0.06)
+mesh = SubResource("Mesh_061")
+
+[node name="RuleTop" type="MeshInstance3D" parent="Furniture/DiningHall/TrayReturn/Sign" unique_id=716803919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.162, 0.06)
+mesh = SubResource("Mesh_061")
+
+[node name="Lettering" type="Label3D" parent="Furniture/DiningHall/TrayReturn/Sign" unique_id=1970329195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.066)
+pixel_size = 0.0025
+double_sided = false
+modulate = Color(0.99, 0.97, 0.87, 1)
+text = "餐 盘 回 收"
+font = SubResource("SignFont")
+font_size = 96
+outline_size = 0
+
+[node name="Lighting" type="Node3D" parent="Furniture/DiningHall" unique_id=106061000]
+
+[node name="Fixture00" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=617008463 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 5.2, 3.93, 4.95)
+
+[node name="Fixture01" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=1239051807 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 5.2, 3.93, 10.7)
+
+[node name="Fixture02" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=18270107 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 5.2, 3.93, 16.1)
+
+[node name="Diffuse00" type="OmniLight3D" parent="Furniture/DiningHall/Lighting" unique_id=1059721610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 3.38, 6.6)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 0.55
+light_specular = 0.24
+omni_range = 7.2
+omni_attenuation = 1.1
+
+[node name="Diffuse01" type="OmniLight3D" parent="Furniture/DiningHall/Lighting" unique_id=1466045962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 3.38, 18)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 0.55
+light_specular = 0.24
+omni_range = 7.2
+omni_attenuation = 1.1
+
+[node name="Fixture10" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=719170864 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.6, 3.93, 4.95)
+
+[node name="Fixture11" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=609211941 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.6, 3.93, 10.7)
+
+[node name="Fixture12" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=2013792914 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.6, 3.93, 16.1)
+
+[node name="Fixture13" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=389973544 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.6, 3.93, 21.1)
+
+[node name="Diffuse10" type="OmniLight3D" parent="Furniture/DiningHall/Lighting" unique_id=1696047092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 3.38, 6.6)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 0.55
+light_specular = 0.24
+omni_range = 7.2
+omni_attenuation = 1.1
+
+[node name="Diffuse11" type="OmniLight3D" parent="Furniture/DiningHall/Lighting" unique_id=1797081064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 3.38, 18)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 0.55
+light_specular = 0.24
+omni_range = 7.2
+omni_attenuation = 1.1
+
+[node name="Fixture20" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=1674745309 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 18.25, 3.93, 4.95)
+
+[node name="Fixture21" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=975035179 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 18.25, 3.93, 10.7)
+
+[node name="Fixture22" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=160300942 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 18.25, 3.93, 16.1)
+
+[node name="Fixture23" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=1056854758 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 18.25, 3.93, 21.1)
+
+[node name="Diffuse20" type="OmniLight3D" parent="Furniture/DiningHall/Lighting" unique_id=2061035521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.25, 3.38, 6.6)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 0.55
+light_specular = 0.24
+omni_range = 7.2
+omni_attenuation = 1.1
+
+[node name="Diffuse21" type="OmniLight3D" parent="Furniture/DiningHall/Lighting" unique_id=352088533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.25, 3.38, 18)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 0.55
+light_specular = 0.24
+omni_range = 7.2
+omni_attenuation = 1.1
+
+[node name="Fixture30" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=37369699 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 24.3, 3.93, 4.95)
+
+[node name="Fixture31" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=118675901 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 24.3, 3.93, 10.7)
+
+[node name="Fixture32" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=1395317733 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 24.3, 3.93, 16.1)
+
+[node name="Fixture33" type="Node3D" parent="Furniture/DiningHall/Lighting" unique_id=424333332 instance=ExtResource("3_64am2")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 24.3, 3.93, 21.1)
+
+[node name="Diffuse30" type="OmniLight3D" parent="Furniture/DiningHall/Lighting" unique_id=380712093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.3, 3.38, 6.6)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 0.55
+light_specular = 0.24
+omni_range = 7.2
+omni_attenuation = 1.1
+
+[node name="Diffuse31" type="OmniLight3D" parent="Furniture/DiningHall/Lighting" unique_id=433105168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.3, 3.38, 18)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 0.55
+light_specular = 0.24
+omni_range = 7.2
+omni_attenuation = 1.1
 
 [node name="Interactables" type="Node3D" parent="." unique_id=21909706]
 
