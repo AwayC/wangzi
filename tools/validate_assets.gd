@@ -3,7 +3,8 @@ extends SceneTree
 ##   1. 清单是最新的（与重新扫描的结果一致）；
 ##   2. 清单里每个地址的文件都存在，记录的依赖都存在；
 ##   3. 业务代码（game/ ui/）里没有绕过 Assets 直接加载资源目录的路径（preload 脚本 .gd 不算）；
-##   4. 每个面板场景：根节点挂了面板脚本、PANEL.address 与场景位置一致、脚本里的 %名字 在场景里都存在。
+##   4. 每个面板场景：根节点挂了面板脚本、PANEL.address 与场景位置一致、脚本里的 %名字 在场景里都存在；
+##   5. 配置表（res://data/defs/<种类>/）：id 不为空、同一种类里不重复、条目自身校验通过。
 ## 输出 OK / ERR 行，最后一行 RESULT errors=N；有错误时退出码为 1。
 
 const CODE_DIRS := ["res://game", "res://ui"]
@@ -16,6 +17,7 @@ var errors := 0
 func _init() -> void:
 	_check_manifest()
 	_check_code()
+	_check_defs.call_deferred()
 	_check_panels.call_deferred()
 
 
@@ -50,6 +52,14 @@ func _check_panels() -> void:
 		inst.free()
 	print("OK 检查面板 %d 个" % count)
 	_finish()
+
+
+## 配置条目的脚本可能引用 autoload，所以也放到 call_deferred 里。
+func _check_defs() -> void:
+	var errs := Registry.validate_all()
+	for e in errs:
+		_err("配置表：" + e)
+	print("OK 检查配置表")
 
 
 func _err(msg: String) -> void:

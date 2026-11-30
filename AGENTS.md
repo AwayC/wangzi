@@ -8,15 +8,18 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 
 ## 项目现状
 
-**只有基础框架，没有玩法代码。** 早期白盒原型已从仓库移除。
+**只有基础框架和一个联机沙盒，没有玩法代码。** 框架已覆盖 demo D1 需要的服务（见下方"框架用法速查"），本机双开联机可以直接跑（`tools/dual.sh`）。
 
 | 文档 | 内容 |
 | :--- | :--- |
-| `docs/GDD_策划案.md` + `docs/systems/` | 策划案（v3.1，PvE：玩家扮演学生，教导阵营全部是 AI） |
-| `docs/production/01_开发任务拆分.md` | 全部开发任务（编号、依赖、规模、角色、里程碑），分工按编号认领 |
-| `docs/production/02_美术资源清单.md` | 美术 / 音频资源清单与交付规范 |
-| `docs/production/03_玩法原型拆分.md` | 小游戏与交互原型拆分、统一接口契约 |
-| `docs/production/04_地图场景编辑计划.md` | 地图决策：按 MC 原样重建的地块、总平面、故事设定、门锁、监控点、步行时间（MC 解析在 `tools/mc/`，重建在 `tools/blender/build_mc_campus.py`，拼场景 `tools/build_campus.gd`） |
+| `docs/GDD_策划案.md` | 策划总览（v4.1，只按 demo 范围：双人合作闯关，玩家 1 王子、玩家 2 小赤佬；demo 一关《天文社一夜》，结局高考放榜） |
+| `docs/levels/01_Demo_天文社一夜.md` | demo 唯一关卡的已定规则，**玩法以它为准**（只记录已确定的内容） |
+| `docs/production/01_开发任务拆分.md` | demo 全部开发任务（编号、依赖、规模、角色、里程碑 D1~D3）与待定设计项（DS），分工按编号认领 |
+| `docs/production/02_美术资源清单.md` | demo 美术 / 音频资源清单与交付规范 |
+| `docs/production/03_玩法原型拆分.md` | demo 需要先单独验证的玩法原型与统一接口契约 |
+| `docs/production/04_地图场景编辑计划.md` | 地图决策（v4.3）：按游戏坐标参数化重建的紧凑校园、总平面、门锁与卷帘门、8 路监控、步行时间（建模 `tools/blender/build_campus_v4.py`，布局数据 `data/map/`，拼场景 `tools/build_campus.gd`） |
+| `docs/production/05_建筑逐层横截面图.md` | 各栋建筑逐层平面截面图与房间、门锁、卷帘门说明（由 `tools/map/render_floor_sections.py` 生成） |
+| `docs/archive/v3.1_搜打撤/` | 改版前的旧策划与制作文档，已归档，不作为开发依据 |
 
 ## 目录
 
@@ -27,16 +30,27 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 | `core/asset/` | `Assets` 资源寻址加载、`Pool` 对象池、清单、加载组、Provider |
 | `core/ui/` | `UI` 管理器、`UIPanel` / `UIView`、层级、显示动画、按压回弹 |
 | `core/testing/` | 测试基类 `TestCase` |
+| `core/input/` | `Controls` 输入服务、`InputBindings` 默认按键表 |
+| `core/time/` | `GameClock` 游戏时钟与计时器 |
+| `core/audio/` | `Audio` 音频服务、`NoiseRule` 噪声规则 |
+| `core/data/` | `Def` 配置条目基类、`Registry` 配置表 |
+| `core/fsm/` | `StateMachine` / `State` 节点式状态机 |
+| `core/debug/` | `DebugDraw` 调试绘制、`Console` 调试控制台 |
+| `core/flow/` | `SceneFlow` 场景切换 |
+| `core/net/` | `Net` 联机服务（两人房间、角色、场景就绪、时钟同步） |
+| `game/flow/` | `Flow` 业务流程入口（启动参数、主菜单、联机开局） |
+| `game/dev/` | 联机沙盒（原型 PT-01）的临时玩家、灯 |
 | `ui/panels/common/` | 通用面板：Toast / Confirm / Loading |
+| `ui/panels/menu/` | 临时主菜单（建房 / 加入 / 开始） |
 | `ui/theme/` | 主题 |
 | `data/` | 配置数据；`asset_manifest.tres` 由工具生成，不要手改 |
-| `scenes/main.tscn` | 主场景（目前是空壳） |
-| `scenes/dev/` | 开发 / 评审用场景（如 `kit_classroom.tscn` 教室套件预览，由工具生成） |
+| `scenes/main.tscn` | 主场景（空壳；启动后由 `Flow` 打开主菜单） |
+| `scenes/dev/` | 开发 / 评审用场景（`kit_classroom.tscn` 教室套件预览，由工具生成；`net_sandbox.tscn` 联机沙盒） |
 | `scenes/levels/` | 关卡场景；`campus.tscn` 是校园场景，由 `tools/build_campus.gd` 拼装，不要手改 |
-| `assets/` | 美术资源（按地址组织，规范见 `docs/production/02_美术资源清单.md`）；当前是 Blender 脚本生成的教室样例套件，和按 MC 布局重建的校园地块 `env/campus/`（.gltf + 共用贴图 `textures/`） |
+| `assets/` | 美术资源（按地址组织，规范见 `docs/production/02_美术资源清单.md`）；当前是 Blender 脚本生成的教室样例套件，和参数化重建的校园地块 `env/campus/`（.gltf + 共用贴图 `textures/`） |
 | `tools/` | 构建与校验工具（见下） |
 | `tests/` | 测试（`tests/**/test_*.gd`）与测试夹具 |
-| 以后新增 | `game/` 业务代码、`prototypes/` 玩法原型（规范见 production 文档） |
+| 以后新增 | `prototypes/` 玩法原型（规范见 production 文档） |
 
 ## 常用命令
 
@@ -45,9 +59,13 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 tools/test.sh
 # 只跑名字包含关键字的测试
 tools/test.sh ui
+# 本机双开联机：左窗口建房（王子）、右窗口加入（小赤佬），到齐后自动进联机沙盒；后面可加游戏参数
+tools/dual.sh
+# 联机冒烟测试（headless，不开窗口）：检查两端玩家、灯状态、位置同步
+tools/net_smoke.sh
 # 新增 / 移动 / 删除资源后重新生成资源清单
 $G --headless --path . --script res://tools/build_manifest.gd
-# 生成主题与通用面板（已存在的文件不覆盖，加 -- --force 覆盖）
+# 生成主题、通用面板和临时主菜单（已存在的文件不覆盖，加 -- --force 覆盖）
 $G --headless --path . --script res://tools/build_ui.gd
 # 校验某个场景能否加载
 $G --headless --path . --script res://tools/check_scene.gd -- res://scenes/main.tscn
@@ -56,11 +74,11 @@ $G --headless --path . --script res://tools/check_scene.gd -- res://scenes/main.
 # 重建预览教室，并截图（截图需要图形环境，不加 --headless）
 $G --headless --path . --script res://tools/build_kit_preview.gd
 $G --path . --script res://tools/screenshot_scene.gd -- res://scenes/dev/kit_classroom.tscn /绝对路径/out.png
-# 校园地图（流程见 docs/production/04_地图场景编辑计划.md 第五节）：MC 扫描 → 贴图 → Blender 按 MC 布局重建地块和新部件 → 拼场景 → 截图
-python3 -I tools/mc/mc_scan.py ~/Downloads/world <扫描输出目录>
-python3 -I tools/blender/make_textures.py
-/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python tools/blender/build_mc_campus.py -- <扫描输出目录> [地块 id ... | extras]
+# 校园地图（流程见 docs/production/04_地图场景编辑计划.md 第五节）：Blender 参数化建模（后面跟模块 id 只重建这几块）→ 导入 → 拼场景 → 重建清单 → 出逐层截面图 → 截图
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python tools/blender/build_campus_v4.py -- [模块 id ...]
 $G --headless --path . --import && $G --headless --path . --script res://tools/build_campus.gd
+$G --headless --path . --script res://tools/build_manifest.gd
+python3 -I tools/map/render_floor_sections.py
 $G --path . --script res://tools/screenshot_scene.gd -- res://scenes/levels/campus.tscn /绝对路径/out.png 1600 1000 OverviewCamera
 # 单个模型在标准灯光下截图
 $G --path . --script res://tools/preview_model.gd -- res://assets/env/campus/cuihua.gltf /绝对路径/out.png 515,30,540 500,12,475
@@ -75,12 +93,20 @@ Blender 建模约定（`tools/blender/kit_lib.py`）：
 
 ## 框架用法速查
 
-- **服务**：一个 autoload = 一个服务，脚本里写 `const SERVICE_DEPS: Array[StringName] = [...]` 和 `func setup()`（可 await）。`App` 自动按依赖排序初始化；用到服务前 `await App.wait_ready()`。新服务要加到 `project.godot` 的 `[autoload]`，且排在 `App` 之后。存在名为 `Flow` 且有 `boot()` 的服务时，游戏启动后会调用它（业务流程入口，尚未实现，见任务 FW-01/FW-02）。
+- **服务**：一个 autoload = 一个服务，脚本里写 `const SERVICE_DEPS: Array[StringName] = [...]` 和 `func setup()`（可 await）。`App` 自动按依赖排序初始化；用到服务前 `await App.wait_ready()`。新服务要加到 `project.godot` 的 `[autoload]`，且排在 `App` 之后。存在名为 `Flow` 且有 `boot()` 的服务时，游戏启动后会调用它（业务流程入口在 `game/flow/flow.gd`）。
 - **资源**：业务代码只用地址：`Assets.load("props/desk")`、`Assets.instantiate(...)`、`await Assets.load_group("data/load_groups/xxx")`。地址 = 资源根目录前缀 + 相对路径去扩展名（规则在 `ManifestBuilder.ROOTS`）。`validate_assets` 会拦截 `game/`、`ui/` 里直接 `load("res://assets/...")` 的代码。
 - **对象池**：`Pool.prewarm / spawn / recycle / clear_category`；池化节点可实现 `_on_spawn()` / `_on_recycle()`，或挂 `AutoRecycle`。
 - **UI**：面板脚本 `extends UIPanel` 并声明 `const PANEL := {"address": "ui/<模块>/<文件名>", "layer": UILayer.POPUP, "cache": true}`；场景放 `ui/panels/<模块>/<文件名>.tscn`；节点用唯一名称 `%Name` + `@onready` 绑定（校验工具会检查）。打开 `UI.open(XxxPanel, 参数)`，关闭 `close()`；快捷 `UI.toast()` / `UI.confirm()`。
 - **事件**：跨系统事件在 `core/event/event_bus.gd` 声明成信号并写清参数含义。
-- **调试参数**：`-- --debug`（DEBUG 日志）、`-- --quiet`；业务参数用 `DebugArgs.get_*` 读取。
+- **输入**：`Controls.move_vector()` / `pressed(&"interact")` / `just_pressed(...)`；`want_capture(true)` 捕获鼠标；打开菜单、电脑、控制台时 `block(&"原因")` / `unblock`（联机不暂停世界，只屏蔽本机输入）。默认动作在 `InputBindings.DEFAULTS`。
+- **时间**：`GameClock.elapsed`（游戏秒）、`time_scale`、`paused`；`await GameClock.wait(秒)`、`after(秒, cb)`、`every(秒, cb)`（cb 返回 false 停止）、`cancel(id)`。联机时房主走时，`Net` 每秒把客户端对齐。
+- **音频与噪声**：`Audio.play_2d(地址)`、`Audio.play_3d(地址, 位置, {"loudness": 米, "source": 节点})`（同时发 `Events.noise_made`）、`Audio.noise(...)`、`play_music / stop_music`、`set_bus_volume`。响度 = 能被听到的最远距离，强度用 `NoiseRule.strength()`。
+- **配置表**：配置类 `extends Def`，放 `data/defs/<种类>/<id>.tres`（id 留空用文件名）；`Registry.from_dir(...)`、`find(id)`、`fallback`；`tools/test.sh` 会校验空 id、重复 id。
+- **状态机**：节点下挂 `StateMachine`，子节点 `extends State`（节点名 = 状态名），覆盖 `enter / exit / update / physics_update / check_transition`；`transition_to(&"名字", msg)`。
+- **场景切换**：`await SceneFlow.change_to("scenes/...", {"group": 加载组地址, "title": 标题})`，失败保留旧场景并返回 false。
+- **联机**：`Net.host()` / `join(地址)` / `leave()`；房主 = 玩家 1 = 王子，客户端 = 玩家 2 = 小赤佬；`Net.start_scene(地址)` 两端一起切场景，场景 `_ready` 里 `Net.report_scene_ready(地址)`，房主收到 `scene_all_ready` 后再生成联机对象。世界状态只在房主端改：客户端 `rpc_id(1, ...)` 请求，房主改完广播（写法参考 `game/dev/sandbox_lamp.gd`）。传输目前是 ENet 直连，正式方式见待定设计 DS-01。
+- **调试**：`DebugDraw.line / circle / sphere / sector / text_3d / screen`（F3 开关，`--debug-draw` 默认开）；`Console`（`` ` `` 键打开）内置 help / clock / scale / pause / resume / skip / draw / net，系统用 `Console.register(名字, 回调, 说明)` 加命令。
+- **调试参数**：`-- --debug`（DEBUG 日志）、`--quiet`、`--time-scale=40`、`--debug-draw`、`--host`、`--join[=地址]`、`--port=7777`、`--level=场景地址`、`--exit-after=秒`、`--smoke`（联机冒烟）；业务参数用 `DebugArgs.get_*` 读取。
 
 ## 约定与踩过的坑
 
@@ -91,6 +117,8 @@ Blender 建模约定（`tools/blender/kit_lib.py`）：
 - **资源加载默认在主线程逐帧进行**。含碰撞形状的场景用后台线程加载会和物理服务器抢 RID（报 `Attempting to initialize the wrong RID`）；`ThreadedAssetProvider` 只用于纹理、音频等不建物理对象的资源。
 - 大场景模型导出成 `.gltf` + `.bin` + 外部贴图（`export_keep_originals`），不要用内嵌 JPEG 的 glb：headless 导入时内嵌 JPEG 解不出来，材质会全白。
 - `StringName` 的 `<` 不是字典序，排序要转成 `String`。
+- `class_name` 不要和 Godot 自带类重名（如 `Noise` 是噪声纹理的基类，噪声规则因此叫 `NoiseRule`）；脚本里成员变量也不要和要覆盖的回调同名（如 `_input`）。
+- 测试函数里出现脚本运行错误时，函数会中断但不记断言失败；`tools/test.sh` 遇到 `SCRIPT ERROR` 也会判失败。
 - 生成场景的脚本必须给每个子节点设 `owner`，否则不会被保存。
 - 缓存面板（`cache: true`）跨测试保留，测试里按增量断言。
 - **删除 / 移动文件前先确认已提交到 git**：未跟踪的文件误删无法恢复。批量移动不要用 `git mv -k`（对未跟踪文件会静默跳过，后续删除命令会把没移走的文件一起删掉）。

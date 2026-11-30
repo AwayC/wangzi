@@ -4,7 +4,7 @@ extends RefCounted
 ##   --key=value  → 字符串值
 ##   --flag       → true
 ## 用法: DebugArgs.get_float("time-scale", 1.0)、DebugArgs.has("debug")。
-## 已用到的参数见 CLAUDE.md「调试参数」。
+## 已用到的参数见 AGENTS.md「框架用法速查 · 调试参数」。
 
 static var _cache: Variant = null
 
