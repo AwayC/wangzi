@@ -1,0 +1,306 @@
+class_name PlayerController
+extends CharacterBody3D
+## 玩家控制（PL-01）：第一人称为主（V 键切第三人称），走 / 跑 / 蹲 / 跳，外观用素材库学生模型（StudentModel）。
+##
+## 联机：移动在各自机器上算（本机权威），位置、朝向和动画状态通过 MultiplayerSynchronizer 同步给对方，
+## 对方那边的同一个节点只把同步来的状态喂给模型。世界状态（门、灯）仍走房主权威，交互结果由各系统处理，
+## 这里只发 interacted 信号并播放伸手动作。
+##
+##   var p := PlayerController.new()
+##   p.peer_id = id; p.role = Net.Role.PRINCE
+##   players.add_child(p)
+##   p.interacted.connect(...)
+##   p.sit_down(true) / p.stand_up()      坐下用电脑（PC-01）时调用
+
+signal interacted
+
+## 角色 → 外观 id（data/defs/student_looks/）
+const ROLE_LOOKS := {
+	Net.Role.PRINCE: &"boy_glasses",
+	Net.Role.XIAOCHILAO: &"boy_spiky",
+}
+const LOOKS_DIR := "res://data/defs/student_looks"
+const TUNING_PATH := "res://data/defs/player_tuning/default.tres"
+
+@export var tuning: PlayerTuning
+## 不填时按角色选（ROLE_LOOKS）
+@export var look: StudentLook
+
+var peer_id := 1
+var role := Net.Role.PRINCE
+## 脚本化移动输入（冒烟测试、过场用），非零时代替玩家输入
+var scripted_move := Vector2.ZERO
+
+# ---- 同步给对方的状态（MultiplayerSynchronizer 每帧发送）
+var net_speed := 0.0
+var net_stance := StudentModel.Stance.STAND
+var net_typing := false
+var net_model_yaw := 0.0
+var net_action := 0  # 每播一次动作 +1，对方看到变化就播放同一个动作
+var net_action_name := &""
+
+var third_person := false
+var model: StudentModel
+
+var _head: Node3D
+var _arm: SpringArm3D
+var _camera: Camera3D
+var _shape: CollisionShape3D
+var _capsule: CapsuleShape3D
+var _label: Label3D
+var _crouching := false
+var _sitting := false
+var _eye := 0.0
+var _seen_action := 0
+
+
+func _init() -> void:
+	_shape = CollisionShape3D.new()
+	_shape.name = "Shape"
+	_capsule = CapsuleShape3D.new()
+	_shape.shape = _capsule
+	add_child(_shape)
+	_head = Node3D.new()
+	_head.name = "Head"
+	add_child(_head)
+	_arm = SpringArm3D.new()
+	_arm.name = "Arm"
+	_arm.margin = 0.15
+	_head.add_child(_arm)
+	_camera = Camera3D.new()
+	_camera.name = "Camera"
+	_arm.add_child(_camera)
+	model = StudentModel.new()
+	model.name = "Model"
+	add_child(model)
+	_label = Label3D.new()
+	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_label.font_size = 40
+	_label.outline_size = 8
+	add_child(_label)
+	var sync := MultiplayerSynchronizer.new()
+	sync.name = "Sync"
+	var cfg := SceneReplicationConfig.new()
+	for path in [^".:position", ^".:rotation", ^"Head:rotation", ^".:net_speed", ^".:net_stance",
+			^".:net_typing", ^".:net_model_yaw", ^".:net_action", ^".:net_action_name"]:
+		cfg.add_property(path)
+		cfg.property_set_replication_mode(path, SceneReplicationConfig.REPLICATION_MODE_ALWAYS)
+	sync.replication_config = cfg
+	add_child(sync)
+
+
+func _enter_tree() -> void:
+	set_multiplayer_authority(peer_id)
+
+
+func _ready() -> void:
+	if tuning == null:
+		tuning = load(TUNING_PATH)
+	if look == null:
+		look = Registry.from_dir(LOOKS_DIR).find(ROLE_LOOKS.get(role, &"boy_glasses"))
+	model.model_scale = tuning.model_scale
+	model.walk_speed = tuning.walk_speed
+	model.run_speed = tuning.run_speed
+	model.look = look
+	_camera.fov = tuning.fov
+	_arm.add_excluded_object(get_rid())
+	_eye = tuning.eye_height
+	_apply_capsule(tuning.stand_height)
+	_label.position.y = tuning.stand_height + 0.35
+	_label.text = Net.role_name(role) + ("（你）" if is_local() else "")
+	_label.visible = not is_local()
+	third_person = tuning.third_person
+	if is_local():
+		_camera.current = true
+		Controls.want_capture(true)
+	_apply_view()
+
+
+func is_local() -> bool:
+	return not Net.is_online() or peer_id == Net.local_id()
+
+
+func is_crouching() -> bool:
+	return _crouching
+
+
+func is_sitting() -> bool:
+	return _sitting
+
+
+## 坐下（用电脑等）：停止移动，typing 为 true 时播打字动作
+func sit_down(typing := false) -> void:
+	_sitting = true
+	_crouching = false
+	net_typing = typing
+	velocity = Vector3.ZERO
+	_apply_capsule(tuning.stand_height)
+
+
+func stand_up() -> void:
+	_sitting = false
+	net_typing = false
+
+
+func set_third_person(on: bool) -> void:
+	third_person = on
+	_apply_view()
+
+
+## 播放上半身动作并同步给对方（interact / wave）
+func play_action(action: StringName) -> void:
+	model.play_action(action)
+	net_action_name = action
+	net_action += 1
+	_seen_action = net_action
+
+
+func _apply_view() -> void:
+	_arm.spring_length = tuning.third_person_distance if third_person else 0.0
+	_arm.position = Vector3(0.35, 0.1, 0) if third_person else Vector3.ZERO
+	# 第一人称时自己的模型只投影子，不挡视线
+	var mode := GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	if is_local() and not third_person:
+		mode = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).cast_shadow = mode
+
+
+func _apply_capsule(height: float) -> void:
+	_capsule.radius = tuning.capsule_radius
+	_capsule.height = height
+	_shape.position.y = height * 0.5
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_local():
+		return
+	if event is InputEventMouseMotion and Controls.should_capture():
+		var m := event as InputEventMouseMotion
+		_look(-m.relative.x * tuning.mouse_sensitivity, -m.relative.y * tuning.mouse_sensitivity)
+	elif event is InputEventMouseButton and event.pressed and not Controls.is_blocked():
+		Controls.want_capture(true)
+
+
+func _look(yaw: float, pitch: float) -> void:
+	rotate_y(yaw)
+	var lim := deg_to_rad(tuning.pitch_limit)
+	_head.rotation.x = clampf(_head.rotation.x + pitch, -lim, lim)
+	if not third_person:
+		net_model_yaw = 0.0
+
+
+func _physics_process(delta: float) -> void:
+	if is_local():
+		_local_update(delta)
+	_drive_model(delta)
+
+
+func _local_update(delta: float) -> void:
+	var pad := Controls.look_vector()
+	if pad != Vector2.ZERO:
+		_look(-pad.x * tuning.pad_look_speed * delta, -pad.y * tuning.pad_look_speed * delta)
+	if Controls.just_pressed(&"toggle_view"):
+		set_third_person(not third_person)
+
+	var input := scripted_move if scripted_move != Vector2.ZERO else Controls.move_vector()
+	if _sitting:
+		input = Vector2.ZERO
+		if Controls.just_pressed(&"jump") or Controls.just_pressed(&"crouch"):
+			stand_up()
+	_update_crouch()
+
+	var dir := (transform.basis * Vector3(input.x, 0, input.y))
+	if dir.length() > 1.0:
+		dir = dir.normalized()
+	var target_speed := tuning.walk_speed
+	if _crouching:
+		target_speed = tuning.crouch_speed
+	elif Controls.pressed(&"sprint"):
+		target_speed = tuning.run_speed
+	var hv := Vector3(velocity.x, 0, velocity.z)
+	var accel := tuning.acceleration * (1.0 if is_on_floor() else tuning.air_control)
+	hv = hv.move_toward(dir * target_speed, accel * delta)
+	velocity.x = hv.x
+	velocity.z = hv.z
+	if is_on_floor():
+		velocity.y = 0.0
+		if tuning.can_jump and not _crouching and not _sitting and Controls.just_pressed(&"jump"):
+			velocity.y = tuning.jump_velocity
+			model.jump()
+	else:
+		velocity.y -= tuning.gravity * delta
+	move_and_slide()
+
+	if not _sitting:
+		if Controls.just_pressed(&"interact"):
+			play_action(&"interact")
+			interacted.emit()
+		elif Controls.just_pressed(&"emote_wave"):
+			play_action(&"wave")
+
+	# 第三人称：模型转向移动方向；第一人称：模型始终朝前
+	if third_person and hv.length() > 0.3:
+		var local_dir := transform.basis.inverse() * hv
+		var want := atan2(-local_dir.x, -local_dir.z)
+		net_model_yaw = lerp_angle(net_model_yaw, want, clampf(tuning.turn_speed * delta, 0.0, 1.0))
+	elif not third_person:
+		net_model_yaw = 0.0
+
+	net_speed = hv.length()
+	if _sitting:
+		net_stance = StudentModel.Stance.SIT
+	elif not is_on_floor():
+		net_stance = StudentModel.Stance.AIR
+	elif _crouching:
+		net_stance = StudentModel.Stance.CROUCH
+	else:
+		net_stance = StudentModel.Stance.STAND
+
+	var eye_target := tuning.eye_height
+	if _sitting:
+		eye_target = tuning.sit_eye_height
+	elif _crouching:
+		eye_target = tuning.crouch_eye_height
+	_eye = move_toward(_eye, eye_target, tuning.eye_lerp_speed * delta)
+	_head.position.y = _eye
+
+
+func _update_crouch() -> void:
+	if not tuning.can_crouch or _sitting:
+		return
+	var want := _crouching
+	if tuning.crouch_toggle:
+		if Controls.just_pressed(&"crouch"):
+			want = not _crouching
+	else:
+		want = Controls.pressed(&"crouch")
+	if want == _crouching:
+		return
+	if not want and not _can_stand():
+		return
+	_crouching = want
+	_apply_capsule(tuning.crouch_height if _crouching else tuning.stand_height)
+
+
+## 头顶有没有空间站起来
+func _can_stand() -> bool:
+	var params := PhysicsShapeQueryParameters3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = tuning.capsule_radius * 0.9
+	cap.height = tuning.stand_height
+	params.shape = cap
+	params.transform = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * (tuning.stand_height * 0.5 + 0.05))
+	params.exclude = [get_rid()]
+	params.collision_mask = collision_mask
+	return get_world_3d().direct_space_state.intersect_shape(params, 1).is_empty()
+
+
+func _drive_model(delta: float) -> void:
+	model.speed = net_speed
+	model.stance = net_stance
+	model.typing = net_typing
+	model.rotation.y = lerp_angle(model.rotation.y, net_model_yaw, clampf(20.0 * delta, 0.0, 1.0))
+	if not is_local() and net_action != _seen_action:
+		_seen_action = net_action
+		model.play_action(net_action_name)

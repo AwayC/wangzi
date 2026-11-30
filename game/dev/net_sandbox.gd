@@ -1,10 +1,10 @@
 extends Node3D
 ## 联机沙盒（原型 PT-01）：两名玩家在一块空地上走动，一盏灯验证房主权威的状态同步。
 ## 由房主通过 Net.start_scene 拉起；单机直接打开时只生成一个本地玩家。
+## 玩家用正式的 PlayerController（学生模型 + 骨骼动画）；灯旁边站一排学生 NPC 循环展示各个动画。
 ## 冒烟测试（--smoke）：两端都就绪后房主自动开灯，3 秒后各自打印一行 SMOKE 结果。
 
 const ADDRESS := "scenes/dev/net_sandbox"
-const PlayerScript = preload("res://game/dev/sandbox_player.gd")
 const LampScript = preload("res://game/dev/sandbox_lamp.gd")
 
 var _players: Node3D
@@ -27,6 +27,7 @@ func _ready() -> void:
 	lamp.position = Vector3(0, 0, -4)
 	add_child(lamp)
 	_build_hint()
+	_build_gallery()
 	if Net.is_online():
 		if Net.is_host():
 			Net.scene_all_ready.connect(_on_all_ready)
@@ -62,12 +63,59 @@ func _rpc_begin() -> void:
 
 
 func _spawn_player(data: Dictionary) -> Node:
-	var p := PlayerScript.new()
+	var p := PlayerController.new()
 	p.name = "P%d" % data["peer"]
 	p.peer_id = data["peer"]
 	p.role = data["role"]
 	p.position = Vector3(-1.5 if data["role"] == Net.Role.PRINCE else 1.5, 0.05, 0)
+	p.interacted.connect(_on_player_interacted.bind(p))
+	if DebugArgs.has("smoke") and data["role"] == Net.Role.XIAOCHILAO:
+		p.scripted_move = Vector2(0, -1)  # 冒烟测试：小赤佬自动往前走一段
+		GameClock.after(1.5, func(): p.scripted_move = Vector2.ZERO)
 	return p
+
+
+func _on_player_interacted(p: PlayerController) -> void:
+	var lamp := get_node_or_null(^"Lamp")
+	if lamp != null and lamp.global_position.distance_to(p.global_position) < 3.0:
+		lamp.request_toggle()
+
+
+## 学生 NPC 展示：4 种外观 × 各个动画（只在本机显示，不联机同步）
+func _build_gallery() -> void:
+	var looks := Registry.from_dir(PlayerController.LOOKS_DIR)
+	var ids := looks.ids()
+	var shows := [
+		["idle", StudentModel.Stance.STAND, 0.0], ["walk", StudentModel.Stance.STAND, 2.2],
+		["run", StudentModel.Stance.STAND, 4.5], ["crouch", StudentModel.Stance.CROUCH, 0.0],
+		["crouch_walk", StudentModel.Stance.CROUCH, 1.2], ["sit", StudentModel.Stance.SIT, 0.0],
+		["type", StudentModel.Stance.SIT, -1.0], ["wave", StudentModel.Stance.STAND, 0.0],
+	]
+	var root := Node3D.new()
+	root.name = "Gallery"
+	root.position = Vector3(0, 0, -8)
+	add_child(root)
+	for i in shows.size():
+		var m := StudentModel.new()
+		m.look = looks.find(ids[i % ids.size()])
+		m.position = Vector3((i - (shows.size() - 1) / 2.0) * 1.4, 0, 0)
+		m.rotation.y = PI  # 面朝出生点
+		root.add_child(m)
+		m.stance = shows[i][1]
+		m.speed = maxf(shows[i][2], 0.0)
+		m.typing = shows[i][2] < 0.0
+		var tag := Label3D.new()
+		tag.text = shows[i][0]
+		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.position = m.position + Vector3(0, 2.0, 0)
+		tag.font_size = 36
+		tag.outline_size = 8
+		root.add_child(tag)
+		if shows[i][0] == "wave":
+			GameClock.every(2.5, func():
+				if is_instance_valid(m):
+					m.play_action(&"wave" if randf() < 0.5 else &"interact")
+				return is_instance_valid(m))
 
 
 func _report_smoke() -> void:
@@ -126,7 +174,7 @@ func _build_hint() -> void:
 	add_child(layer)
 	var tip := Label.new()
 	tip.position = Vector2(16, 16)
-	tip.text = "联机沙盒  WASD 移动 · Shift 跑 · E 开关灯 · Esc 释放鼠标"
+	tip.text = "联机沙盒  WASD 移动 · Shift 跑 · C/Ctrl 蹲 · 空格 跳 · E 交互（开关灯） · G 挥手 · V 切换第一/第三人称 · Esc 释放鼠标"
 	layer.add_child(tip)
 	_hint = Label.new()
 	_hint.position = Vector2(16, 48)

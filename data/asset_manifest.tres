@@ -5,6 +5,12 @@
 [resource]
 script = ExtResource("1_w38qt")
 paths = {
+"characters/student/student_anims": "res://assets/characters/student/student_anims.tres",
+"data/defs/player_tuning/default": "res://data/defs/player_tuning/default.tres",
+"data/defs/student_looks/boy_glasses": "res://data/defs/student_looks/boy_glasses.tres",
+"data/defs/student_looks/boy_spiky": "res://data/defs/student_looks/boy_spiky.tres",
+"data/defs/student_looks/girl_bob": "res://data/defs/student_looks/girl_bob.tres",
+"data/defs/student_looks/girl_bun": "res://data/defs/student_looks/girl_bun.tres",
 "env/campus/cuihua": "res://assets/env/campus/cuihua.gltf",
 "env/campus/extras": "res://assets/env/campus/extras.gltf",
 "env/campus/gaosan": "res://assets/env/campus/gaosan.gltf",
@@ -1580,6 +1586,11 @@ paths = {
 "ui/menu/main_menu": "res://ui/panels/menu/main_menu.tscn"
 }
 deps = {
+"data/defs/player_tuning/default": PackedStringArray("res://game/player/player_tuning.gd"),
+"data/defs/student_looks/boy_glasses": PackedStringArray("res://game/actors/student/student_look.gd"),
+"data/defs/student_looks/boy_spiky": PackedStringArray("res://game/actors/student/student_look.gd"),
+"data/defs/student_looks/girl_bob": PackedStringArray("res://game/actors/student/student_look.gd"),
+"data/defs/student_looks/girl_bun": PackedStringArray("res://game/actors/student/student_look.gd"),
 "env/campus/cuihua": PackedStringArray("res://assets/env/campus/textures/concrete.png", "res://assets/env/campus/textures/facade_tile.png", "res://assets/env/campus/textures/tinted/plaster_878785.png", "res://assets/env/campus/textures/tinted/paving_969696.png", "res://assets/env/campus/textures/tinted/metal_303335.png", "res://assets/env/campus/textures/tinted/plaster_5e6b75.png", "res://assets/env/campus/textures/tinted/metal_757677.png", "res://assets/env/campus/textures/plaster.png", "res://assets/env/campus/textures/roof.png", "res://assets/env/campus/textures/metal.png", "res://assets/env/campus/textures/wood.png"),
 "env/campus/extras": PackedStringArray("res://assets/env/campus/textures/tinted/grass_797579.png", "res://assets/env/campus/textures/asphalt.png", "res://assets/env/campus/textures/concrete.png", "res://assets/env/campus/textures/paving.png", "res://assets/env/campus/textures/stone_wall.png", "res://assets/env/campus/textures/plaster.png", "res://assets/env/campus/textures/tinted/metal_303335.png", "res://assets/env/campus/textures/bark.png", "res://assets/env/campus/textures/tinted/leaves_667966.png", "res://assets/env/campus/textures/tinted/leaves_708570.png", "res://assets/env/campus/textures/tinted/bark_fffff2.png", "res://assets/env/campus/textures/tinted/leaves_787861.png", "res://assets/env/campus/textures/tinted/leaves_667f5f.png", "res://assets/env/campus/textures/tinted/leaves_5b6d5b.png", "res://assets/env/campus/textures/tinted/bark_8c857f.png", "res://assets/env/campus/textures/tinted/leaves_797f59.png", "res://assets/env/campus/textures/tinted/leaves_858c62.png", "res://assets/env/campus/textures/tinted/leaves_6d7250.png"),
 "env/campus/gaosan": PackedStringArray("res://assets/env/campus/textures/concrete.png", "res://assets/env/campus/textures/facade_tile.png", "res://assets/env/campus/textures/tinted/metal_757677.png", "res://assets/env/campus/textures/tinted/plaster_878785.png", "res://assets/env/campus/textures/roof.png", "res://assets/env/campus/textures/tinted/paving_969696.png", "res://assets/env/campus/textures/tinted/metal_303335.png", "res://assets/env/campus/textures/metal.png", "res://assets/env/campus/textures/tinted/plaster_5e6b75.png", "res://assets/env/campus/textures/plaster.png", "res://assets/env/campus/textures/wood.png"),

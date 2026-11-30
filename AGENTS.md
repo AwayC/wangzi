@@ -39,7 +39,9 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 | `core/flow/` | `SceneFlow` 场景切换 |
 | `core/net/` | `Net` 联机服务（两人房间、角色、场景就绪、时钟同步） |
 | `game/flow/` | `Flow` 业务流程入口（启动参数、主菜单、联机开局） |
-| `game/dev/` | 联机沙盒（原型 PT-01）的临时玩家、灯 |
+| `game/actors/student/` | 学生角色：`StudentModel`（外观 + 动画状态树）、`StudentRig`（骨架换算、头发修正）、`StudentLook` 外观配置、手脚跟随 / 眨眼的骨骼修改器 |
+| `game/player/` | `PlayerController` 玩家控制（第一 / 第三人称、走跑蹲跳、联机同步）、`PlayerTuning` 参数配置 |
+| `game/dev/` | 联机沙盒（原型 PT-01）的灯、学生动画展示 |
 | `ui/panels/common/` | 通用面板：Toast / Confirm / Loading |
 | `ui/panels/menu/` | 临时主菜单（建房 / 加入 / 开始） |
 | `ui/theme/` | 主题 |
@@ -80,6 +82,9 @@ $G --headless --path . --import && $G --headless --path . --script res://tools/b
 $G --headless --path . --script res://tools/build_manifest.gd
 python3 -I tools/map/render_floor_sections.py
 $G --path . --script res://tools/screenshot_scene.gd -- res://scenes/levels/campus.tscn /绝对路径/out.png 1600 1000 OverviewCamera
+# 学生骨骼动画：改了 tools/build_student_anims.gd 里的姿势后重新生成动画库，再重建清单；评审截图（每行一个动画，每列一个外观或时刻）
+$G --headless --path . --script res://tools/build_student_anims.gd
+$G --path . --script res://tools/preview_students.gd -- /绝对路径/out.png idle,walk,run boy_glasses 0,0.25,0.5,0.75 side
 # 单个模型在标准灯光下截图
 $G --path . --script res://tools/preview_model.gd -- res://assets/env/campus/cuihua.gltf /绝对路径/out.png 515,30,540 500,12,475
 ```
@@ -105,6 +110,8 @@ Blender 建模约定（`tools/blender/kit_lib.py`）：
 - **状态机**：节点下挂 `StateMachine`，子节点 `extends State`（节点名 = 状态名），覆盖 `enter / exit / update / physics_update / check_transition`；`transition_to(&"名字", msg)`。
 - **场景切换**：`await SceneFlow.change_to("scenes/...", {"group": 加载组地址, "title": 标题})`，失败保留旧场景并返回 false。
 - **联机**：`Net.host()` / `join(地址)` / `leave()`；房主 = 玩家 1 = 王子，客户端 = 玩家 2 = 小赤佬；`Net.start_scene(地址)` 两端一起切场景，场景 `_ready` 里 `Net.report_scene_ready(地址)`，房主收到 `scene_all_ready` 后再生成联机对象。世界状态只在房主端改：客户端 `rpc_id(1, ...)` 请求，房主改完广播（写法参考 `game/dev/sandbox_lamp.gd`）。传输目前是 ENet 直连，正式方式见待定设计 DS-01。
+- **学生角色**：外观配置 `data/defs/student_looks/*.tres`（身体 / 衣服 / 头发各 1~4），模型来自素材库 `library/models/unit/player/model_student`（本身没有动画）。`StudentModel` 设 `speed` / `stance`（站 / 蹲 / 坐 / 空中）/ `typing` 驱动动画，`play_action(&"interact" | &"wave")` 播上半身动作，`jump()`。动画库 `assets/characters/student/student_anims.tres` 由 `tools/build_student_anims.gd` 生成，不要手改。手脚骨骼原本靠 IK，由 `LimbFollowModifier` 跟随前臂 / 小腿；眼皮由 `FaceModifier` 打开和眨眼。注意 Godot 4.7 的骨骼修改器结果只在修改阶段有效，读最终姿势要在 `modification_processed` 信号里读。
+- **玩家**：`PlayerController`（CharacterBody3D），参数在 `data/defs/player_tuning/default.tres`；角色外观按 `ROLE_LOOKS`（王子 = 眼镜男生，小赤佬 = 碎发男生）。按键：WASD、Shift 跑、C / Ctrl 蹲、空格跳、E 交互（发 `interacted` 信号）、G 挥手、V 切第一 / 第三人称。坐下用电脑调 `sit_down(typing)` / `stand_up()`。
 - **调试**：`DebugDraw.line / circle / sphere / sector / text_3d / screen`（F3 开关，`--debug-draw` 默认开）；`Console`（`` ` `` 键打开）内置 help / clock / scale / pause / resume / skip / draw / net，系统用 `Console.register(名字, 回调, 说明)` 加命令。
 - **调试参数**：`-- --debug`（DEBUG 日志）、`--quiet`、`--time-scale=40`、`--debug-draw`、`--host`、`--join[=地址]`、`--port=7777`、`--level=场景地址`、`--exit-after=秒`、`--smoke`（联机冒烟）；业务参数用 `DebugArgs.get_*` 读取。
 

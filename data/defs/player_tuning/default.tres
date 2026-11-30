@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerTuning" format=3]
+
+[ext_resource type="Script" uid="uid://cstdpsutp0wev" path="res://game/player/player_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"default"

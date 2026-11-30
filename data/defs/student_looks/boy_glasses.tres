@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StudentLook" format=3]
+
+[ext_resource type="Script" uid="uid://dhdt30bs6mmoj" path="res://game/actors/student/student_look.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"boy_glasses"
+display_name = "眼镜男生"
+body = 2
+cloth = 2
+hair = 2

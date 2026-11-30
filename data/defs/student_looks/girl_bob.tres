@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StudentLook" format=3]
+
+[ext_resource type="Script" uid="uid://dhdt30bs6mmoj" path="res://game/actors/student/student_look.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"girl_bob"
+display_name = "短发女生"
+body = 3
+cloth = 1
+hair = 3
