@@ -199,6 +199,19 @@ def build_library(cfg, coll, doors):
     paving_m = L.mat('paving_light')
     curb_m = L.mat('concrete')
 
+    # 这一块（图书馆、广场、校门）有不少构件只建了外观没加碰撞（台阶挡墙等），人会穿过去：
+    # 建模期间临时包一层 A.box，往外观里加的实心盒子（高 > 15 cm、底在 4 m 以内）同时加进碰撞；
+    # 地面铺装、草地、碎石、台阶踏步（plaza 材质，台阶走斜坡碰撞）不加
+    no_col = {m.name for m in (plaza_m, paving_m, L.mat('paving'), L.mat('grass'), L.mat('gravel'), L.mat('water'))}
+    orig_box = A.box
+
+    def box_with_col(a, x0, y0, z0, x1, y1, z1, m, skip=()):
+        orig_box(a, x0, y0, z0, x1, y1, z1, m, skip)
+        if a is acc and y1 - y0 > 0.15 and y0 < 4.0 and m.name not in no_col:
+            orig_box(col, x0, y0, z0, x1, y1, z1, cm)
+
+    A.box = box_with_col
+
     org = cfg['origins']
     dx, dz = org['lib_dx'], org['lib_dz']   # -17.0, -45.5 -> 中轴 X = 77.0
     plz = cfg['plaza']
@@ -241,13 +254,17 @@ def build_library(cfg, coll, doors):
     )
     A.box(acc, 74.0 + dx, 0.0, 49.0 + dz, 114.0 + dx, 1.5, 72.5 + dz, concrete)
     A.box(col, 74.0 + dx, 0.0, 49.0 + dz, 114.0 + dx, 1.5, 72.5 + dz, cm)
+    # 门廊平台：门廊柱子（z = 74.4）原来立在大台阶上，柱脚悬空约 0.5 m；柱子下面补一块和台基同高的平台
+    pz1 = 75.3  # 平台南边，台阶从这里往外下
+    A.box(acc, 86.4 + dx, 0.0, 72.5 + dz, 101.6 + dx, 1.5, pz1 + dz, concrete)
+    A.box(acc, 86.4 + dx, 1.46, 72.5 + dz, 101.6 + dx, 1.5, pz1 + dz, L.mat('floor'))
     for i in range(8):
         t0, t1 = i / 8, (i + 1) / 8
-        A.box(acc, 88.0 + dx, 0.0, 72.5 + dz + 5.6 * t0, 100.0 + dx, 1.5 * (1.0 - t0), 72.5 + dz + 5.6 * t1, plaza_m)
-    A.box(acc, 87.3 + dx, 0.0, 72.5 + dz, 88.0 + dx, 1.72, 78.3 + dz, concrete)
-    A.box(acc, 100.0 + dx, 0.0, 72.5 + dz, 100.7 + dx, 1.72, 78.3 + dz, concrete)
-    A.poly2(col, [(88 + dx, 1.5, 72.5 + dz), (100 + dx, 1.5, 72.5 + dz),
-                  (100 + dx, 0.0, 78.1 + dz), (88 + dx, 0.0, 78.1 + dz)], cm, 0.03)
+        A.box(acc, 88.0 + dx, 0.0, pz1 + dz + 5.6 * t0, 100.0 + dx, 1.5 * (1.0 - t0), pz1 + dz + 5.6 * t1, plaza_m)
+    A.box(acc, 87.3 + dx, 0.0, pz1 + dz, 88.0 + dx, 1.72, pz1 + 5.8 + dz, concrete)
+    A.box(acc, 100.0 + dx, 0.0, pz1 + dz, 100.7 + dx, 1.72, pz1 + 5.8 + dz, concrete)
+    A.poly2(col, [(88 + dx, 1.5, pz1 + dz), (100 + dx, 1.5, pz1 + dz),
+                  (100 + dx, 0.0, pz1 + 5.6 + dz), (88 + dx, 0.0, pz1 + 5.6 + dz)], cm, 0.03)
 
     A.box(acc, 77.0 + dx, 1.5, 50.5 + dz, 111.0 + dx, 9.3, 71.5 + dz, facade)
     A.box(acc, 73.8 + dx, 1.5, 53.5 + dz, 77.2 + dx, 8.3, 68.5 + dz, facade)
@@ -345,6 +362,7 @@ def build_library(cfg, coll, doors):
             A.add_tree(acc, col, tx, lz1 - 1.8, 0.24, scale=0.80, seed=310 + side * 10 + k)
         A.add_bench(acc, (sx0 + sx1) / 2, 40.2, 0.045, 0.0)
 
+    A.box = orig_box
     acc.build('library', coll)
     water_acc.build('library_water', coll)
     col.build('library-colonly', coll)
@@ -536,7 +554,15 @@ def _build_gaosan_wing(acc, col, segs, zn, zc, zs, y0, y1, y_ceil, fl, rooms, do
             A.square_col(acc, col, bx0 + 0.16, zs - 0.18, 0.18, y0, y1, 'facade', with_lamp=(b % 2 == 0), lamp_dir_z=-1)
             if idx == len(segs) - 1 and b == n_bay - 1:
                 A.square_col(acc, col, bx1 - 0.16, zs - 0.18, 0.18, y0, y1, 'facade')
-            if kind not in ('lounge_west', 'stair_mid'):
+            if kind == 'toilet' and fl == 0:
+                # 东楼梯旁的走廊出口：这一格不装栏杆，外面两级台阶下到室外地面
+                ex0, ex1 = bx0 + 0.34, bx1 - 0.18
+                for k, (sz0, sz1, sh) in enumerate(((zs + 0.2, zs + 0.55, 0.125), (zs + 0.55, zs + 0.9, 0.0))):
+                    if sh > 0:
+                        A.box(acc, ex0, 0.0, sz0, ex1, sh, sz1, concrete)
+                        A.box(col, ex0, 0.0, sz0, ex1, sh, sz1, L.mat('collision'))
+                _add_door(doors, 'gaosan', (ex0 + ex1) / 2, y0, zs - 0.16, 'corridor_exit', 'south')
+            elif kind not in ('lounge_west', 'stair_mid'):
                 A.railing_x(acc, col, bx0 + 0.34, bx1 - 0.18, zs - 0.16, y0)
         A.box(acc, x0, y_ceil - 0.24, zs - 0.36, x1, y1, zs + 0.04, facade)
         A.box(acc, x0, y0 + 0.82, zn - 0.26, x1, y0 + 0.92, zn, concrete)
@@ -676,8 +702,11 @@ def build_cuihua(cfg, coll, rooms, doors):
         A.wall_z(acc, col, 69.8 + dz, 73.8 + dz, 14.0 + dx, ty0, ty_c, 0.20, 'plaster', [
             (door_z0, door_z0 + 1.0, ty0, ty0 + 2.15, 'door'),
         ], dado=True)
-        A.box(acc, 11.4 + dx, ty0, 70.0 + dz, 12.0 + dx, ty0 + 0.82, 71.2 + dz, concrete)
-        A.box(acc, 11.4 + dx, ty0, 72.3 + dz, 12.8 + dx, ty0 + 1.95, 72.42 + dz, L.mat('plaster'))
+        # 错半层厕所（-0.5F / 1.5F / 2.5F，不分男女）：隔间、洗手池由 tools/build_campus.gd 用素材库模型摆放；
+        # 房间范围取墙体内表面（西 / 南北墙 0.24、东墙 0.20），门在东墙上，记下门的 z 范围让洗手池避开
+        _add_room(rooms, 'cuihua', 'toilet_half', t_idx, 11.32 + dx, 69.92 + dz, 13.90 + dx, 73.68 + dz, ty0)
+        rooms['cuihua'][-1]['door'] = [round(door_z0, 2), round(door_z0 + 1.0, 2)]
+        _add_door(doors, 'cuihua', 14.0 + dx, ty0, door_z0 + 0.5, 'toilet_narrow', 'east')  # 门开到贴墙，见 game/world/door.gd
 
     A.slab_with_ceiling(acc, col, 11.08 + dx, 69.68 + dz, 14.12 + dx, 73.92 + dz, y_tl_top - 0.22, y_tl_top, 'roof', 'concrete', add_col=True)
     for bx0, bz0, bx1, bz1 in ((11.05, 69.65, 14.05, 69.95), (11.05, 73.65, 14.05, 73.95), (11.05, 69.65, 11.35, 73.95)):
@@ -1068,6 +1097,7 @@ def _build_dorm(acc, col, x_west, z_north, rooms, doors, enterable=True):
             _add_door(doors, 'north', xm0, y0, (zs_w + 1.38 + zs_e - 0.38) / 2, 'chain_shutter', 'west', 'curfew_22')
             A.box(acc, xm0 - 1.5, y0 + 2.68, zs_w + 1.1, xm0, y0 + 2.96, zs_e - 0.2, concrete)
             A.box(acc, xm0 - 0.8, 0.0, zs_w + 1.1, xm0, 0.25, zs_e - 0.2, concrete)
+            A.box(col, xm0 - 0.8, 0.0, zs_w + 1.1, xm0, 0.25, zs_e - 0.2, cm)  # 门厅入口台阶的碰撞
             A.wall_x(acc, col, xm0, xm1, zs_e, y0, y1, 0.24, 'facade', [
                 (xm0 + 0.45, xm1 - 0.45, y0 + 0.9, y0 + 2.65, 'glass_wall'),
             ], dado=True)
@@ -1297,6 +1327,9 @@ def _build_shop(acc, col, s, coll, doors):
 
     A.box(acc, x0 - 0.3, 0.0, z0, x1 + 0.3, 0.22, z1 + 1.0, stone)
     A.box(acc, x0, 0.22, z0, x1, 0.25, z1, L.mat('floor'))
+    # 台基和室内地板的碰撞（原来只有外观，人走进小卖部会陷进地板）
+    A.box(col, x0 - 0.3, 0.0, z0, x1 + 0.3, 0.22, z1 + 1.0, L.mat('collision'))
+    A.box(col, x0, 0.22, z0, x1, 0.25, z1, L.mat('collision'))
     w = (x1 - x0) / units
     A.box(acc, x0, 0.22, z0, x1, H, z0 + 0.24, facade)
     A.box(col, x0, 0.0, z0, x1, H + 0.8, z0 + 0.24, cm)

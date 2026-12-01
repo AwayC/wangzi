@@ -134,6 +134,16 @@
   },
   {
    "pos": [
+    156.18,
+    0.25,
+    59.24
+   ],
+   "type": "corridor_exit",
+   "facing": "south",
+   "lock": ""
+  },
+  {
+   "pos": [
     155.15,
     0.25,
     56.8
@@ -334,6 +344,36 @@
   }
  ],
  "cuihua": [
+  {
+   "pos": [
+    11.0,
+    -1.45,
+    21.9
+   ],
+   "type": "toilet_narrow",
+   "facing": "east",
+   "lock": ""
+  },
+  {
+   "pos": [
+    11.0,
+    1.95,
+    22.8
+   ],
+   "type": "toilet_narrow",
+   "facing": "east",
+   "lock": ""
+  },
+  {
+   "pos": [
+    11.0,
+    5.35,
+    22.8
+   ],
+   "type": "toilet_narrow",
+   "facing": "east",
+   "lock": ""
+  },
   {
    "pos": [
     15.8,

@@ -45,62 +45,108 @@ size = Vector3(1.44, 1.6445, 0.05)
 [sub_resource type="BoxShape3D" id="BoxShape3D_nq110"]
 size = Vector3(0.62, 0.84, 0.46)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_6okl2"]
-size = Vector3(0.5, 0.9, 0.6)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6okl2"]
+albedo_color = Color(0.74, 0.79, 0.85, 1)
+roughness = 0.7
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_voaxv"]
-size = Vector3(0.5, 0.9, 0.6)
+[sub_resource type="BoxMesh" id="BoxMesh_voaxv"]
+material = SubResource("StandardMaterial3D_6okl2")
+size = Vector3(1.42, 1.472, 0.03)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_d4nbx"]
-size = Vector3(0.05, 1.6445, 1.474)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d4nbx"]
+albedo_color = Color(0.18, 0.19, 0.21, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_j3xgu"]
-size = Vector3(1.44, 1.6445, 0.05)
+[sub_resource type="BoxMesh" id="BoxMesh_j3xgu"]
+material = SubResource("StandardMaterial3D_d4nbx")
+size = Vector3(1.42, 0.025, 0.04)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_xe687"]
-size = Vector3(1.44, 1.6445, 0.05)
+[sub_resource type="BoxMesh" id="BoxMesh_xe687"]
+material = SubResource("StandardMaterial3D_6okl2")
+size = Vector3(1.42, 1.472, 0.03)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_un31w"]
-size = Vector3(0.62, 0.84, 0.46)
+[sub_resource type="BoxMesh" id="BoxMesh_un31w"]
+material = SubResource("StandardMaterial3D_d4nbx")
+size = Vector3(1.42, 0.025, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wqys4"]
-size = Vector3(0.05, 1.6445, 1.474)
+size = Vector3(0.5, 0.9, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e3rq8"]
-size = Vector3(1.44, 1.6445, 0.05)
+size = Vector3(0.5, 0.9, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eqo44"]
-size = Vector3(1.44, 1.6445, 0.05)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_cf5hq"]
-size = Vector3(0.62, 0.84, 0.46)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_6wnc2"]
 size = Vector3(0.05, 1.6445, 1.474)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_cf5hq"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6wnc2"]
+size = Vector3(1.44, 1.6445, 0.05)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_l60ci"]
-size = Vector3(1.44, 1.6445, 0.05)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_1tf13"]
-size = Vector3(1.44, 1.6445, 0.05)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8ntmq"]
 size = Vector3(0.62, 0.84, 0.46)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_1tf13"]
+size = Vector3(0.05, 1.6445, 1.474)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ntmq"]
+size = Vector3(1.44, 1.6445, 0.05)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_mfynr"]
-size = Vector3(0.5, 0.9, 0.6)
+size = Vector3(1.44, 1.6445, 0.05)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bhms5"]
+size = Vector3(0.62, 0.84, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tt1ly"]
+size = Vector3(0.05, 1.6445, 1.474)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jy7yw"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_if320"]
+size = Vector3(1.44, 1.6445, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bbe1m"]
+size = Vector3(0.62, 0.84, 0.46)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jxcpg"]
+albedo_color = Color(0.74, 0.79, 0.85, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_4bkvm"]
+material = SubResource("StandardMaterial3D_jxcpg")
+size = Vector3(1.42, 1.472, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ja7u4"]
+albedo_color = Color(0.18, 0.19, 0.21, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5u5n8"]
+material = SubResource("StandardMaterial3D_ja7u4")
+size = Vector3(1.42, 0.025, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eo2d5"]
+material = SubResource("StandardMaterial3D_jxcpg")
+size = Vector3(1.42, 1.472, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bbrrv"]
+material = SubResource("StandardMaterial3D_ja7u4")
+size = Vector3(1.42, 0.025, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w670b"]
 size = Vector3(0.5, 0.9, 0.6)
 
-[node name="Toilet" type="Node3D" unique_id=1287208329]
+[sub_resource type="BoxShape3D" id="BoxShape3D_c6epl"]
+size = Vector3(0.5, 0.9, 0.6)
+
+[node name="Toilet" type="Node3D" unique_id=839447306]
 script = ExtResource("1_0c7vf")
 area_id = "toilet"
 label = "高三楼 1F 男女卫生间（demo 唯一能上的厕所）"
 
-[node name="Furniture" type="Node3D" parent="." unique_id=942368407]
+[node name="Furniture" type="Node3D" parent="." unique_id=373836987]
 
-[node name="gaosan_1F_toilet_m" type="Node3D" parent="Furniture" unique_id=191840877]
+[node name="gaosan_1F_toilet_m" type="Node3D" parent="Furniture" unique_id=355565076]
 metadata/room = {
 "floor": 1.0,
 "module": "gaosan",
@@ -110,102 +156,118 @@ metadata/room = {
 [node name="Stall1" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=26738628 instance=ExtResource("2_oqa7o")]
 transform = Transform3D(-1, 0, -9.616505e-08, 0, 1.15, 0, 8.742278e-08, 0, -1.1, 154.55, 0.25, 50.487)
 
-[node name="StallCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1132227801]
+[node name="StallCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1168545727]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 154.55, 0.25, 50.487)
 
-[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=111186860]
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=1381005218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
 shape = SubResource("BoxShape3D_nywiu")
 
-[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=1922249754]
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=353980731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
 shape = SubResource("BoxShape3D_fh4wo")
 
-[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=15583801]
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=2038134503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
 shape = SubResource("BoxShape3D_uub7g")
 
-[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=908372630]
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol1" unique_id=194302022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
 shape = SubResource("BoxShape3D_gukmn")
 
-[node name="UseSpot1" type="Marker3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=800772641 groups=["toilet_spot"]]
+[node name="UseSpot1" type="Marker3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=974943765 groups=["toilet_spot"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 154.7, 0.25, 50.487)
 metadata/gender = "m"
 
 [node name="Stall2" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=230701155 instance=ExtResource("3_ecplv")]
 transform = Transform3D(-1, 0, -9.616505e-08, 0, 1.15, 0, 8.742278e-08, 0, -1.1, 154.55, 0.25, 51.961)
 
-[node name="StallCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=647991708]
+[node name="StallCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1545646292]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 154.55, 0.25, 51.961)
 
-[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=633676773]
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=2109448493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
 shape = SubResource("BoxShape3D_g2bua")
 
-[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=471573399]
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=857821211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
 shape = SubResource("BoxShape3D_8dfmt")
 
-[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=1804241821]
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=178314702]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
 shape = SubResource("BoxShape3D_26klq")
 
-[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=1195115803]
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol2" unique_id=437437214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
 shape = SubResource("BoxShape3D_d8xbn")
 
-[node name="UseSpot2" type="Marker3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1029467504 groups=["toilet_spot"]]
+[node name="UseSpot2" type="Marker3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=2090267283 groups=["toilet_spot"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 154.7, 0.25, 51.961)
 metadata/gender = "m"
 
 [node name="Stall3" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=641665839 instance=ExtResource("4_vqvkf")]
 transform = Transform3D(-1, 0, -9.616505e-08, 0, 1.15, 0, 8.742278e-08, 0, -1.1, 154.55, 0.25, 53.435)
 
-[node name="StallCol3" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1574165532]
+[node name="StallCol3" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=2072401151]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 154.55, 0.25, 53.435)
 
-[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=1346468297]
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=1745418722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
 shape = SubResource("BoxShape3D_udsdg")
 
-[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=1835357068]
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=1121050984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
 shape = SubResource("BoxShape3D_kiyop")
 
-[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=1156250212]
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=1800251208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
 shape = SubResource("BoxShape3D_vm6wb")
 
-[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=995813455]
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/StallCol3" unique_id=1441712693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
 shape = SubResource("BoxShape3D_nq110")
 
-[node name="UseSpot3" type="Marker3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1124180885 groups=["toilet_spot"]]
+[node name="UseSpot3" type="Marker3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=477479076 groups=["toilet_spot"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 154.7, 0.25, 53.435)
 metadata/gender = "m"
+
+[node name="Partition1" type="MeshInstance3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1979324927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.55, 1.1585, 51.224)
+mesh = SubResource("BoxMesh_voaxv")
+
+[node name="Trim" type="MeshInstance3D" parent="Furniture/gaosan_1F_toilet_m/Partition1" unique_id=471988043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.736, 0)
+mesh = SubResource("BoxMesh_j3xgu")
+
+[node name="Partition2" type="MeshInstance3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1889585237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.55, 1.1585, 52.698)
+mesh = SubResource("BoxMesh_xe687")
+
+[node name="Trim" type="MeshInstance3D" parent="Furniture/gaosan_1F_toilet_m/Partition2" unique_id=1341762788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.736, 0)
+mesh = SubResource("BoxMesh_un31w")
 
 [node name="Sink1" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=853268294 instance=ExtResource("5_1htgp")]
 transform = Transform3D(-0.95, 0, -8.305164e-08, 0, 0.95, 0, 8.305164e-08, 0, -0.95, 154.1, 0.25, 54.722)
 
-[node name="SinkCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=2118168686]
+[node name="SinkCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=376833983]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 154.1, 0.25, 54.722)
 
-[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/SinkCol1" unique_id=1578682341]
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/SinkCol1" unique_id=1783267480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.45, 0)
-shape = SubResource("BoxShape3D_6okl2")
+shape = SubResource("BoxShape3D_wqys4")
 
-[node name="Sink2" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1214642818 instance=ExtResource("5_1htgp")]
+[node name="Sink2" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1559014883 instance=ExtResource("5_1htgp")]
 transform = Transform3D(-0.95, 0, -8.305164e-08, 0, 0.95, 0, 8.305164e-08, 0, -0.95, 154.1, 0.25, 55.522)
 
-[node name="SinkCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=550914546]
+[node name="SinkCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1556993694]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 154.1, 0.25, 55.522)
 
-[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/SinkCol2" unique_id=1236438213]
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_m/SinkCol2" unique_id=980641618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.45, 0)
-shape = SubResource("BoxShape3D_voaxv")
+shape = SubResource("BoxShape3D_e3rq8")
 
-[node name="GenderSign" type="Sprite3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=941984556]
+[node name="GenderSign" type="Sprite3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1324323096]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 155.85, 1.8, 56.925)
 pixel_size = 0.00023696682
 texture = ExtResource("6_rvrdy")
@@ -215,123 +277,139 @@ region_rect = Rect2(85, 1129, 1899, 832)
 [node name="ceiling_light2" type="Node3D" parent="Furniture/gaosan_1F_toilet_m" unique_id=1660630612 instance=ExtResource("7_a3w07")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 154.91, 3.43, 53.205)
 
-[node name="gaosan_1F_toilet_f" type="Node3D" parent="Furniture" unique_id=68774483]
+[node name="gaosan_1F_toilet_f" type="Node3D" parent="Furniture" unique_id=290015415]
 metadata/room = {
 "floor": 1.0,
 "module": "gaosan",
 "type": "toilet_f"
 }
 
-[node name="Stall1" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=746770281 instance=ExtResource("4_vqvkf")]
+[node name="Stall1" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=631884650 instance=ExtResource("4_vqvkf")]
 transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1.1, 157.61, 0.25, 50.487)
 
-[node name="StallCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=535799342]
+[node name="StallCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=708317942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.61, 0.25, 50.487)
 
-[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=1620619054]
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=1203103036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
-shape = SubResource("BoxShape3D_d4nbx")
+shape = SubResource("BoxShape3D_eqo44")
 
-[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=1921456393]
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=1625838890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
-shape = SubResource("BoxShape3D_j3xgu")
+shape = SubResource("BoxShape3D_cf5hq")
 
-[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=1111396002]
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=425112154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
-shape = SubResource("BoxShape3D_xe687")
+shape = SubResource("BoxShape3D_6wnc2")
 
-[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=1604636455]
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol1" unique_id=631952492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
-shape = SubResource("BoxShape3D_un31w")
+shape = SubResource("BoxShape3D_l60ci")
 
-[node name="UseSpot1" type="Marker3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1752014596 groups=["toilet_spot"]]
+[node name="UseSpot1" type="Marker3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1668332692 groups=["toilet_spot"]]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 157.46, 0.25, 50.487)
 metadata/gender = "f"
 
-[node name="Stall2" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=580573824 instance=ExtResource("3_ecplv")]
+[node name="Stall2" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=726269755 instance=ExtResource("3_ecplv")]
 transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1.1, 157.61, 0.25, 51.961)
 
-[node name="StallCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=2115182759]
+[node name="StallCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=164850530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.61, 0.25, 51.961)
 
-[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=87314349]
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=172255458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
-shape = SubResource("BoxShape3D_wqys4")
+shape = SubResource("BoxShape3D_1tf13")
 
-[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=325539449]
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=867486760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
-shape = SubResource("BoxShape3D_e3rq8")
+shape = SubResource("BoxShape3D_8ntmq")
 
-[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=1797546519]
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=1534159922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
-shape = SubResource("BoxShape3D_eqo44")
+shape = SubResource("BoxShape3D_mfynr")
 
-[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=768197431]
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol2" unique_id=109439010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
-shape = SubResource("BoxShape3D_cf5hq")
+shape = SubResource("BoxShape3D_bhms5")
 
-[node name="UseSpot2" type="Marker3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=273452545 groups=["toilet_spot"]]
+[node name="UseSpot2" type="Marker3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=949546915 groups=["toilet_spot"]]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 157.46, 0.25, 51.961)
 metadata/gender = "f"
 
-[node name="Stall3" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1870919580 instance=ExtResource("2_oqa7o")]
+[node name="Stall3" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1905816705 instance=ExtResource("2_oqa7o")]
 transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1.1, 157.61, 0.25, 53.435)
 
-[node name="StallCol3" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=640641909]
+[node name="StallCol3" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=300376602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.61, 0.25, 53.435)
 
-[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=259431364]
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=667190489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.82225, 0)
-shape = SubResource("BoxShape3D_6wnc2")
+shape = SubResource("BoxShape3D_tt1ly")
 
-[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=64227932]
+[node name="Shape1" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=655482486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, -0.737)
-shape = SubResource("BoxShape3D_l60ci")
+shape = SubResource("BoxShape3D_jy7yw")
 
-[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=1858759247]
+[node name="Shape2" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=1031467827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82225, 0.737)
-shape = SubResource("BoxShape3D_1tf13")
+shape = SubResource("BoxShape3D_if320")
 
-[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=43716887]
+[node name="Shape3" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/StallCol3" unique_id=1854595044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0)
-shape = SubResource("BoxShape3D_8ntmq")
+shape = SubResource("BoxShape3D_bbe1m")
 
-[node name="UseSpot3" type="Marker3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=547404408 groups=["toilet_spot"]]
+[node name="UseSpot3" type="Marker3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1144297659 groups=["toilet_spot"]]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 157.46, 0.25, 53.435)
 metadata/gender = "f"
 
-[node name="Sink1" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=158056744 instance=ExtResource("5_1htgp")]
+[node name="Partition1" type="MeshInstance3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=94160721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.61, 1.1585, 51.224)
+mesh = SubResource("BoxMesh_4bkvm")
+
+[node name="Trim" type="MeshInstance3D" parent="Furniture/gaosan_1F_toilet_f/Partition1" unique_id=724814524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.736, 0)
+mesh = SubResource("BoxMesh_5u5n8")
+
+[node name="Partition2" type="MeshInstance3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=2027549383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.61, 1.1585, 52.698)
+mesh = SubResource("BoxMesh_eo2d5")
+
+[node name="Trim" type="MeshInstance3D" parent="Furniture/gaosan_1F_toilet_f/Partition2" unique_id=1203302440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.736, 0)
+mesh = SubResource("BoxMesh_bbrrv")
+
+[node name="Sink1" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=419713997 instance=ExtResource("5_1htgp")]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 158.06, 0.25, 54.722)
 
-[node name="SinkCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1309368909]
+[node name="SinkCol1" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=246323218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.06, 0.25, 54.722)
 
-[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/SinkCol1" unique_id=2131239911]
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/SinkCol1" unique_id=549763993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.45, 0)
-shape = SubResource("BoxShape3D_mfynr")
+shape = SubResource("BoxShape3D_w670b")
 
-[node name="Sink2" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1248891223 instance=ExtResource("5_1htgp")]
+[node name="Sink2" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1723802205 instance=ExtResource("5_1htgp")]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 158.06, 0.25, 55.522)
 
-[node name="SinkCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1474137754]
+[node name="SinkCol2" type="StaticBody3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1221474384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.06, 0.25, 55.522)
 
-[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/SinkCol2" unique_id=976669466]
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/gaosan_1F_toilet_f/SinkCol2" unique_id=1852663267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.45, 0)
-shape = SubResource("BoxShape3D_bhms5")
+shape = SubResource("BoxShape3D_c6epl")
 
-[node name="GenderSign" type="Sprite3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=687198087]
+[node name="GenderSign" type="Sprite3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1990111593]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 156.35, 1.8, 56.925)
 pixel_size = 0.00023696682
 texture = ExtResource("8_70lbt")
 region_enabled = true
 region_rect = Rect2(85, 1129, 1899, 832)
 
-[node name="ceiling_light2" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=469877699 instance=ExtResource("7_a3w07")]
+[node name="ceiling_light2" type="Node3D" parent="Furniture/gaosan_1F_toilet_f" unique_id=1980631069 instance=ExtResource("7_a3w07")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 157.27, 3.43, 53.205)
 
-[node name="Interactables" type="Node3D" parent="." unique_id=1111346897]
+[node name="Interactables" type="Node3D" parent="." unique_id=98275036]
 
-[node name="Markers" type="Node3D" parent="." unique_id=608197516]
+[node name="Markers" type="Node3D" parent="." unique_id=2028654675]
 
-[node name="Lights" type="Node3D" parent="." unique_id=2078802563]
+[node name="Lights" type="Node3D" parent="." unique_id=294952691]

@@ -16,12 +16,16 @@ const OPEN_ANGLE := 95.0
 const SWING_TIME := 0.35
 const LEAF_THICK := 0.045
 ## 开局开着的门（其余关着）
-const DEFAULT_OPEN := ["classroom", "toilet", "canteen_entrance", "building_entrance", "shop", "shop_inner",
+const DEFAULT_OPEN := ["classroom", "toilet", "toilet_narrow", "canteen_entrance", "building_entrance", "shop", "shop_inner",
 	"round_hall", "stair_room", "study_room", "dorm"]
+## 按类型改开门角度（度）：窄房间（萃华楼错半层厕所，走道 1.1 m）门开 95° 会横在走道上，开到将近 180° 平贴门内侧的墙
+const OPEN_ANGLE_BY_TYPE := {"toilet_narrow": 172.0}
+## 按类型把合页往房间里挪（米）：合页在墙中线上转不到 180°（会转进墙里），挪到墙的内表面
+const HINGE_INSET_BY_TYPE := {"toilet_narrow": 0.11}
 ## 门扇样式：类型 → 样式
 const STYLE := {
 	"building_entrance": "glass", "canteen_entrance": "glass", "round_hall": "glass", "shop": "glass",
-	"toilet": "panel", "dorm": "panel", "duty_room": "panel", "monitor_room": "panel", "guard_room": "panel",
+	"toilet": "panel", "toilet_narrow": "panel", "dorm": "panel", "duty_room": "panel", "monitor_room": "panel", "guard_room": "panel",
 }
 
 var door_type := ""
@@ -85,13 +89,15 @@ func build(center: Vector3, along: Vector3) -> void:
 	var leaf_w := (width - 0.13) / n  # 两侧门框各 6 cm
 	var hinges := [-1.0] if not double else [-1.0, 1.0]
 	for side in hinges:
-		var hinge_off: Vector3 = along * (side * (width / 2.0 - 0.065))
+		var hinge_off: Vector3 = along * (side * (width / 2.0 - 0.065)) - facing * float(HINGE_INSET_BY_TYPE.get(door_type, 0.0))
 		var dir: Vector3 = -along * side  # 门扇从合页伸向门洞中间
 		var closed_yaw := atan2(-dir.z, dir.x)
-		var open_yaw := closed_yaw + deg_to_rad(OPEN_ANGLE)
-		var test := Vector3(cos(open_yaw), 0, -sin(open_yaw))
+		var angle := deg_to_rad(float(OPEN_ANGLE_BY_TYPE.get(door_type, OPEN_ANGLE)))
+		# 往房间那一侧（-facing）开：先用 90° 判断转向，再按实际角度转
+		var open_yaw := closed_yaw + angle
+		var test := Vector3(cos(closed_yaw + PI / 2.0), 0, -sin(closed_yaw + PI / 2.0))
 		if test.dot(-facing) < 0.0:
-			open_yaw = closed_yaw - deg_to_rad(OPEN_ANGLE)
+			open_yaw = closed_yaw - angle
 		var pivot := Node3D.new()
 		pivot.name = "Leaf%d" % (_leaves.size() + 1)
 		pivot.position = hinge_off
