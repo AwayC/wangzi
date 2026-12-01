@@ -64,6 +64,16 @@ func interact_prompt(player: Node) -> String:
 	return "锁着"
 
 
+## 门扇嵌在门框里，描边要画在门框上面
+func highlight_xray() -> bool:
+	return true
+
+
+## 提示能否操作（锁着时提示变灰、描边变灰）
+func interact_available(player: Node) -> bool:
+	return is_open or can_open(int(player.get("role")))
+
+
 func set_locked(v: bool) -> void:
 	locked = v
 

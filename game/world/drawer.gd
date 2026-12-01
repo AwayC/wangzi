@@ -37,6 +37,11 @@ func _apply_state(open: bool, animate: bool) -> void:
 	_tween.tween_property(target, "position", to, SLIDE_TIME)
 
 
+## 描边描抽屉面板
+func highlight_target() -> Node:
+	return target
+
+
 func setup(t: MeshInstance3D) -> void:
 	target = t
 	closed_pos = t.position

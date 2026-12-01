@@ -71,6 +71,11 @@ func update_focus(player: PlayerController) -> bool:
 	return _focus_id != &""
 
 
+## 描边描当前对准的商品 / 柜门（准星描边用）
+func highlight_target() -> Node:
+	return _targets[_focus_id].node if _targets.has(_focus_id) else null
+
+
 func interact_prompt(_player: PlayerController) -> String:
 	if not _targets.has(_focus_id):
 		return ""

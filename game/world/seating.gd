@@ -9,6 +9,14 @@ class Seat extends Area3D:
 	var index: int
 	var occupant := 0
 	var surface_height: float
+	var prop: Node3D
+
+	## 描边描整件家具
+	func highlight_target() -> Node:
+		return prop
+
+	func interact_available(_player: PlayerController) -> bool:
+		return occupant == 0
 
 	func interact_prompt(player: PlayerController) -> String:
 		if not seating._in_reach(player, self):
@@ -54,6 +62,7 @@ func _add_seat(prop: Node3D, at: Vector3, height: float, yaw: float, size: Vecto
 	seat.name = "Seat%03d" % seat.index
 	seat.seating = self
 	seat.surface_height = height
+	seat.prop = prop
 	seat.monitoring = false
 	seat.monitorable = false
 	seat.collision_mask = 0

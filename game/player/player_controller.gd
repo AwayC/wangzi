@@ -61,8 +61,8 @@ var _step_smooth := 0.0
 var _seen_action := 0
 ## 当前准星对准的可交互物（只在本机玩家上有值）
 var focus: Node = null
-var _prompt: Label
-var _crosshair: Label
+var _hud_prompt: InteractPrompt
+var _highlight: InteractHighlight
 
 const INTERACT_RANGE := 2.4
 
@@ -321,6 +321,8 @@ func _local_update(delta: float) -> void:
 		elif Controls.just_pressed(&"emote_wave"):
 			play_action(&"wave")
 	else:
+		if _highlight != null:
+			_highlight.set_target(null)
 		_show_interact_prompt("起身" if _furniture_seat != null else "")
 
 	# 第三人称：模型转向移动方向；第一人称：模型始终朝前
@@ -450,36 +452,31 @@ func _update_focus() -> void:
 				found = shop
 				break
 	focus = found
-	_show_interact_prompt("" if focus == null else String(focus.interact_prompt(self)))
+	var text := "" if focus == null else String(focus.interact_prompt(self))
+	var available := text != "" and (not focus.has_method(&"interact_available") or bool(focus.interact_available(self)))
+	_show_interact_prompt(text, available)
+	if _highlight != null:
+		_highlight.set_target(focus if text != "" and not Controls.is_blocked() else null, available)
 
 
-func _show_interact_prompt(message: String) -> void:
-	if _prompt != null:
-		var text := "" if Controls.is_blocked() else message
-		_prompt.text = "[E] " + text if text != "" else ""
-		_crosshair.modulate = Color(1, 0.9, 0.4) if text != "" else Color(1, 1, 1, 0.7)
+func _show_interact_prompt(message: String, available := true) -> void:
+	if _hud_prompt != null:
+		_hud_prompt.show_prompt("" if Controls.is_blocked() else message, available)
+
+
+## 当前准星提示文字（测试用）
+func prompt_text() -> String:
+	return _hud_prompt.text() if _hud_prompt != null else ""
 
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "HUD"
 	add_child(layer)
-	_crosshair = Label.new()
-	_crosshair.text = "·"
-	_crosshair.add_theme_font_size_override(&"font_size", 28)
-	_crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	_crosshair.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_crosshair.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	layer.add_child(_crosshair)
-	_prompt = Label.new()
-	_prompt.add_theme_font_size_override(&"font_size", 22)
-	_prompt.add_theme_constant_override(&"outline_size", 6)
-	_prompt.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0.8))
-	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	_prompt.position.y += 48
-	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	layer.add_child(_prompt)
+	_hud_prompt = InteractPrompt.new()
+	layer.add_child(_hud_prompt)
+	_highlight = InteractHighlight.new()
+	add_child(_highlight)
 
 
 func _update_crouch() -> void:

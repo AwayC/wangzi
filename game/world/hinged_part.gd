@@ -42,6 +42,15 @@ func _apply_state(open: bool, animate: bool) -> void:
 	_tween.tween_property(target, "rotation:y", to, SWING_TIME)
 
 
+func highlight_xray() -> bool:
+	return true
+
+
+## 描边描部件本身（如隔间门扇）
+func highlight_target() -> Node:
+	return target
+
+
 func setup(t: Node3D, spec: Array) -> void:
 	target = t
 	closed_yaw = deg_to_rad(spec[2])
