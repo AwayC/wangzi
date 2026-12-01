@@ -175,6 +175,13 @@ func stand_up() -> void:
 		return
 	_sitting = false
 	net_typing = false
+	_fold_head_yaw()
+
+
+## 坐着时转头的角度并回身体朝向，起身时视角不跳
+func _fold_head_yaw() -> void:
+	rotate_y(_head.rotation.y)
+	_head.rotation.y = 0.0
 
 
 func sit_on_furniture(seat: Node3D, surface_height: float) -> void:
@@ -198,7 +205,6 @@ func leave_furniture_seat(at: Vector3) -> void:
 	_furniture_seat = null
 	stand_up()
 	global_position = at
-	_head.rotation.y = 0.0
 	velocity = Vector3.ZERO
 	_apply_capsule(tuning.stand_height)
 	net_stance = StudentModel.Stance.STAND
@@ -245,7 +251,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _look(yaw: float, pitch: float) -> void:
-	if _furniture_seat == null:
+	# 坐着时身体不转，只转头（模型上由 HeadLookModifier 转脖子和头）
+	if not _sitting:
 		rotate_y(yaw)
 	else:
 		var side := deg_to_rad(75.0)
@@ -510,6 +517,11 @@ func _drive_model(delta: float) -> void:
 	model.stance = net_stance
 	model.typing = net_typing
 	model.rotation.y = lerp_angle(model.rotation.y, net_model_yaw, clampf(20.0 * delta, 0.0, 1.0))
+	# 头看向视线方向（相对模型朝向）；第三人称镜头转到背后时（相差过大）不硬扭头，回正
+	var rel := wrapf(_head.rotation.y - model.rotation.y, -PI, PI)
+	var fade := clampf((deg_to_rad(120.0) - absf(rel)) / deg_to_rad(30.0), 0.0, 1.0)
+	model.look_yaw = rel * fade
+	model.look_pitch = _head.rotation.x
 	if not is_local() and net_action != _seen_action:
 		_seen_action = net_action
 		model.play_action(net_action_name)

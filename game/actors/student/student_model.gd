@@ -42,12 +42,16 @@ var speed := 0.0
 var stance := Stance.STAND
 ## 坐着时是否在打字（用电脑）
 var typing := false
+## 视线相对身体朝向的角度（弧度）：yaw 正值往左看，pitch 正值抬头；由 HeadLookModifier 转脖子和头（有限位）
+var look_yaw := 0.0
+var look_pitch := 0.0
 
 var _rig: Node3D
 var _skeleton: Skeleton3D
 var _player: AnimationPlayer
 var _tree: AnimationTree
 var _face: FaceModifier
+var _head_look: HeadLookModifier
 var _fp_meshes: Array[MeshInstance3D] = []  # 第一人称用的去头网格
 var _first_person := false
 var _current_action := &""
@@ -65,6 +69,8 @@ func _ready() -> void:
 	else:
 		StudentRig.fix_hair(_rig)
 	_skeleton.add_child(LimbFollowModifier.new())
+	_head_look = HeadLookModifier.new()
+	_skeleton.add_child(_head_look)
 	_face = FaceModifier.new()
 	_skeleton.add_child(_face)
 	for mi in _rig.find_children("*", "MeshInstance3D", true, false):
@@ -84,6 +90,9 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _head_look != null:
+		_head_look.yaw = look_yaw
+		_head_look.pitch = look_pitch
 	if _tree == null or not _tree.active:
 		return
 	var s := speed / model_scale  # 世界速度 → 模型空间速度

@@ -1,7 +1,3 @@
-[gd_scene format=3 uid="uid://b47qrx5s2ucof"]
+[gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/levels/demo/demo_level.tscn" id="1_o5qli"]
-
-[node name="Main" type="Node3D" unique_id=800260260]
-
-[node name="DemoLevel" parent="." unique_id=1224256401 instance=ExtResource("1_o5qli")]
+[node name="Main" type="Node3D"]

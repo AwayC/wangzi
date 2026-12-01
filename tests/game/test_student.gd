@@ -114,3 +114,56 @@ func test_first_person_headless_body() -> void:
 	m.set_first_person(false)
 	check(fp == null or not fp.visible, "切回第三人称隐藏去头网格")
 	eq(src.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_ON, "切回后原网格正常显示")
+
+
+func test_head_look_turns_head() -> void:
+	var m := StudentModel.new()
+	add_node(m)
+	m.pose_static(&"sit_idle", 0.0)
+	var sk := m.skeleton()
+	var hl := sk.find_children("*", "HeadLookModifier", false, false)[0] as HeadLookModifier
+	hl.follow_speed = 1000.0
+	var head := sk.find_bone("head")
+	var to_model := (m.global_basis.inverse() * sk.global_basis).orthonormalized()
+	var got := {}
+	var probe := func():
+		# 头骨骼相对动画姿势转了多少，换到模型空间
+		got["basis"] = sk.get_bone_global_pose(head).basis.orthonormalized()
+	hl.modification_processed.connect(probe)
+	await wait_frames(3)
+	var base: Basis = got["basis"]
+	m.look_yaw = deg_to_rad(60.0)
+	await wait_frames(4)
+	var turned: Basis = got["basis"]
+	m.look_yaw = deg_to_rad(150.0)
+	m.look_pitch = deg_to_rad(-80.0)
+	await wait_frames(4)
+	var clamped: Basis = got["basis"]
+	hl.modification_processed.disconnect(probe)
+	var delta := to_model * (turned * base.inverse()) * to_model.inverse()
+	var fwd := delta * Vector3.FORWARD
+	near(rad_to_deg(atan2(-fwd.x, -fwd.z)), 60.0, 1.0, "look_yaw 60° 时头相对身体往左转 60°")
+	var d2 := to_model * (clamped * base.inverse()) * to_model.inverse()
+	var f2 := d2 * Vector3.FORWARD
+	near(rad_to_deg(atan2(-f2.x, -f2.z)), hl.max_yaw_deg, 2.0, "转头角度有限位")
+	near(rad_to_deg(asin(f2.y)), -hl.max_pitch_deg, 2.0, "低头角度有限位")
+
+
+func test_seated_look_turns_head_not_body() -> void:
+	add_node(_floor())
+	var p := PlayerController.new()
+	p.position = Vector3(0, 0.05, 0)
+	add_node(p)
+	await wait_frames(3)
+	var yaw0 := p.rotation.y
+	p.sit_down(false)
+	p.call("_look", deg_to_rad(50.0), 0.0)
+	near(p.rotation.y, yaw0, 0.001, "坐着时身体不转")
+	near((p.get_node(^"Head") as Node3D).rotation.y, deg_to_rad(50.0), 0.001, "坐着时视线转到头上")
+	await tree.physics_frame
+	await tree.physics_frame
+	near(p.model.look_yaw, deg_to_rad(50.0), 0.05, "模型跟着转头")
+	p.stand_up()
+	near(p.rotation.y, yaw0 + deg_to_rad(50.0), 0.001, "起身时身体转到视线方向，视角不跳")
+	near((p.get_node(^"Head") as Node3D).rotation.y, 0.0, 0.001, "起身后头回正")
+	Controls.want_capture(false)

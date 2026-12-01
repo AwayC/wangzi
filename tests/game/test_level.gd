@@ -86,3 +86,10 @@ func test_library_bench_seating() -> void:
 	check(p.global_basis.z.is_equal_approx(seat.global_basis.z), "人物面朝长椅正面")
 	p.stand_up()
 	check(not p.is_sitting() and seat.occupant == 0, "起身后座位立即释放")
+
+
+## 主场景必须是空壳：关卡由 Flow 在服务就绪后打开。直接把关卡放进主场景，关卡会在资源清单、按键表还没准备好时加载，启动全报错
+func test_main_scene_is_empty_shell() -> void:
+	var main := (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	eq(main.get_child_count(), 0, "scenes/main.tscn 不放任何子节点（关卡用 --level= 或主菜单进入）")
+	main.free()

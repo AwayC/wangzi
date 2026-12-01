@@ -255,12 +255,14 @@ func _pose_walk(u: float) -> Dictionary:
 	return {"rot": rot, "hips": Vector3(2.0 * s * 0.004, 0, 0)}
 
 
+## 跑：手臂向上向后扬（往身后甩起来，随步子小幅上下扑），头仰天
 func _pose_run(u: float) -> Dictionary:
 	var rot := {}
 	var s := _sn(u)
-	_torso(rot, 14.0, 10.0 * s, 0.0, 4.0, 0.0)
-	_arm(rot, L, 72.0, -50.0 * s, 80.0, 50.0)
-	_arm(rot, R, 72.0, 50.0 * s, 80.0, 50.0)
+	var flap := _sn(u, 2.0)  # 一步扑一下
+	_torso(rot, 10.0, 6.0 * s, 0.0, 36.0 + 4.0 * flap, 0.0)
+	_arm(rot, L, 62.0 + 6.0 * flap, -112.0 - 10.0 * s, 12.0, 15.0)
+	_arm(rot, R, 62.0 + 6.0 * flap, -112.0 + 10.0 * s, 12.0, 15.0)
 	_leg(rot, L, 10.0 + 42.0 * s, 25.0 + 75.0 * maxf(0.0, _cs(u, 1.0, -0.08)), 2.0, 18.0 * maxf(0.0, -s))
 	_leg(rot, R, 10.0 - 42.0 * s, 25.0 + 75.0 * maxf(0.0, -_cs(u, 1.0, -0.08)), 2.0, 18.0 * maxf(0.0, s))
 	return {"rot": rot, "lift": 0.035 * absf(_cs(u, 2.0, 0.08))}

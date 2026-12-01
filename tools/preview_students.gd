@@ -1,6 +1,7 @@
 extends SceneTree
 ## 学生外观 / 动画评审截图：每行一个动画，每列一种外观（或同一动画的不同时刻）。需要图形环境，不能加 --headless。
-## 用法: $G --path . --script res://tools/preview_students.gd -- <out.png 绝对路径> [动画,动画,...] [外观,外观,...] [时刻比例,...] [front|side|back]
+## 用法: $G --path . --script res://tools/preview_students.gd -- <out.png 绝对路径> [动画,动画,...] [外观,外观,...] [时刻比例,...] [front|side|back] [转头 yaw:pitch 度,...]
+## 转头（HeadLookModifier）：每列一个，yaw 正值往角色左边看，pitch 正值抬头，例 0:0,60:0,-60:-20
 ## 例:   ... -- /tmp/a.png idle,walk,run boy_glasses,girl_bob 0.25 side
 
 
@@ -16,7 +17,8 @@ func _run() -> void:
 	var looks: PackedStringArray = (a[2] if a.size() > 2 else "boy_glasses,boy_spiky,girl_bob,girl_bun").split(",")
 	var times: PackedStringArray = (a[3] if a.size() > 3 else "0.25").split(",")
 	var view := a[4] if a.size() > 4 else "front"
-	var cols := maxi(looks.size(), times.size())
+	var heads: PackedStringArray = (a[5] if a.size() > 5 else "0:0").split(",")
+	var cols := maxi(maxi(looks.size(), times.size()), heads.size())
 	var vp := SubViewport.new()
 	vp.size = Vector2i(int(1.6 * cols * 190), 380 * anims.size())
 	vp.msaa_3d = Viewport.MSAA_4X
@@ -44,6 +46,9 @@ func _run() -> void:
 			m.look = load("res://data/defs/student_looks/%s.tres" % look_id)
 			m.position = Vector3((c - (cols - 1) / 2.0) * spacing, -r * 2.0, 0)
 			m.rotation_degrees.y = yaw + 180.0  # 面朝相机
+			var hp: PackedStringArray = heads[mini(c, heads.size() - 1)].split(":")
+			m.look_yaw = deg_to_rad(float(hp[0]))
+			m.look_pitch = deg_to_rad(float(hp[1]) if hp.size() > 1 else 0.0)
 			vp.add_child(m)
 			models.append([m, anims[r], float(times[mini(c, times.size() - 1)])])
 	await process_frame
