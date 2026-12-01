@@ -29,16 +29,16 @@ metadata/room = {
 }
 
 [node name="podium_platform2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=805739505 instance=ExtResource("2_i458s")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 127.53, 0.25, 57.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 127.53, 0.25, 57.24)
 
 [node name="podium2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1214396290 instance=ExtResource("3_br37k")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 127.38, 0.45, 57.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 127.38, 0.45, 57.24)
 
 [node name="blackboard2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1767755356 instance=ExtResource("4_bb8wb")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 128.26, 1.3, 57.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 128.26, 1.3, 57.24)
 
 [node name="wall_clock2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1618675228 instance=ExtResource("5_fkivs")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 128.28, 2.8, 57.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 128.28, 2.8, 57.24)
 
 [node name="speaker_box2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=201253891 instance=ExtResource("6_o7ffk")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 128.28, 2.9, 60.28)
@@ -167,7 +167,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 120.
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 119.27, 0.25, 55.219997)
 
 [node name="locker_steel2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1637267470 instance=ExtResource("10_5ocyb")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 119.35, 0.25, 59.98)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 119.35, 0.25, 59.62)
 
 [node name="ceiling_light2" type="Node3D" parent="Furniture/gaosan_1F_classroom" unique_id=1660630612 instance=ExtResource("11_mbgi1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.03999, 3.43, 57.6)

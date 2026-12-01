@@ -16,10 +16,10 @@ const OPEN_ANGLE := 95.0
 const SWING_TIME := 0.35
 const LEAF_THICK := 0.045
 ## 开局开着的门（其余关着）
-const DEFAULT_OPEN := ["classroom", "toilet", "toilet_narrow", "canteen_entrance", "building_entrance", "shop", "shop_inner",
+const DEFAULT_OPEN := ["classroom", "toilet", "toilet_narrow", "canteen_entrance", "building_entrance", "shop",
 	"round_hall", "stair_room", "study_room", "dorm"]
-## 按类型改开门角度（度）：窄房间（萃华楼错半层厕所，走道 1.1 m）门开 95° 会横在走道上，开到将近 180° 平贴门内侧的墙
-const OPEN_ANGLE_BY_TYPE := {"toilet_narrow": 172.0}
+## 萃华楼错半层厕所开到 160°，留出 1.1 m 走道，门扇也能避开内侧墙角。
+const OPEN_ANGLE_BY_TYPE := {"toilet_narrow": 160.0}
 ## 按类型把合页往房间里挪（米）：合页在墙中线上转不到 180°（会转进墙里），挪到墙的内表面
 const HINGE_INSET_BY_TYPE := {"toilet_narrow": 0.11}
 ## 门扇样式：类型 → 样式
@@ -34,6 +34,8 @@ var lock := ""
 var facing := Vector3.BACK
 var width := 1.0
 var height := 2.1
+## 门位可指定比默认值更小的限位角度，给临近的墙角留出空间。
+var open_angle_limit := 180.0
 var locked := false
 
 var _leaves: Array = []  # [pivot: Node3D, closed_yaw, open_yaw]
@@ -92,7 +94,7 @@ func build(center: Vector3, along: Vector3) -> void:
 		var hinge_off: Vector3 = along * (side * (width / 2.0 - 0.065)) - facing * float(HINGE_INSET_BY_TYPE.get(door_type, 0.0))
 		var dir: Vector3 = -along * side  # 门扇从合页伸向门洞中间
 		var closed_yaw := atan2(-dir.z, dir.x)
-		var angle := deg_to_rad(float(OPEN_ANGLE_BY_TYPE.get(door_type, OPEN_ANGLE)))
+		var angle := deg_to_rad(minf(open_angle_limit, float(OPEN_ANGLE_BY_TYPE.get(door_type, OPEN_ANGLE))))
 		# 往房间那一侧（-facing）开：先用 90° 判断转向，再按实际角度转
 		var open_yaw := closed_yaw + angle
 		var test := Vector3(cos(closed_yaw + PI / 2.0), 0, -sin(closed_yaw + PI / 2.0))

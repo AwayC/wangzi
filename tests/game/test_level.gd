@@ -34,6 +34,9 @@ func test_level_has_areas_and_spawns() -> void:
 	eq(ids, want, "demo_level 里实例化了 level_areas.json 列出的全部分区")
 	for role in [Net.Role.PRINCE, Net.Role.XIAOCHILAO]:
 		check(level.spawn_point(role) != null, "有角色 %d 的出生点" % role)
+	var door_markers := level.get_node(^"Campus/Doors").get_children()
+	check(not door_markers.any(func(marker): return marker.get_meta("type", "") == "shop_inner"),
+		"小卖部两间之间保留门洞，但不生成门扇")
 	level.free()
 
 
@@ -48,3 +51,38 @@ func test_campus_skips_area_rooms() -> void:
 		var n_cls := furniture.get_children().filter(func(c): return String(c.name).begins_with("gaosan_1F_classroom")).size()
 		eq(n_cls, 1, "高三楼 1F 底图只剩一间教室有家具")
 	campus.free()
+
+
+func test_library_bench_seating() -> void:
+	var level := add_node((load(LEVEL) as PackedScene).instantiate()) as GameLevel
+	for i in 4:
+		await tree.physics_frame
+	var p := level.players.get_node_or_null(^"P1") as PlayerController
+	check(p != null, "关卡生成了可以使用座位的玩家")
+	if p == null:
+		return
+	var plot := level.get_node(^"Campus/Plots/library")
+	var terrain := plot.get_node(^"library") as MeshInstance3D
+	var imported := (load(plot.scene_file_path) as PackedScene).instantiate()
+	var imported_terrain := imported.get_node(^"library") as MeshInstance3D
+	check(terrain.mesh.get_faces() == imported_terrain.mesh.get_faces(), "关卡使用当前图书馆网格，旧长椅没有留在底图里")
+	imported.free()
+	var benches := level.find_children("CampusBenchLibrary*", "MeshInstance3D", true, false)
+	eq(benches.size(), 2, "图书馆花坛外缘的两把长椅独立导出")
+	if benches.is_empty():
+		return
+	for bench: Node3D in benches:
+		check((-bench.global_basis.z).is_equal_approx(Vector3.BACK), "座面朝向南侧广场，椅身平行花坛")
+	var first_bench := benches[0] as Node3D
+	var nearby := level.get_node(^"Seating").get_children().filter(func(seat):
+		return seat.global_position.distance_to(first_bench.global_position) < 0.7)
+	eq(nearby.size(), 2, "一把长椅有两个独立坐席")
+	if nearby.is_empty():
+		return
+	var seat := nearby[0] as Seating.Seat
+	p.global_position = seat.to_global(Vector3(0, 0.05, 0.85))
+	seat.interact(p)
+	check(p.is_sitting() and seat.occupant == p.peer_id, "坐姿和占座同时生效")
+	check(p.global_basis.z.is_equal_approx(seat.global_basis.z), "人物面朝长椅正面")
+	p.stand_up()
+	check(not p.is_sitting() and seat.occupant == 0, "起身后座位立即释放")

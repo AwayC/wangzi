@@ -31,6 +31,10 @@ func _ready() -> void:
 	doors = DoorBuilder.build_all(self)
 	drawers = Drawer.build_all(self)
 	hinged = HingedPart.build_all(self)
+	var seating := Seating.new()
+	seating.name = "Seating"
+	add_child(seating)
+	seating.build(self, players)
 	if Net.is_online():
 		if Net.is_host():
 			Net.scene_all_ready.connect(_on_all_ready)

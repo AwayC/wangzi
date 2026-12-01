@@ -194,7 +194,7 @@ def cyl(acc, cx, cz, r, y0, y1, m, seg=24, cap_top=True, cap_bot=True):
         j = (i + 1) % seg
         x0, z0 = ring[i]
         x1, z1 = ring[j]
-        poly(acc, [(x0, y0, z0), (x1, y0, z1), (x1, y1, z1), (x0, y1, z0)], m)
+        poly(acc, [(x0, y0, z0), (x0, y1, z0), (x1, y1, z1), (x1, y0, z1)], m)
     if cap_top:
         poly(acc, [(x, y1, z) for x, z in reversed(ring)], m)
     if cap_bot:
@@ -335,6 +335,12 @@ def _door_frame_x(acc, ox0, ox1, oy0, oy1, z0, z1, kind='door'):
     box(acc, ox1 - 0.06, oy0, z0 - 0.015, ox1, oy1, z1 + 0.015, frame)
     box(acc, ox0, oy1 - 0.06, z0 - 0.015, ox1, oy1, z1 + 0.015, frame)
     # 'door_leaf_open'：原来这里建一扇微开的静态木门扇；现在门扇由游戏里的 Door 节点生成（可开关、带碰撞），这里只留门框
+    if kind == 'door_leaf_open':
+        # 走廊一侧的止口盖住门扇与门框的装配缝，避开向室内的开门轨迹。
+        zc = (z0 + z1) / 2
+        box(acc, ox0 + 0.06, oy0, zc + 0.027, ox0 + 0.085, oy1 - 0.06, zc + 0.045, frame)
+        box(acc, ox1 - 0.085, oy0, zc + 0.027, ox1 - 0.06, oy1 - 0.06, zc + 0.045, frame)
+        box(acc, ox0 + 0.06, oy1 - 0.085, zc + 0.027, ox1 - 0.06, oy1 - 0.06, zc + 0.045, frame)
     if kind == 'stair_gate':
         # 23:00 楼梯口铁格栅门框（平时向侧壁敞开贴靠）
         box(acc, ox0 + 0.06, oy0 + 0.05, z0 - 0.02, ox0 + 0.12, oy1 - 0.06, z1 + 0.02, dark)
@@ -493,6 +499,29 @@ def railing_z(acc, col, z0, z1, x, y0, h=1.06, glass_panel=True):
 
 # ================================================================ 零错位楼梯系统（还原原版楼梯设计特点）
 
+def _stair_handrail(acc, col, start, end, side_axis):
+    """临井道侧的斜扶手，端头齐于平台，碰撞沿踏步坡度布置。"""
+    x0, y0, z0 = start
+    x1, y1, z1 = end
+    m = L.mat('metal_dark')
+    rail_bar(acc, (x0, y0 + 0.925, z0), (x1, y1 + 0.925, z1), side_axis, 0.025, 0.025, m, ext=0)
+    if col is not None:
+        poly2(col, [(x0, y0 - 0.02, z0), (x1, y1 - 0.02, z1),
+                    (x1, y1 + 0.95, z1), (x0, y0 + 0.95, z0)], L.mat('collision'))
+    for t in (0.0, 1 / 3, 2 / 3, 1.0):
+        x, y, z = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t
+        box(acc, x - 0.02, y, z - 0.02, x + 0.02, y + 0.92, z + 0.02, m)
+
+
+def _stair_rail_joint(acc, col, x0, z0, x1, z1, y):
+    """接合两段斜扶手的横杆。端头由斜扶手的立柱支撑，无需额外底座。"""
+    if col is not None:
+        poly2(col, [(x0, y, z0), (x1, y, z1),
+                    (x1, y + 0.95, z1), (x0, y + 0.95, z0)], L.mat('collision'))
+    dx, dz = (0.025, -0.025) if z0 == z1 else (-0.025, 0.025)
+    box(acc, x0 + dx, y + 0.90, z0 + dz, x1 - dx, y + 0.95, z1 - dz, L.mat('metal_dark'))
+
+
 def build_stair_flights(acc, col, x0, x1, z_entry, z_far, y_base, n_floors, floor_h, slab_t=0.22):
     """零缝隙双跑折返楼梯（含每层入口平台、半层休息平台、现浇斜底板踏步、顶层井道护栏）。
     z_entry: 与走廊衔接边（各层走廊楼板止于 z_entry，本函数负责 z_entry → z_far 区间内的全部平台与踏步！）
@@ -514,7 +543,6 @@ def build_stair_flights(acc, col, x0, x1, z_entry, z_far, y_base, n_floors, floo
     m_step = L.mat('floor')
     m_side = L.mat('concrete')
     m_ceil = L.mat('ceiling_white')
-    m_rail = L.mat('metal_dark')
     cm = L.mat('collision')
 
     for fl in range(n_floors):
@@ -565,19 +593,11 @@ def build_stair_flights(acc, col, x0, x1, z_entry, z_far, y_base, n_floors, floo
                     c2 = (sx1, yb, zb)
                     c3 = (sx0, yb, zb)
                     poly2(col, [c0, c1, c2, c3], cm, 0.03)
-                # 临井道侧斜向金属扶手 + 栏杆立柱
-                rx = sx1 - 0.03 if sx0 == ax0 else sx0 + 0.03
-                rail_bar(acc, (rx, ya + 0.925, za), (rx, yb + 0.925, zb), 'x', 0.025, 0.025, m_rail)
-                for k in (0, 3, 6, 9):  # 两端各一根立柱，扶手头尾不悬空
-                    tk = k / steps
-                    zk = za + (zb - za) * tk
-                    yk = ya + (yb - ya) * tk
-                    box(acc, rx - 0.02, yk, zk - 0.02, rx + 0.02, yk + 0.92, zk + 0.02, m_rail)
-            # 半层休息平台井道横栏杆
-            railing_x(acc, None, ax1 - 0.04, bx0 + 0.04, z_l2, ym, h=0.95, glass_panel=False)
-            # 本层楼梯口：上一层上来的第二跑扶手和往上走的第一跑扶手在这里转弯，用横栏接上
+                rx = ax1 - 0.03 if sx0 == ax0 else bx0 + 0.03
+                _stair_handrail(acc, col, (rx, ya, za), (rx, yb, zb), 'x')
+            _stair_rail_joint(acc, col, ax1 - 0.03, z_l2, bx0 + 0.03, z_l2, ym)
             if fl > 0:
-                railing_x(acc, None, ax1 - 0.04, bx0 + 0.04, z_l1, yf, h=0.95, glass_panel=False)
+                _stair_rail_joint(acc, col, ax1 - 0.03, z_l1, bx0 + 0.03, z_l1, yf)
         else:
             # 顶层没有继续向上的第一跑，在西半开口边（z_l1）加护栏防跌落！
             # 盖住第一跑的开口，并一直延伸到从下面上来的第二跑扶手处，和扶手同高接上
@@ -611,7 +631,6 @@ def build_stair_flights_x(acc, col, z0, z1, x_entry, x_far, y_base, n_floors, fl
     m_step = L.mat('floor')
     m_side = L.mat('concrete')
     m_ceil = L.mat('ceiling_white')
-    m_rail = L.mat('metal_dark')
     cm = L.mat('collision')
 
     def _flight_x(sz0, sz1, xa, xb, ya, yb):
@@ -636,12 +655,7 @@ def build_stair_flights_x(acc, col, z0, z1, x_entry, x_far, y_base, n_floors, fl
             c0, c1, c2, c3 = (xa, ya, sz0), (xa, ya, sz1), (xb, yb, sz1), (xb, yb, sz0)
             poly2(col, [c0, c1, c2, c3], cm, 0.03)
         rz = sz0 + 0.03 if sz0 > zm else sz1 - 0.03
-        rail_bar(acc, (xa, ya + 0.925, rz), (xb, yb + 0.925, rz), 'z', 0.025, 0.025, m_rail)
-        for k in (0, 3, 6, 9):  # 两端各一根立柱，扶手头尾不悬空
-            tk = k / steps
-            xk = xa + (xb - xa) * tk
-            yk = ya + (yb - ya) * tk
-            box(acc, xk - 0.02, yk, rz - 0.02, xk + 0.02, yk + 0.92, rz + 0.02, m_rail)
+        _stair_handrail(acc, col, (xa, ya, rz), (xb, yb, rz), 'z')
 
     # 若含 -0.5F 半层下沉楼梯（1F 沿 bz0..bz1 从 x_l1 下到 x_l2 的 y_sub 平台）
     if sub_half:
@@ -678,10 +692,10 @@ def build_stair_flights_x(acc, col, z0, z1, x_entry, x_far, y_base, n_floors, fl
             _flight_x(az0, az1, x_l1, x_l2, yf, ym)
             _flight_x(bz0, bz1, x_l2, x_l1, ym, yt)
             # 仅在两跑之间的中央井道窄缝（zm-gap .. zm+gap）加短横栏，绝不横挡踏步通道！
-            railing_z(acc, None, zm - gap - 0.04, zm + gap + 0.04, x_l2, ym, h=0.95, glass_panel=False)
+            _stair_rail_joint(acc, col, x_l2, zm - gap - 0.03, x_l2, zm + gap + 0.03, ym)
             # 本层楼梯口：上下两跑扶手在这里转弯，用横栏接上
-            if fl > 0:
-                railing_z(acc, None, zm - gap - 0.04, zm + gap + 0.04, x_l1, yf, h=0.95, glass_panel=False)
+            if fl > 0 or sub_half:
+                _stair_rail_joint(acc, col, x_l1, zm - gap - 0.03, x_l1, zm + gap + 0.03, yf)
         else:
             # 盖住第一跑的开口，并一直延伸到从下面上来的第二跑扶手处，和扶手同高接上
             if az0 > bz1:
@@ -1049,15 +1063,18 @@ def add_bamboo_cluster(acc, cx, cz, y0=0.0, count=10, spread=1.6, seed=1):
         _icosphere_acc(acc, bx + rng.uniform(-0.2, 0.2), y0 + bh - 0.45, bz + rng.uniform(-0.2, 0.2), 0.78, m_leaf, sx=1.15, sy=0.62, sz=1.15)
 
 
-def add_bench(acc, cx, cz, y0=0.0, ang=0.0):
-    """校园木质休闲长椅。"""
+def add_bench(coll, name, cx, cz, y0=0.0, ang=0.0):
+    """独立导出长椅，Godot 用其原点和正面（本地 -Z）生成坐席。"""
+    acc = L.MeshAcc()
     wood = L.mat('wood')
     metal = L.mat('metal_dark')
-    obox(acc, cx, cz, 1.8, 0.48, y0 + 0.42, y0 + 0.48, ang, wood)
-    ca, sa = math.cos(ang), math.sin(ang)
+    box(acc, -0.9, 0.42, -0.24, 0.9, 0.48, 0.24, wood)
     for s in (-0.75, 0.75):
-        obox(acc, cx + ca * s, cz + sa * s, 0.08, 0.44, y0, y0 + 0.42, ang, metal)
-    obox(acc, cx - sa * 0.22, cz + ca * 0.22, 1.8, 0.06, y0 + 0.52, y0 + 0.88, ang, wood)
+        box(acc, s - 0.04, 0.0, -0.22, s + 0.04, 0.42, 0.22, metal)
+    box(acc, -0.9, 0.52, 0.19, 0.9, 0.88, 0.25, wood)
+    bench = acc.build(name, coll)
+    bench.location = P(cx, y0, cz)
+    bench.rotation_euler.z = -ang
 
 
 def _icosphere_acc(acc, cx, cy, cz, r, m, sx=1.0, sy=1.0, sz=1.0, subdiv=1):

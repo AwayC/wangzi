@@ -3,7 +3,7 @@
   {
    "pos": [
     64.26,
-    0.45,
+    0.48,
     89.75
    ],
    "type": "guard_room",
@@ -13,7 +13,7 @@
   {
    "pos": [
     89.74,
-    0.45,
+    0.48,
     89.75
    ],
    "type": "guard_room",
@@ -60,7 +60,8 @@
    ],
    "type": "building_entrance",
    "facing": "west",
-   "lock": ""
+   "lock": "",
+   "open_angle": 88.0
   },
   {
    "pos": [
@@ -728,19 +729,9 @@
   },
   {
    "pos": [
-    154.0,
-    0.22,
-    4.55
-   ],
-   "type": "shop_inner",
-   "facing": "east",
-   "lock": ""
-  },
-  {
-   "pos": [
     151.0,
-    0.22,
-    7.7
+    0.25,
+    7.58
    ],
    "type": "shop",
    "facing": "south",

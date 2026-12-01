@@ -10,6 +10,7 @@ const CFG := "res://data/map/campus_layout.json"
 const DOORS := "res://data/map/campus_doors.json"
 const ROOMS := "res://data/map/campus_rooms.json"
 const OUT := "res://scenes/levels/campus.tscn"
+const PLATFORM_WIDTH := 6.0
 const AREAS_DIR := "res://scenes/levels/demo/areas/"
 const AREAS := "res://data/map/level_areas.json"
 const MOD_DIR := "res://assets/env/campus/"
@@ -142,6 +143,8 @@ func _run() -> void:
 			dm.set_meta("type", d.type)
 			dm.set_meta("facing", d.facing)
 			dm.set_meta("lock", d.get("lock", ""))
+			if d.has("open_angle"):
+				dm.set_meta("open_angle", d.open_angle)
 			_add(door_root, dm, "Door")
 			dm.add_to_group("doors", true)
 
@@ -327,7 +330,7 @@ func _seed_areas() -> void:
 	print("生成分区初稿 %d 个" % made)
 
 
-func _kit(parent: Node, key: String, room: Dictionary, local: Vector3, rot := 0.0) -> void:
+func _kit(parent: Node, key: String, room: Dictionary, local: Vector3, rot := 0.0) -> Node3D:
 	if not _packed.has(key):
 		_packed[key] = load(KIT[key])
 	var n: Node3D = (_packed[key] as PackedScene).instantiate()
@@ -337,6 +340,7 @@ func _kit(parent: Node, key: String, room: Dictionary, local: Vector3, rot := 0.
 	parent.add_child(n, true)
 	n.owner = _scene
 	_n_items += 1
+	return n
 
 
 func _classroom(g: Node, room: Dictionary, lab: bool) -> void:
@@ -344,10 +348,14 @@ func _classroom(g: Node, room: Dictionary, lab: bool) -> void:
 	var W: float = room.W
 	var front := -L / 2.0
 	var back := L / 2.0
-	_kit(g, "platform", room, Vector3(0, 0, front + 0.85), 180)
-	_kit(g, "podium", room, Vector3(0, 0.2, front + 1.0), 180)
-	_kit(g, "blackboard", room, Vector3(0, 1.05, front + 0.12), 180)
-	_kit(g, "clock", room, Vector3(0, 2.55, front + 0.1), 180)
+	# 东西向教室的南墙两端有内开门；给门扇留出扫过讲台和后排柜子的空间。
+	var podium_x := -0.36 if is_equal_approx(float(room.rot), -90.0) else 0.0
+	var platform := _kit(g, "platform", room, Vector3(podium_x, 0, front + 0.85), 180)
+	# 小教室的门紧挨讲台，平台收在教室可摆家具的宽度内。
+	platform.scale.x = minf(1.0, W / PLATFORM_WIDTH)
+	_kit(g, "podium", room, Vector3(podium_x, 0.2, front + 1.0), 180)
+	_kit(g, "blackboard", room, Vector3(podium_x, 1.05, front + 0.12), 180)
+	_kit(g, "clock", room, Vector3(podium_x, 2.55, front + 0.1), 180)
 	_kit(g, "speaker", room, Vector3(W / 2.0 - 0.6, 2.65, front + 0.1), 180)
 	if lab:
 		var per := maxi(1, int((W - 1.0) / 1.45))
@@ -370,7 +378,7 @@ func _classroom(g: Node, room: Dictionary, lab: bool) -> void:
 					_kit(g, "chair", room, Vector3(gx + dx, 0, z + 0.42), 0)
 			z += 1.15
 	_kit(g, "bookshelf", room, Vector3(-W / 2.0 + 0.9, 0, back - 0.25), 0)
-	_kit(g, "locker", room, Vector3(W / 2.0 - 0.9, 0, back - 0.33), 0)
+	_kit(g, "locker", room, Vector3(W / 2.0 - 0.9 + podium_x, 0, back - 0.33), 0)
 
 
 func _reading_lounge(g: Node, room: Dictionary) -> void:

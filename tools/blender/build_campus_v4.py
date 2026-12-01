@@ -38,13 +38,16 @@ def _add_room(rooms, mod_id, rtype, floor, x0, z0, x1, z1, y_floor, ceil_h=FLOOR
     rooms.setdefault(mod_id, []).append(r)
 
 
-def _add_door(doors, mod_id, x, y, z, dtype='door', facing='south', lock=''):
-    doors.setdefault(mod_id, []).append({
+def _add_door(doors, mod_id, x, y, z, dtype='door', facing='south', lock='', open_angle=None):
+    marker = {
         'pos': [round(x, 2), round(y, 2), round(z, 2)],
         'type': dtype,
         'facing': facing,
         'lock': lock,
-    })
+    }
+    if open_angle is not None:
+        marker['open_angle'] = open_angle
+    doors.setdefault(mod_id, []).append(marker)
 
 
 # ================================================================ 1. extras（紧凑 174×88m 地面、路网、围墙、行道绿植）
@@ -246,7 +249,8 @@ def build_library(cfg, coll, doors):
         out_tx = 57.2 if side == 0 else 96.8
         for k, tz in enumerate((60.5, 70.5, 79.0)):
             A.add_tree(acc, col, out_tx, tz, 0.0, scale=0.84, seed=220 + side * 20 + k, species='birch' if k % 2 else 'oak')
-        A.add_bench(acc, 62.8 if side == 0 else 91.2, pcz, 0.05, math.pi / 2 if side == 0 else -math.pi / 2)
+        A.add_bench(coll, f'CampusBenchPlaza{side + 1}', 62.8 if side == 0 else 91.2, pcz, 0.05,
+                    math.pi / 2 if side == 0 else -math.pi / 2)
 
     # 图书馆建筑本体（整体按 dx, dz 刚性平移，比例细节 100% 保持！）
     facade, sand, concrete, glass_b, frame, roof_m = (
@@ -360,7 +364,8 @@ def build_library(cfg, coll, doors):
         A.add_hedge(acc, col, sx0 + 0.6, lz0 + 0.5, sx1 - 0.6, lz0 + 1.2, 0.24, 0.56)
         for k, tx in enumerate((sx0 + 2.4, (sx0 + sx1) / 2, sx1 - 2.4)):
             A.add_tree(acc, col, tx, lz1 - 1.8, 0.24, scale=0.80, seed=310 + side * 10 + k)
-        A.add_bench(acc, (sx0 + sx1) / 2, 40.2, 0.045, 0.0)
+        # 保持椅身平行于花坛外沿，椅面朝南侧广场。
+        A.add_bench(coll, f'CampusBenchLibrary{side + 1}', (sx0 + sx1) / 2, 40.2, 0.045, math.pi)
 
     A.box = orig_box
     acc.build('library', coll)
@@ -406,7 +411,7 @@ def _build_gate(acc, col, g, coll, doors):
         desk_x0, desk_x1 = (tx1 - 1.3, tx1 - 0.45) if side < 0 else (tx0 + 0.45, tx0 + 1.3)
         A.box(acc, desk_x0, 0.48, tz0 + 1.2, desk_x1, 1.22, tz0 + 3.1, L.mat('wood_dark'))
         A.box(col, tx0, 0, tz0, tx1, 0.48, tz1, cm)
-        _add_door(doors, 'library', inner_wall_x, 0.45, tz1 - 1.85, 'guard_room', 'east' if side < 0 else 'west')
+        _add_door(doors, 'library', inner_wall_x, 0.48, tz1 - 1.85, 'guard_room', 'east' if side < 0 else 'west')
 
         A.slab_with_ceiling(acc, col, tx0 - 0.22, tz0 - 0.22, tx1 + 0.22, tz1 + 0.22, 3.56, 3.80, 'concrete', 'concrete', add_col=True)
         hx0, hx1 = (inner - 4.4, inner) if side < 0 else (inner, inner + 4.4)
@@ -573,7 +578,7 @@ def _build_gaosan_wing(acc, col, segs, zn, zc, zs, y0, y1, y_ceil, fl, rooms, do
             A.wall_z(acc, col, zn, zc, x0, y0, y1, 0.24, 'facade', [(zn + 1.0, zc - 1.0, y0 + 2.25, y0 + 2.75, 'window')], dado=True)
             if fl == 0:
                 A.box(acc, x0 - 0.12, y_ceil - 0.24, zc, x0 + 0.12, y1, zs, facade)
-                _add_door(doors, 'gaosan', x0, y0, (zc + zs) / 2, 'building_entrance', 'west')
+                _add_door(doors, 'gaosan', x0, y0, (zc + zs) / 2, 'building_entrance', 'west', open_angle=88.0)
             else:
                 A.wall_z(acc, col, zc, zs, x0, y0, y1, 0.24, 'facade', [(zc + 0.4, zs - 0.4, y0 + 0.9, y0 + 2.55, 'window')], dado=True)
             A.wall_x(acc, col, x0, x1, zc, y0, y_ceil, 0.20, 'plaster', [(x0 + 0.9, x1 - 0.9, y0, y0 + 2.5, 'door')], dado=True)
@@ -1291,7 +1296,16 @@ def _build_canteen(acc, col, x0, x1, z0, z1, rooms, doors):
     A.box(acc, x0 - 1.8, y0 + 2.8, acz - 4.6, x0, y0 + 3.15, acz - 0.8, concrete)
     A.round_col(acc, col, x0 - 1.45, acz - 4.1, 0.20, 0.03, y0 + 2.8, 'facade')
     A.round_col(acc, col, x0 - 1.45, acz - 1.2, 0.20, 0.03, y0 + 2.8, 'facade')
-    A.box(acc, x0 - 0.8, 0.0, acz - 4.4, x0, y0, acz - 1.0, concrete)
+    # 西门坡道与整个平台齐宽，从两根柱子之间接到室内地面。
+    landing_x, ramp_x = x0 - 0.8, x0 - 2.25
+    west_z0, west_z1 = acz - 4.4, acz - 1.0
+    ramp_top = [(ramp_x, 0.0, west_z0), (ramp_x, 0.0, west_z1),
+                (landing_x, y0, west_z1), (landing_x, y0, west_z0)]
+    for mesh, mat in ((acc, concrete), (col, cm)):
+        A.box(mesh, landing_x, 0.0, west_z0, x0, y0, west_z1, mat, skip=('-x', '+x'))
+        A.poly(mesh, ramp_top, mat)
+        A.poly(mesh, [ramp_top[0], ramp_top[3], (landing_x, 0.0, west_z0)], mat)
+        A.poly(mesh, [ramp_top[1], (landing_x, 0.0, west_z1), ramp_top[2]], mat)
 
     kx = x1 - 6.5
     A.wall_z(acc, col, z0, z1, kx, y0, y1 - 0.25, 0.22, 'plaster', [
@@ -1327,9 +1341,9 @@ def _build_shop(acc, col, s, coll, doors):
 
     A.box(acc, x0 - 0.3, 0.0, z0, x1 + 0.3, 0.22, z1 + 1.0, stone)
     A.box(acc, x0, 0.22, z0, x1, 0.25, z1, L.mat('floor'))
-    # 台基和室内地板的碰撞（原来只有外观，人走进小卖部会陷进地板）
-    A.box(col, x0 - 0.3, 0.0, z0, x1 + 0.3, 0.22, z1 + 1.0, L.mat('collision'))
-    A.box(col, x0, 0.22, z0, x1, 0.25, z1, L.mat('collision'))
+    # 台基覆盖门外台阶，室内地砖比台基高 3 cm。
+    A.box(col, x0 - 0.3, 0.0, z0, x1 + 0.3, 0.22, z1 + 1.0, cm)
+    A.box(col, x0, 0.22, z0, x1, 0.25, z1, cm)
     w = (x1 - x0) / units
     A.box(acc, x0, 0.22, z0, x1, H, z0 + 0.24, facade)
     A.box(col, x0, 0.0, z0, x1, H + 0.8, z0 + 0.24, cm)
@@ -1340,7 +1354,6 @@ def _build_shop(acc, col, s, coll, doors):
             A.wall_z(acc, col, z0, z1, xx, 0.22, H - 0.18, 0.24, 'plaster', [
                 (z0 + 2.4, z0 + 4.3, 0.22, 2.45, 'door'),
             ], dado=True)
-            _add_door(doors, 'north', xx, 0.22, z0 + 3.35, 'shop_inner', 'east')
         else:
             A.wall_z(acc, col, z0, z1, xx, 0.22, H, 0.26, 'facade', dado=True)
 
@@ -1353,7 +1366,7 @@ def _build_shop(acc, col, s, coll, doors):
         (dx - 0.8, dx + 0.8, 0.22, 2.5, 'door'),
         (dx + 1.1, ux1 - 0.2, 0.88, 2.5, 'window'),
     ], dado=True)
-    _add_door(doors, 'north', dx, 0.22, z1, 'shop', 'south')
+    _add_door(doors, 'north', dx, 0.25, z1 - 0.12, 'shop', 'south')
     mx0, mx1 = x0 + w + 0.14, x0 + 2 * w - 0.14
     A.wall_x(acc, col, mx0, mx1, z1 - 0.12, 0.22, H, 0.24, 'facade', [
         (mx0 + 0.6, mx1 - 0.6, 0.88, 2.5, 'window'),

@@ -58,9 +58,6 @@ size = Vector3(2.2, 0.08, 1.5)
 [sub_resource type="BoxShape3D" id="Shape_00"]
 size = Vector3(2.2, 0.08, 1.5)
 
-[sub_resource type="BoxShape3D" id="Shape_01"]
-size = Vector3(0.8, 0.22, 2.2)
-
 [sub_resource type="StandardMaterial3D" id="Recess"]
 albedo_color = Color(0.25098, 0.28627, 0.27451, 1)
 roughness = 0.75
@@ -446,25 +443,11 @@ font = SubResource("SignFont")
 font_size = 96
 outline_size = 0
 
-[node name="WestThreshold" type="Node3D" parent="Furniture/DiningHall/EntranceSigns" unique_id=1820855820]
-transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -0.78, 0, 10.9)
-
-[node name="Slope" type="Node3D" parent="Furniture/DiningHall/EntranceSigns/WestThreshold" unique_id=1154536755]
-transform = Transform3D(1, 0, 0, 0, 0.9857535, -0.16819668, 0, 0.16819668, 0.9857535, 0, -0.155, 0.7)
-
-[node name="Stone" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/WestThreshold/Slope" unique_id=1216852805]
-mesh = SubResource("Mesh_006")
-
-[node name="Walkable" type="StaticBody3D" parent="Furniture/DiningHall/EntranceSigns/WestThreshold/Slope" unique_id=1440979493]
-
-[node name="Shape" type="CollisionShape3D" parent="Furniture/DiningHall/EntranceSigns/WestThreshold/Slope/Walkable" unique_id=492489620]
-shape = SubResource("Shape_00")
-
 [node name="SouthThreshold" type="Node3D" parent="Furniture/DiningHall/EntranceSigns" unique_id=1077685679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, 0, 25.03)
 
 [node name="Slope" type="Node3D" parent="Furniture/DiningHall/EntranceSigns/SouthThreshold" unique_id=1722024638]
-transform = Transform3D(1, 0, 0, 0, 0.9857535, -0.16819668, 0, 0.16819668, 0.9857535, 0, -0.155, 0.7)
+transform = Transform3D(1, 0, 0, 0, 0.9857535, -0.16819668, 0, 0.16819668, 0.9857535, 0, -0.166, 0.7)
 
 [node name="Stone" type="MeshInstance3D" parent="Furniture/DiningHall/EntranceSigns/SouthThreshold/Slope" unique_id=1763190192]
 mesh = SubResource("Mesh_006")
@@ -473,12 +456,6 @@ mesh = SubResource("Mesh_006")
 
 [node name="Shape" type="CollisionShape3D" parent="Furniture/DiningHall/EntranceSigns/SouthThreshold/Slope/Walkable" unique_id=382845095]
 shape = SubResource("Shape_00")
-
-[node name="WestLanding" type="StaticBody3D" parent="Furniture/DiningHall/EntranceSigns" unique_id=276456375]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, -0.11, 10.9)
-
-[node name="Shape" type="CollisionShape3D" parent="Furniture/DiningHall/EntranceSigns/WestLanding" unique_id=1583294670]
-shape = SubResource("Shape_01")
 
 [node name="Dining" type="Node3D" parent="Furniture/DiningHall" unique_id=762316988]
 

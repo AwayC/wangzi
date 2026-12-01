@@ -15,10 +15,11 @@ var _motions: Dictionary = {}
 var _door: Node3D
 var _lids: Dictionary[StringName, Node3D]
 var _lid_closed: Dictionary[StringName, Vector3]
+var _focus_id := &""
 
 
 func _ready() -> void:
-	add_to_group(&"world_interactions")
+	add_to_group(&"shop_interactions")
 	_door = Node3D.new()
 	_door.position = Vector3(-0.39, 0, 0.306)
 	_cooler.add_child(_door)
@@ -65,7 +66,27 @@ func _add_target(id: StringName, node: Node3D, fixture: StaticBody3D, center: Ve
 	_targets[id] = {"node": node, "fixture": fixture}
 
 
-func try_world_interaction(player: PlayerController, origin: Vector3, direction: Vector3) -> void:
+func update_focus(player: PlayerController) -> bool:
+	_focus_id = _target_at(player, player.interaction_origin(), player.interaction_direction())
+	return _focus_id != &""
+
+
+func interact_prompt(_player: PlayerController) -> String:
+	if not _targets.has(_focus_id):
+		return ""
+	if _focus_id == &"cooler" or _lids.has(_focus_id):
+		var cabinet := "饮料柜" if _focus_id == &"cooler" else "冰柜"
+		return ("关闭" if _opened.get(_focus_id, false) else "打开") + cabinet
+	var target: Dictionary = _targets[_focus_id]
+	var cabinet := _product_cabinet(target)
+	if cabinet != &"" and not _opened.get(cabinet, false):
+		return "先打开饮料柜" if cabinet == &"cooler" else "先打开冰柜"
+	return "拾取 %s" % target.node.get_meta(&"product_name", "商品")
+
+
+func interact(player: PlayerController) -> void:
+	var origin := player.interaction_origin()
+	var direction := player.interaction_direction()
 	if multiplayer.is_server():
 		_interact(player, origin, direction)
 	else:
@@ -82,11 +103,13 @@ func _request_interaction(origin: Vector3, direction: Vector3) -> void:
 		_interact(player, origin, direction)
 
 
-func _interact(player: PlayerController, origin: Vector3, direction: Vector3) -> void:
+func _target_at(player: PlayerController, origin: Vector3, direction: Vector3) -> StringName:
 	if not origin.is_finite() or not direction.is_finite():
-		return
+		return &""
 	if origin.distance_to(player.global_position + Vector3.UP) > 0.9:
-		return
+		return &""
+	if origin.distance_squared_to(_cooler.global_position) > 144.0:
+		return &""
 	var space := get_world_3d().direct_space_state
 	var ray := PhysicsRayQueryParameters3D.create(origin, origin + direction.normalized() * REACH)
 	ray.collide_with_bodies = false
@@ -94,10 +117,10 @@ func _interact(player: PlayerController, origin: Vector3, direction: Vector3) ->
 	ray.collision_mask = TARGET_LAYER
 	var hit := space.intersect_ray(ray)
 	if hit.is_empty():
-		return
+		return &""
 	var id: StringName = hit.collider.get_meta(&"target_id", &"")
 	if not _targets.has(id):
-		return
+		return &""
 	var target: Dictionary = _targets[id]
 	ray.to = hit.position
 	ray.collide_with_bodies = true
@@ -105,26 +128,46 @@ func _interact(player: PlayerController, origin: Vector3, direction: Vector3) ->
 	ray.collision_mask = player.collision_mask
 	ray.exclude = [player.get_rid(), target.fixture.get_rid()]
 	if not space.intersect_ray(ray).is_empty():
-		return
+		return &""
+	return id
 
+
+func _interact(player: PlayerController, origin: Vector3, direction: Vector3) -> void:
+	var id := _target_at(player, origin, direction)
+	if id == &"":
+		return
 	if id == &"cooler":
-		_set_open.rpc(id, not _opened.get(id, false))
+		_broadcast_open(id, not _opened.get(id, false))
 		return
 	if _lids.has(id):
 		var other := FREEZER_RIGHT if id == FREEZER_LEFT else FREEZER_LEFT
 		if _opened.get(other, false):
-			_set_open.rpc(other, false)
+			_broadcast_open(other, false)
 		elif not _motions.has(other) or not _motions[other].is_running():
-			_set_open.rpc(id, not _opened.get(id, false))
+			_broadcast_open(id, not _opened.get(id, false))
 		return
-	if target.fixture == _cooler and not _opened.get(&"cooler", false):
+	var cabinet := _product_cabinet(_targets[id])
+	if cabinet != &"" and (not _opened.get(cabinet, false) or _motions[cabinet].is_running()):
 		return
+	if Net.is_online():
+		_take_product.rpc(id, player.peer_id)
+	else:
+		_take_product(id, player.peer_id)
+
+
+func _product_cabinet(target: Dictionary) -> StringName:
+	if target.fixture == _cooler:
+		return &"cooler"
 	if target.fixture == _freezer:
-		var product: Node3D = target.node
-		var lid_id := FREEZER_LEFT if product.position.x < 0.0 else FREEZER_RIGHT
-		if not _opened.get(lid_id, false):
-			return
-	_take_product.rpc(id, player.peer_id)
+		return FREEZER_LEFT if target.node.position.x < 0.0 else FREEZER_RIGHT
+	return &""
+
+
+func _broadcast_open(id: StringName, open: bool) -> void:
+	if Net.is_online():
+		_set_open.rpc(id, open)
+	else:
+		_set_open(id, open)
 
 
 @rpc("authority", "call_local", "reliable")

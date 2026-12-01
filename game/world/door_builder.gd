@@ -3,7 +3,8 @@ extends RefCounted
 ## 按门位标记生成可开关的门（Door）。
 ##
 ## 门位标记：doors 组里的 Marker3D（校园底图 campus.tscn 的 Doors 下，由 tools/build_campus.gd 按
-## data/map/campus_doors.json 生成；分区场景里也可以自己放），meta：type / facing / lock，位置在门洞中心的地面、墙体中线上。
+## data/map/campus_doors.json 生成；分区场景里也可以自己放），meta：type / facing / lock，可选 open_angle 限位角度。
+## 标记位置在门洞中心的地面、墙体中线上。
 ## 标记里没有门洞尺寸，这里往门洞两侧和上方打射线量出来：两侧打到墙 = 门洞宽，上方打到过梁 = 门洞高。
 ## 量不出来（两侧有一边没墙，说明是敞开通道）或尺寸不像门的，不做门。
 ## 两端（联机）按同样的标记顺序、同样的几何算出同样的结果，节点名一致，RPC 能对上。
@@ -41,6 +42,7 @@ static func build_all(parent: Node3D) -> Array[Door]:
 		d.facing = p.facing
 		d.width = p.width
 		d.height = p.height
+		d.open_angle_limit = p.open_angle_limit
 		root.add_child(d)
 		d.build(p.center, p.along)
 		out.append(d)
@@ -70,7 +72,8 @@ static func probe(space: PhysicsDirectSpaceState3D, m: Node3D) -> Dictionary:
 	if width < MIN_W or width > MAX_W or height < MIN_H:
 		return {}
 	return {"type": type, "lock": String(m.get_meta("lock", "")), "facing": facing, "along": along,
-		"center": center, "width": width, "height": minf(height, 2.6)}
+		"center": center, "width": width, "height": minf(height, 2.6),
+		"open_angle_limit": float(m.get_meta("open_angle", 180.0))}
 
 
 static func _ray(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3) -> float:

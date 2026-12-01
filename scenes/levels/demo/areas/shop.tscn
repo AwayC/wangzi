@@ -29,18 +29,18 @@
 [ext_resource type="PackedScene" path="res://assets/props/shop/milk_cocoa.glb" id="Stock_milk_cocoa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D0"]
-size = Vector3(0.74, 1.43, 2.8)
+size = Vector3(0.74, 1.43, 2.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D1"]
 albedo_color = Color(0.77, 0.8, 0.82, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh2"]
 material = SubResource("StandardMaterial3D1")
-size = Vector3(0.045, 1.43, 2.8)
+size = Vector3(0.045, 1.43, 2.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh3"]
 material = SubResource("StandardMaterial3D1")
-size = Vector3(0.74, 0.05, 2.8)
+size = Vector3(0.74, 0.05, 2.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh12"]
 material = SubResource("StandardMaterial3D1")
@@ -210,7 +210,7 @@ script = ExtResource("ShopInteractions")
 [node name="Lights" type="Node3D" parent="." unique_id=1572247692]
 
 [node name="Gondola1" type="StaticBody3D" parent="Furniture"]
-position = Vector3(150, 0.25, 3.4)
+position = Vector3(150.55, 0.25, 3.85)
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/Gondola1"]
 position = Vector3(0, 0.715, 0)
@@ -237,71 +237,71 @@ position = Vector3(0, 1.21, 0)
 mesh = SubResource("BoxMesh3")
 
 [node name="Post-1_-1" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(-0.35, 0.74, -1.38)
+position = Vector3(-0.35, 0.74, -1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Post-1_1" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0.35, 0.74, -1.38)
+position = Vector3(0.35, 0.74, -1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Rail-1_0" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 0.15, -1.38)
+position = Vector3(0, 0.15, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_1" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 0.39, -1.38)
+position = Vector3(0, 0.39, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_2" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 0.63, -1.38)
+position = Vector3(0, 0.63, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_3" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 0.87, -1.38)
+position = Vector3(0, 0.87, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_4" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 1.11, -1.38)
+position = Vector3(0, 1.11, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_5" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 1.35, -1.38)
+position = Vector3(0, 1.35, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Post1_-1" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(-0.35, 0.74, 1.38)
+position = Vector3(-0.35, 0.74, 1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Post1_1" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0.35, 0.74, 1.38)
+position = Vector3(0.35, 0.74, 1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Rail1_0" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 0.15, 1.38)
+position = Vector3(0, 0.15, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_1" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 0.39, 1.38)
+position = Vector3(0, 0.39, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_2" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 0.63, 1.38)
+position = Vector3(0, 0.63, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_3" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 0.87, 1.38)
+position = Vector3(0, 0.87, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_4" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 1.11, 1.38)
+position = Vector3(0, 1.11, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_5" type="MeshInstance3D" parent="Furniture/Gondola1"]
-position = Vector3(0, 1.35, 1.38)
+position = Vector3(0, 1.35, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Gondola2" type="StaticBody3D" parent="Furniture"]
-position = Vector3(152.35, 0.25, 3.4)
+position = Vector3(152.4, 0.25, 3.85)
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/Gondola2"]
 position = Vector3(0, 0.715, 0)
@@ -328,71 +328,71 @@ position = Vector3(0, 1.21, 0)
 mesh = SubResource("BoxMesh3")
 
 [node name="Post-1_-1" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(-0.35, 0.74, -1.38)
+position = Vector3(-0.35, 0.74, -1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Post-1_1" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0.35, 0.74, -1.38)
+position = Vector3(0.35, 0.74, -1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Rail-1_0" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 0.15, -1.38)
+position = Vector3(0, 0.15, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_1" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 0.39, -1.38)
+position = Vector3(0, 0.39, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_2" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 0.63, -1.38)
+position = Vector3(0, 0.63, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_3" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 0.87, -1.38)
+position = Vector3(0, 0.87, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_4" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 1.11, -1.38)
+position = Vector3(0, 1.11, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_5" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 1.35, -1.38)
+position = Vector3(0, 1.35, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Post1_-1" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(-0.35, 0.74, 1.38)
+position = Vector3(-0.35, 0.74, 1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Post1_1" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0.35, 0.74, 1.38)
+position = Vector3(0.35, 0.74, 1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Rail1_0" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 0.15, 1.38)
+position = Vector3(0, 0.15, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_1" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 0.39, 1.38)
+position = Vector3(0, 0.39, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_2" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 0.63, 1.38)
+position = Vector3(0, 0.63, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_3" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 0.87, 1.38)
+position = Vector3(0, 0.87, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_4" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 1.11, 1.38)
+position = Vector3(0, 1.11, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_5" type="MeshInstance3D" parent="Furniture/Gondola2"]
-position = Vector3(0, 1.35, 1.38)
+position = Vector3(0, 1.35, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Gondola3" type="StaticBody3D" parent="Furniture"]
-position = Vector3(155.65, 0.25, 4.35)
+position = Vector3(155.65, 0.25, 4.33)
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/Gondola3"]
 position = Vector3(0, 0.715, 0)
@@ -419,71 +419,71 @@ position = Vector3(0, 1.21, 0)
 mesh = SubResource("BoxMesh3")
 
 [node name="Post-1_-1" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(-0.35, 0.74, -1.38)
+position = Vector3(-0.35, 0.74, -1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Post-1_1" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0.35, 0.74, -1.38)
+position = Vector3(0.35, 0.74, -1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Rail-1_0" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 0.15, -1.38)
+position = Vector3(0, 0.15, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_1" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 0.39, -1.38)
+position = Vector3(0, 0.39, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_2" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 0.63, -1.38)
+position = Vector3(0, 0.63, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_3" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 0.87, -1.38)
+position = Vector3(0, 0.87, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_4" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 1.11, -1.38)
+position = Vector3(0, 1.11, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_5" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 1.35, -1.38)
+position = Vector3(0, 1.35, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Post1_-1" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(-0.35, 0.74, 1.38)
+position = Vector3(-0.35, 0.74, 1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Post1_1" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0.35, 0.74, 1.38)
+position = Vector3(0.35, 0.74, 1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Rail1_0" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 0.15, 1.38)
+position = Vector3(0, 0.15, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_1" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 0.39, 1.38)
+position = Vector3(0, 0.39, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_2" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 0.63, 1.38)
+position = Vector3(0, 0.63, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_3" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 0.87, 1.38)
+position = Vector3(0, 0.87, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_4" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 1.11, 1.38)
+position = Vector3(0, 1.11, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_5" type="MeshInstance3D" parent="Furniture/Gondola3"]
-position = Vector3(0, 1.35, 1.38)
+position = Vector3(0, 1.35, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Gondola4" type="StaticBody3D" parent="Furniture"]
-position = Vector3(157.96, 0.25, 4.35)
+position = Vector3(157.91, 0.25, 4.33)
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/Gondola4"]
 position = Vector3(0, 0.715, 0)
@@ -510,72 +510,71 @@ position = Vector3(0, 1.21, 0)
 mesh = SubResource("BoxMesh3")
 
 [node name="Post-1_-1" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(-0.35, 0.74, -1.38)
+position = Vector3(-0.35, 0.74, -1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Post-1_1" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0.35, 0.74, -1.38)
+position = Vector3(0.35, 0.74, -1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Rail-1_0" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 0.15, -1.38)
+position = Vector3(0, 0.15, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_1" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 0.39, -1.38)
+position = Vector3(0, 0.39, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_2" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 0.63, -1.38)
+position = Vector3(0, 0.63, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_3" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 0.87, -1.38)
+position = Vector3(0, 0.87, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_4" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 1.11, -1.38)
+position = Vector3(0, 1.11, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail-1_5" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 1.35, -1.38)
+position = Vector3(0, 1.35, -1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Post1_-1" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(-0.35, 0.74, 1.38)
+position = Vector3(-0.35, 0.74, 1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Post1_1" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0.35, 0.74, 1.38)
+position = Vector3(0.35, 0.74, 1.18)
 mesh = SubResource("BoxMesh12")
 
 [node name="Rail1_0" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 0.15, 1.38)
+position = Vector3(0, 0.15, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_1" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 0.39, 1.38)
+position = Vector3(0, 0.39, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_2" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 0.63, 1.38)
+position = Vector3(0, 0.63, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_3" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 0.87, 1.38)
+position = Vector3(0, 0.87, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_4" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 1.11, 1.38)
+position = Vector3(0, 1.11, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Rail1_5" type="MeshInstance3D" parent="Furniture/Gondola4"]
-position = Vector3(0, 1.35, 1.38)
+position = Vector3(0, 1.35, 1.18)
 mesh = SubResource("BoxMesh13")
 
 [node name="Checkout" type="StaticBody3D" parent="Furniture"]
-position = Vector3(149.03, 0.25, 5.98)
-rotation = Vector3(0, -1.5707963, 0)
+position = Vector3(148.6, 0.25, 6.61)
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/Checkout"]
 position = Vector3(0, 0.475, 0)
@@ -716,8 +715,8 @@ position = Vector3(0, 1.425, 0)
 mesh = SubResource("BoxMesh_EastShelfBoard")
 
 [node name="DrinkCooler" type="StaticBody3D" parent="Furniture"]
-position = Vector3(153.47, 0.25, 6.72)
-rotation = Vector3(0, -1.5707963, 0)
+position = Vector3(152.95, 0.25, 7.13)
+rotation = Vector3(0, 3.1415927, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/DrinkCooler"]
 position = Vector3(0, 0.94, 0)

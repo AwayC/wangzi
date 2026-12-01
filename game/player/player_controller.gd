@@ -43,15 +43,18 @@ var net_action_name := &""
 
 var third_person := false
 var model: StudentModel
+var picked_up_items: Dictionary[StringName, int] = {}
 
 var _head: Node3D
 var _arm: SpringArm3D
 var _camera: Camera3D
+var _eye_probe := PhysicsShapeQueryParameters3D.new()
 var _shape: CollisionShape3D
 var _capsule: CapsuleShape3D
 var _label: Label3D
 var _crouching := false
 var _sitting := false
+var _furniture_seat: Node3D
 var _eye := 0.0
 ## 迈台阶后镜头的高度偏移（瞬间迈上去，镜头慢慢跟上，不突跳）
 var _step_smooth := 0.0
@@ -114,6 +117,10 @@ func _ready() -> void:
 	model.look = look
 	_camera.fov = tuning.fov
 	_arm.add_excluded_object(get_rid())
+	var eye_shape := SphereShape3D.new()
+	eye_shape.radius = 0.10
+	_eye_probe.shape = eye_shape
+	_eye_probe.exclude = [get_rid()]
 	_eye = tuning.eye_height
 	_apply_capsule(tuning.stand_height)
 	_label.position.y = tuning.stand_height + 0.35
@@ -139,6 +146,20 @@ func is_sitting() -> bool:
 	return _sitting
 
 
+func interaction_origin() -> Vector3:
+	return _head.global_position
+
+
+func interaction_direction() -> Vector3:
+	return -_camera.global_basis.z
+
+
+func record_pickup(kind: StringName, display: String) -> void:
+	picked_up_items[kind] = picked_up_items.get(kind, 0) + 1
+	if is_local():
+		UI.toast("拾取了 %s" % display)
+
+
 ## 坐下（用电脑等）：停止移动，typing 为 true 时播打字动作
 func sit_down(typing := false) -> void:
 	_sitting = true
@@ -149,8 +170,38 @@ func sit_down(typing := false) -> void:
 
 
 func stand_up() -> void:
+	if _furniture_seat != null:
+		_furniture_seat.interact(self)
+		return
 	_sitting = false
 	net_typing = false
+
+
+func sit_on_furniture(seat: Node3D, surface_height: float) -> void:
+	_furniture_seat = seat
+	sit_down()
+	# 默认模型的坐姿在角色原点上方约 27 cm 接触椅面。
+	var pose_height := 0.27 * tuning.model_scale / 1.4
+	global_position = seat.global_position + Vector3.UP * (surface_height - pose_height)
+	global_rotation = Vector3(0, seat.global_rotation.y, 0)
+	_head.rotation = Vector3.ZERO
+	_step_smooth = 0.0
+	_apply_capsule(tuning.crouch_height)
+	net_speed = 0.0
+	net_model_yaw = 0.0
+	model.rotation.y = 0.0
+	net_stance = StudentModel.Stance.SIT
+	focus = null
+
+
+func leave_furniture_seat(at: Vector3) -> void:
+	_furniture_seat = null
+	stand_up()
+	global_position = at
+	_head.rotation.y = 0.0
+	velocity = Vector3.ZERO
+	_apply_capsule(tuning.stand_height)
+	net_stance = StudentModel.Stance.STAND
 
 
 func set_third_person(on: bool) -> void:
@@ -194,7 +245,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _look(yaw: float, pitch: float) -> void:
-	rotate_y(yaw)
+	if _furniture_seat == null:
+		rotate_y(yaw)
+	else:
+		var side := deg_to_rad(75.0)
+		_head.rotation.y = clampf(_head.rotation.y + yaw, -side, side)
 	var lim := deg_to_rad(tuning.pitch_limit)
 	_head.rotation.x = clampf(_head.rotation.x + pitch, -lim, lim)
 	if not third_person:
@@ -215,9 +270,11 @@ func _local_update(delta: float) -> void:
 		set_third_person(not third_person)
 
 	var input := scripted_move if scripted_move != Vector2.ZERO else Controls.move_vector()
+	var was_seated := _furniture_seat != null
 	if _sitting:
 		input = Vector2.ZERO
-		if Controls.just_pressed(&"jump") or Controls.just_pressed(&"crouch"):
+		if Controls.just_pressed(&"jump") or Controls.just_pressed(&"crouch") \
+				or (was_seated and Controls.just_pressed(&"interact")):
 			stand_up()
 	_update_crouch()
 
@@ -236,33 +293,38 @@ func _local_update(delta: float) -> void:
 	velocity.z = hv.z
 	if is_on_floor():
 		velocity.y = 0.0
-		if tuning.can_jump and not _crouching and not _sitting and Controls.just_pressed(&"jump"):
+		if tuning.can_jump and not _crouching and not _sitting and not was_seated and Controls.just_pressed(&"jump"):
 			velocity.y = tuning.jump_velocity
 			model.jump()
 	else:
 		velocity.y -= tuning.gravity * delta
-	_try_step_up(delta)
-	move_and_slide()
+	if _furniture_seat == null:
+		_try_step_up(delta)
+		move_and_slide()
+	else:
+		velocity = Vector3.ZERO
 
 	if not _sitting:
 		_update_focus()
-		if Controls.just_pressed(&"interact"):
+		if not was_seated and Controls.just_pressed(&"interact"):
 			play_action(&"interact")
 			if focus != null:
 				focus.interact(self)
 			interacted.emit()
 		elif Controls.just_pressed(&"emote_wave"):
 			play_action(&"wave")
+	else:
+		_show_interact_prompt("起身" if _furniture_seat != null else "")
 
 	# 第三人称：模型转向移动方向；第一人称：模型始终朝前
-	if third_person and hv.length() > 0.3:
+	if third_person and not _sitting and hv.length() > 0.3:
 		var local_dir := transform.basis.inverse() * hv
 		var want := atan2(-local_dir.x, -local_dir.z)
 		net_model_yaw = lerp_angle(net_model_yaw, want, clampf(tuning.turn_speed * delta, 0.0, 1.0))
 	elif not third_person:
 		net_model_yaw = 0.0
 
-	net_speed = hv.length()
+	net_speed = 0.0 if _sitting else hv.length()
 	if _sitting:
 		net_stance = StudentModel.Stance.SIT
 	elif not is_on_floor():
@@ -341,16 +403,22 @@ func _update_camera_anchor(delta: float) -> void:
 	var target := Vector2(h.x, h.z - fwd)
 	var cur := Vector2(_head.position.x, _head.position.z)
 	cur = cur.lerp(target, clampf(12.0 * delta, 0.0, 1.0))
+	# 角色能靠到墙面，低头时前探的镜头仍要留在碰撞外面。
+	_eye_probe.collision_mask = collision_mask
+	_eye_probe.transform = Transform3D(Basis.IDENTITY, to_global(Vector3(0.0, _head.position.y, 0.0)))
+	_eye_probe.motion = global_basis * Vector3(cur.x, 0.0, cur.y)
+	cur *= get_world_3d().direct_space_state.cast_motion(_eye_probe)[0]
 	_head.position.x = cur.x
 	_head.position.z = cur.y
 
 
 ## 准星射线：从眼睛沿相机朝向打出去，找 interactable 组的节点（碰撞体或它的上几级父节点）
 func _update_focus() -> void:
-	var from := _head.global_position
-	var dir := -_camera.global_basis.z
+	var from := interaction_origin()
+	var dir := interaction_direction()
 	var q := PhysicsRayQueryParameters3D.create(from, from + dir * (INTERACT_RANGE + (tuning.third_person_distance if third_person else 0.0)))
 	q.exclude = [get_rid()]
+	q.collision_mask = collision_mask
 	q.collide_with_areas = true  # 门洞感应区等
 	q.hit_from_inside = true  # 贴着门站时相机可能已经在感应区里面
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
@@ -369,9 +437,18 @@ func _update_focus() -> void:
 			n = n.get_parent()
 		if found != null and from.distance_to(hit.position) > INTERACT_RANGE + (tuning.third_person_distance if third_person else 0.0):
 			found = null
+	if found == null:
+		for shop in get_tree().get_nodes_in_group(&"shop_interactions"):
+			if shop.update_focus(self):
+				found = shop
+				break
 	focus = found
+	_show_interact_prompt("" if focus == null else String(focus.interact_prompt(self)))
+
+
+func _show_interact_prompt(message: String) -> void:
 	if _prompt != null:
-		var text := "" if focus == null or Controls.is_blocked() else String(focus.interact_prompt(self))
+		var text := "" if Controls.is_blocked() else message
 		_prompt.text = "[E] " + text if text != "" else ""
 		_crosshair.modulate = Color(1, 0.9, 0.4) if text != "" else Color(1, 1, 1, 0.7)
 
@@ -409,20 +486,20 @@ func _update_crouch() -> void:
 		want = Controls.pressed(&"crouch")
 	if want == _crouching:
 		return
-	if not want and not _can_stand():
+	if not want and not can_stand_at(global_position):
 		return
 	_crouching = want
 	_apply_capsule(tuning.crouch_height if _crouching else tuning.stand_height)
 
 
-## 头顶有没有空间站起来
-func _can_stand() -> bool:
+## 指定位置有没有空间站起来（起身和结束蹲伏共用）。
+func can_stand_at(at: Vector3) -> bool:
 	var params := PhysicsShapeQueryParameters3D.new()
 	var cap := CapsuleShape3D.new()
 	cap.radius = tuning.capsule_radius * 0.9
 	cap.height = tuning.stand_height
 	params.shape = cap
-	params.transform = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * (tuning.stand_height * 0.5 + 0.05))
+	params.transform = Transform3D(Basis.IDENTITY, at + Vector3.UP * (tuning.stand_height * 0.5 + 0.05))
 	params.exclude = [get_rid()]
 	params.collision_mask = collision_mask
 	return get_world_3d().direct_space_state.intersect_shape(params, 1).is_empty()
