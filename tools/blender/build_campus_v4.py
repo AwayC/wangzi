@@ -1321,22 +1321,14 @@ def _build_shop(acc, col, s, coll, doors):
         (dx + 1.1, ux1 - 0.2, 0.88, 2.5, 'window'),
     ], dado=True)
     _add_door(doors, 'north', dx, 0.22, z1, 'shop', 'south')
-    A.box(acc, ux0 + 0.45, 0.25, z0 + 1.6, ux0 + 2.6, 1.15, z0 + 2.2, L.mat('wood'))
-    for sz in (z0 + 0.45, z0 + 4.3):
-        A.box(acc, ux0 + 2.8, 0.25, sz, ux1 - 0.35, 1.95, sz + 0.45, L.mat('wood_dark'))
-    A.box(acc, ux0 + 0.45, 0.25, z0 + 3.2, ux0 + 1.35, 1.85, z0 + 4.6, L.mat('glass_blue'))
-
     mx0, mx1 = x0 + w + 0.14, x0 + 2 * w - 0.14
     A.wall_x(acc, col, mx0, mx1, z1 - 0.12, 0.22, H, 0.24, 'facade', [
         (mx0 + 0.6, mx1 - 0.6, 0.88, 2.5, 'window'),
     ], dado=True)
-    for sz in (z0 + 0.45, z0 + 2.3, z0 + 4.2):
-        A.box(acc, mx0 + 0.9, 0.25, sz, mx1 - 1.3, 1.95, sz + 0.48, L.mat('wood_dark'))
-    A.box(acc, mx1 - 1.0, 0.25, z0 + 1.2, mx1 - 0.3, 1.90, z0 + 4.8, L.mat('glass_blue'))
-
     sign_x0, sign_x1 = x0 + 0.25, x0 + 2 * w - 0.25
-    A.box(acc, sign_x0, 2.68, z1, sign_x1, 3.45, z1 + 0.08, L.mat('red_sign'))
-    A.text_mesh(coll, s.get('name', '小卖部'), ((sign_x0 + sign_x1) / 2, 3.05, z1 + 0.1), 0.54, 'plaster_yellow', facing='south')
+    A.box(acc, dx - 1.96, 2.75, z1 + 0.04, dx + 1.96, 3.43, z1 + 0.18, L.mat('metal_dark'))
+    A.box(acc, dx - 1.91, 2.79, z1 + 0.18, dx + 1.91, 3.39, z1 + 0.23, L.mat('red_sign'))
+    A.text_mesh(coll, s.get('name', '小卖部'), (dx, 3.09, z1 + 0.28), 0.49, 'plaster', facing='south')
     awn = L.mat('awning')
     A.poly2(acc, [(sign_x0, 2.65, z1), (sign_x1, 2.65, z1), (sign_x1, 2.18, z1 + 1.15), (sign_x0, 2.18, z1 + 1.15)], awn, 0.003)
 
@@ -1345,13 +1337,15 @@ def _build_shop(acc, col, s, coll, doors):
     A.box(acc, ex0, 2.85, z1 - 0.24, ex1, H, z1, facade)
     A.box(col, ex0, 0.0, z1 - 0.24, ex1, H, z1, cm)
 
-    # 门前四段紧凑绿篱（以 x0, z1 为相对基准自动对齐！）
-    hz0, hz_m, hz1 = z1 + 0.2, z1 + 1.8, z1 + 3.9
-    A.add_hedge(acc, col, x0 - 0.8, hz0, x0 + 0.6, hz1, 0.03, 0.88)
-    A.add_hedge(acc, col, x0 + 4.8, hz0, x0 + 12.6, hz_m, 0.03, 0.88)
-    A.add_hedge(acc, col, x0 + 4.8, hz_m - 0.04, x0 + 6.2, hz1, 0.03, 0.88)
-    A.add_hedge(acc, col, x0 + 11.2, hz_m - 0.04, x0 + 12.6, hz1, 0.03, 0.88)
-    A.add_hedge(acc, col, x1 - 0.6, hz0, x1 + 0.8, hz1, 0.03, 0.88)
+    # 低矮的平顶绿篱沿门前铺装布置，转角拼接成连续的围边。
+    for ax, az, bx, bz in (
+        (x0 - 0.53, z1 + 0.35, x0 + 0.33, z1 + 3.75),
+        (x0 + 5.07, z1 + 0.57, x0 + 12.33, z1 + 1.43),
+        (x0 + 5.07, z1 + 1.43, x0 + 5.93, z1 + 3.75),
+        (x0 + 11.47, z1 + 1.43, x0 + 12.33, z1 + 3.75),
+        (x1 - 0.33, z1 + 0.35, x1 + 0.53, z1 + 3.75),
+    ):
+        A.add_hedge(acc, col, ax, az, bx, bz, 0.03, 0.46)
 
 
 # ================================================================ 6. playground（西南紧凑操场）

@@ -12,6 +12,8 @@ import bpy
 import mc_lib as L
 
 FONT = '/System/Library/Fonts/Hiragino Sans GB.ttc'
+if os.name == 'nt':
+    FONT = os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Fonts', 'simhei.ttf')
 Y0 = L.GROUND_Y  # mc_lib.to_bl 会减 GROUND_Y，这里统一补回使 y=0 为地面
 
 # 补一个室内浅蓝墙裙材质（呼应 02_美术资源清单 ENV-T01 浅蓝墙裙 + 白墙）

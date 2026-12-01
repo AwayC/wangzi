@@ -1,0 +1,281 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/shop/water_ridge.glb" id="water_ridge"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/water_spring.glb" id="water_spring"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/tea_lemon.glb" id="tea_lemon"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/tea_peach.glb" id="tea_peach"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/soda_cola.glb" id="soda_cola"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/soda_lime.glb" id="soda_lime"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/chips_sea_salt.glb" id="chips_sea_salt"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/chips_tomato.glb" id="chips_tomato"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/latiao_chili.glb" id="latiao_chili"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/latiao_pepper.glb" id="latiao_pepper"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/biscuit_cocoa.glb" id="biscuit_cocoa"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/biscuit_rice.glb" id="biscuit_rice"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/noodles_beef.glb" id="noodles_beef"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/noodles_chicken.glb" id="noodles_chicken"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/sausage_smoked.glb" id="sausage_smoked"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/sausage_corn.glb" id="sausage_corn"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/icecream_cocoa.glb" id="icecream_cocoa"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/icecream_berry.glb" id="icecream_berry"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/pen_clear.glb" id="pen_clear"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/pen_mint.glb" id="pen_mint"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/eraser_paper.glb" id="eraser_paper"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/eraser_duo.glb" id="eraser_duo"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/milk_classic.glb" id="milk_classic"]
+[ext_resource type="PackedScene" path="res://assets/props/shop/milk_cocoa.glb" id="milk_cocoa"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.073, 0.102, 0.131, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.93, 0.96, 1, 1)
+ambient_light_energy = 0.38
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="PedestalMaterial"]
+albedo_color = Color(0.24, 0.31, 0.36, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="PedestalMesh"]
+material = SubResource("PedestalMaterial")
+size = Vector3(0.251, 0.014, 0.194)
+
+[node name="ShopProducts" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-33, 150, 0)
+light_color = Color(1, 0.941, 0.851, 1)
+light_energy = 0.37
+shadow_enabled = true
+
+[node name="Fill" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-25, -147, 0)
+light_color = Color(0.82, 0.90, 1, 1)
+light_energy = 0.19
+
+[node name="OverviewCamera" type="Camera3D" parent="."]
+position = Vector3(0, 0.99, -3)
+rotation_degrees = Vector3(-10, 180, 0)
+projection = 1
+size = 1.29
+current = true
+
+[node name="water_ridge_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.7120, 0.8080, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="water_ridge" parent="." instance=ExtResource("water_ridge")]
+position = Vector3(0.7120, 0.8150, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(0.8063, 0.8063, 0.8063)
+
+[node name="water_spring_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.4340, 0.8080, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="water_spring" parent="." instance=ExtResource("water_spring")]
+position = Vector3(0.4340, 0.8150, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(0.8364, 0.8364, 0.8364)
+
+[node name="tea_lemon_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.1390, 0.8080, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="tea_lemon" parent="." instance=ExtResource("tea_lemon")]
+position = Vector3(0.1390, 0.8150, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(0.8524, 0.8524, 0.8524)
+
+[node name="tea_peach_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1390, 0.8080, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="tea_peach" parent="." instance=ExtResource("tea_peach")]
+position = Vector3(-0.1390, 0.8150, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(0.8732, 0.8732, 0.8732)
+
+[node name="soda_cola_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.4340, 0.8080, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="soda_cola" parent="." instance=ExtResource("soda_cola")]
+position = Vector3(-0.4340, 0.8150, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(1.5565, 1.5565, 1.5565)
+
+[node name="soda_lime_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7120, 0.8080, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="soda_lime" parent="." instance=ExtResource("soda_lime")]
+position = Vector3(-0.7120, 0.8150, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(1.3259, 1.3259, 1.3259)
+
+[node name="chips_sea_salt_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.7120, 0.5170, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="chips_sea_salt" parent="." instance=ExtResource("chips_sea_salt")]
+position = Vector3(0.7120, 0.5240, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(0.9421, 0.9421, 0.9421)
+
+[node name="chips_tomato_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.4340, 0.5170, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="chips_tomato" parent="." instance=ExtResource("chips_tomato")]
+position = Vector3(0.4340, 0.5240, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(1.0056, 1.0056, 1.0056)
+
+[node name="latiao_chili_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.1390, 0.5170, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="latiao_chili" parent="." instance=ExtResource("latiao_chili")]
+position = Vector3(0.1390, 0.5240, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(1.1623, 1.1623, 1.1623)
+
+[node name="latiao_pepper_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1390, 0.5170, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="latiao_pepper" parent="." instance=ExtResource("latiao_pepper")]
+position = Vector3(-0.1390, 0.5240, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(1.0783, 1.0783, 1.0783)
+
+[node name="biscuit_cocoa_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.4340, 0.5170, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="biscuit_cocoa" parent="." instance=ExtResource("biscuit_cocoa")]
+position = Vector3(-0.4340, 0.5240, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(1.432, 1.432, 1.432)
+
+[node name="biscuit_rice_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7120, 0.5170, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="biscuit_rice" parent="." instance=ExtResource("biscuit_rice")]
+position = Vector3(-0.7120, 0.5240, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(1.2606, 1.2606, 1.2606)
+
+[node name="noodles_beef_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.7120, 0.2260, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="noodles_beef" parent="." instance=ExtResource("noodles_beef")]
+position = Vector3(0.7120, 0.2330, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(1.2234, 1.2234, 1.2234)
+
+[node name="noodles_chicken_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.4340, 0.2260, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="noodles_chicken" parent="." instance=ExtResource("noodles_chicken")]
+position = Vector3(0.4340, 0.2330, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(1.3825, 1.3825, 1.3825)
+
+[node name="sausage_smoked_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.1390, 0.2260, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="sausage_smoked" parent="." instance=ExtResource("sausage_smoked")]
+position = Vector3(0.1390, 0.2330, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(1.3922, 1.3922, 1.3922)
+
+[node name="sausage_corn_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1390, 0.2260, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="sausage_corn" parent="." instance=ExtResource("sausage_corn")]
+position = Vector3(-0.1390, 0.2330, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(1.4961, 1.4961, 1.4961)
+
+[node name="icecream_cocoa_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.4340, 0.2260, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="icecream_cocoa" parent="." instance=ExtResource("icecream_cocoa")]
+position = Vector3(-0.4340, 0.2330, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(1.253, 1.253, 1.253)
+
+[node name="icecream_berry_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7120, 0.2260, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="icecream_berry" parent="." instance=ExtResource("icecream_berry")]
+position = Vector3(-0.7120, 0.2330, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(1.3922, 1.3922, 1.3922)
+
+[node name="pen_clear_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.7120, -0.0650, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="pen_clear" parent="." instance=ExtResource("pen_clear")]
+position = Vector3(0.7120, -0.0580, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(1.402, 1.402, 1.402)
+
+[node name="pen_mint_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.4340, -0.0650, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="pen_mint" parent="." instance=ExtResource("pen_mint")]
+position = Vector3(0.4340, -0.0580, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(1.432, 1.432, 1.432)
+
+[node name="eraser_paper_stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.1390, -0.0650, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="eraser_paper" parent="." instance=ExtResource("eraser_paper")]
+position = Vector3(0.1390, -0.0580, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(3.6451, 3.6451, 3.6451)
+
+[node name="eraser_duo_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1390, -0.0650, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="eraser_duo" parent="." instance=ExtResource("eraser_duo")]
+position = Vector3(-0.1390, -0.0580, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(4.0096, 4.0096, 4.0096)
+
+[node name="milk_classic_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.4340, -0.0650, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="milk_classic" parent="." instance=ExtResource("milk_classic")]
+position = Vector3(-0.4340, -0.0580, 0)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(1.6574, 1.6574, 1.6574)
+
+[node name="milk_cocoa_stand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7120, -0.0650, 0)
+mesh = SubResource("PedestalMesh")
+
+[node name="milk_cocoa" parent="." instance=ExtResource("milk_cocoa")]
+position = Vector3(-0.7120, -0.0580, 0)
+rotation = Vector3(0, -0.15, 0)
+scale = Vector3(1.7379, 1.7379, 1.7379)
