@@ -43,7 +43,7 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 | `game/actors/student/` | 学生角色：`StudentModel`（外观 + 动画状态树）、`StudentRig`（骨架换算、头发修正）、`StudentLook` 外观配置、手脚跟随 / 眨眼 / 转头的骨骼修改器 |
 | `game/ai/` | AI：`NpcNavigation`（导航网格 + 门的导航连接）、`Npc`（NPC 身体：外观、寻路、过门、同步）、`NpcPerception`（视觉 / 听觉）、`NpcDirector`（按 `data/map/npcs.json` 生成 NPC、调试显示）、`NpcState` 行为状态基类；`guard/` 保安的巡逻、查看 |
 | `game/player/` | `PlayerController` 玩家控制（第一 / 第三人称、走跑蹲跳、联机同步）、`PlayerTuning` 参数配置 |
-| `game/world/` | 世界里的可交互物：`Toggleable`（可开关物件基类，房主权威 + 联机同步）、`Door` / `DoorBuilder`（门）、`Drawer`（抽屉）、`HingedPart`（模型自带的合页部件，如厕所隔间门） |
+| `game/world/` | 世界里的可交互物：`Toggleable`（可开关物件基类，房主权威 + 联机同步）、`Door` / `DoorBuilder`（门）、`Drawer`（抽屉）、`HingedPart`（模型自带的合页部件，如厕所隔间门）、`CampusLighting`（昼夜光照）、`ScreenGlow`（屏幕光）、`ExitSign`（安全出口灯） |
 | `game/level/` | 关卡：`GameLevel`（总关卡根节点，生成玩家）、`LevelArea`（分区场景根节点）、`SpawnPoint` 出生点 |
 | `game/dev/` | 联机沙盒（原型 PT-01）的灯、学生动画展示 |
 | `ui/panels/common/` | 通用面板：Toast / Confirm / Loading |
@@ -98,6 +98,8 @@ $G --headless --path . --script res://tools/build_campus.gd -- --seed-areas
 # 评审截图（每行一个动画，每列一个外观或时刻；外观写 teacher / guard = 班主任 / 保安）
 $G --headless --path . --script res://tools/build_student_anims.gd
 $G --path . --script res://tools/preview_students.gd -- /绝对路径/out.png idle,walk,run boy_glasses,teacher,guard 0.25 side
+# 昼夜光照评审截图（时段 day / dusk / night，机位 astro,corridor,exit,outside,classroom，不写机位就全拍）
+$G --path . --script res://tools/preview_lighting.gd -- /绝对路径/输出目录 night
 # 保安制服贴图（素材库男老师贴图换色 + 胡子）
 python3 -I tools/make_guard_texture.py
 # 校园、分区场景的墙和家具改了之后重新烘焙导航网格（AI 寻路），再重建清单
@@ -144,8 +146,14 @@ Blender 建模约定（`tools/blender/kit_lib.py`）：
   - 保安现在：沿路线往返巡逻 → 听到声音 / 看见人 → 跑过去查看、转一圈 → 回去巡逻（追人、抓人是 AI-08）。班主任先站在讲台（点名 AI-05 等时间轴）。
   - 门扇的碰撞在第 2 层（`Door.COLLISION_LAYER`）：玩家、推的家具、NPC 视线会被门挡，NPC 走路不撞门扇（开着的门扇停在导航网格以外的地方会卡住 NPC）。
   - 测玩家机制的测试里设 `GameLevel.spawn_npcs = false`（或启动参数 `--no-npc`），免得保安走过来挡路。DebugDraw 打开（F3）时画 NPC 视锥、听到的声音、寻路路线和当前状态。
-- **调试**：`DebugDraw.line / circle / sphere / sector / text_3d / screen`（F3 开关，`--debug-draw` 默认开）；`Console`（`` ` `` 键打开）内置 help / clock / scale / pause / resume / skip / draw / net，系统用 `Console.register(名字, 回调, 说明)` 加命令。
-- **调试参数**：`-- --debug`（DEBUG 日志）、`--quiet`、`--time-scale=40`、`--debug-draw`、`--host`、`--join[=地址]`、`--port=7777`、`--level=场景地址`、`--no-npc`（不生成 NPC）、`--exit-after=秒`、`--smoke`（联机冒烟）；业务参数用 `DebugArgs.get_*` 读取。
+- **昼夜光照（TL-05 的画面部分）**：`GameLevel` 加载时生成 `Lighting`（`CampusLighting`），`set_phase(&"day" | &"dusk" | &"night", 过渡秒数)` 切时段（时间轴接上之前默认白天；`--phase=night` 直接进夜里，控制台 `phase night 5`、`brightness 1.2`）。
+  - 运行时改光照，不改 `campus.tscn`：环境资源先复制一份；太阳在夜里变成冷蓝月光（从窗户投进走廊），天空压暗，环境光换成很弱的蓝色（`night_brightness` 调，保证暗处看得清轮廓）。
+  - 夜里打开体积雾（手电、屏幕照出光柱）、泛光、自动曝光（盯着屏幕再看暗处要缓一会儿），全屏调色 `night_grade.gdshader`（暗部去饱和偏蓝、暗处颗粒、暗角，在 HUD 下面）。色调映射沿用 Filmic。
+  - 夜灯：`NIGHT_GROUP` 组里的 Light3D 夜里才显示、有 `set_night(on)` 的会被调用。保安手电光束 `FlashlightBeam`（位置跟灯头，方向按身体朝前下方，不跟手腕晃）；有屏幕的家具（`CampusLighting.SCREENS`）挂 `ScreenGlow`（画面颜色、亮度在变，电脑关机设 `powered = false`）；楼门、走廊出口、楼梯口卷帘门的门楣挂 `ExitSign`。
+  - 亮度：`light_at(位置)` 给 AI 视觉（`NpcDirector` 生成 NPC 时接到 `NpcPerception.light_at`），白天 1，夜里按 `LIGHT_GROUP` 组里节点的 `brightness_at(位置)` 算；天文社灯、教室灯（IA-04 / IA-06）做好后加进这个组。
+  - 光照是本机画面，不做联机同步：两端各自按时间轴调 `set_phase`。
+- **调试**：`DebugDraw.line / circle / sphere / sector / text_3d / screen`（F3 开关，`--debug-draw` 默认开）；`Console`（`` ` `` 键打开）内置 help / clock / scale / pause / resume / skip / draw / net（关卡里另有 phase / brightness），系统用 `Console.register(名字, 回调, 说明)` 加命令。
+- **调试参数**：`-- --debug`（DEBUG 日志）、`--quiet`、`--time-scale=40`、`--debug-draw`、`--host`、`--join[=地址]`、`--port=7777`、`--level=场景地址`、`--no-npc`（不生成 NPC）、`--phase=night`（开局时段）、`--exit-after=秒`、`--smoke`（联机冒烟）；业务参数用 `DebugArgs.get_*` 读取。
 
 ## 约定与踩过的坑
 

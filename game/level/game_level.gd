@@ -16,6 +16,8 @@ var doors: Array[Door] = []
 var drawers: Array[Drawer] = []
 var hinged: Array[HingedPart] = []
 var pushables: Array[Pushable] = []
+## 昼夜光照（白天 / 傍晚 / 夜里，夜灯、调色），见 CampusLighting
+var lighting: CampusLighting
 var navigation: NpcNavigation
 var npc_director: NpcDirector
 var _spawner: MultiplayerSpawner
@@ -42,6 +44,10 @@ func _ready() -> void:
 	add_child(seating)
 	seating.build(self, players)
 	pushables = Pushable.build_all(self, seating, players)
+	# 昼夜光照：要在门之后（安全出口灯按门洞挂）、NPC 之前（AI 视觉用它的亮度）
+	lighting = CampusLighting.new()
+	add_child(lighting)
+	lighting.build(self)
 	# AI：导航网格 + 门的导航连接，再生成 NPC（两端一样，状态机只在房主端跑）
 	navigation = NpcNavigation.new()
 	add_child(navigation)

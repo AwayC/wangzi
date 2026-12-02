@@ -56,6 +56,9 @@ func spawn(id: String, kind: StringName, at: Vector3, yaw_deg: float, players: N
 			var idle := NpcState.new()
 			idle.name = "Idle"
 			brain.add_child(idle)
+	var lighting := CampusLighting.of(get_parent()) if get_parent() != null else null
+	if lighting != null:
+		senses.light_at = lighting.light_at
 	npc.senses = senses
 	npc.brain = brain
 	npc.add_child(senses)

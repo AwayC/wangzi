@@ -5,7 +5,7 @@ extends RefCounted
 ##   大檐帽（藏青帽顶、黑帽檐、金色帽徽）→ head
 ##   红袖章（两道黄边）→ 左上臂
 ##   钥匙串（腰间右侧，走路时叮当响的那串）→ spine1
-##   手电筒（右手握着，灯头朝前）→ 右手
+##   手电筒（右手握着，灯头朝前；夜里打开光束 Beam）→ 右手
 ## 配件位置按"模型空间"（StudentModel 本地、未缩放，面朝 -Z、左手在 -X；teacher1 静止姿势下头骨在 y=1.62、头顶约 2.0）给出，
 ## 挂上时按骨骼静止姿势换算成骨骼本地变换。
 
@@ -17,6 +17,9 @@ const GOLD := Color(0.93, 0.74, 0.25)
 const RED := Color(0.78, 0.09, 0.11)
 const YELLOW := Color(0.98, 0.83, 0.2)
 const STEEL := Color(0.72, 0.74, 0.77)
+## 手电光束（夜里才开）
+const BEAM_ENERGY := 5.0
+const BEAM_RANGE := 13.0
 
 
 static func apply(model: Node3D, rig: Node3D, sk: Skeleton3D) -> void:
@@ -64,6 +67,23 @@ static func apply(model: Node3D, rig: Node3D, sk: Skeleton3D) -> void:
 	lens_mesh.material = lens_mat
 	var lens := _part(hand, lens_mesh, Vector3(0.75, 1.40, -0.192))
 	lens.rotation_degrees.x = 90.0
+	# 光束：夜里才开（CampusLighting.NIGHT_GROUP）；体积雾里照出光柱，拐角那边先看到光再看到人
+	var beam := FlashlightBeam.new()
+	beam.name = "Beam"
+	beam.lens = lens
+	beam.body = model
+	beam.light_color = Color(1.0, 0.94, 0.8)
+	beam.light_energy = BEAM_ENERGY
+	beam.spot_range = BEAM_RANGE
+	beam.spot_angle = 16.0
+	beam.spot_angle_attenuation = 0.9
+	beam.spot_attenuation = 0.8
+	beam.light_volumetric_fog_energy = 2.2
+	beam.shadow_enabled = true
+	beam.shadow_bias = 0.04
+	beam.visible = false
+	beam.add_to_group(CampusLighting.NIGHT_GROUP)
+	hand.add_child(beam)
 
 
 ## 身体和手的材质换成保安贴图
