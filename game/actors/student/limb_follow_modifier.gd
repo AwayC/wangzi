@@ -2,7 +2,10 @@ class_name LimbFollowModifier
 extends SkeletonModifier3D
 ## 让挂在 Root 下的手 / 脚骨骼跟随前臂 / 小腿（原工程靠 IK 驱动，Godot 里没有那套 IK）。
 ## 动画对手 / 脚骨骼的旋转仍然生效，当作手腕 / 脚踝的弯曲叠加上去。
-## 跟随关系见 StudentRig.LIMB_FOLLOW。
+## 跟随关系见 follow（学生默认 StudentRig.LIMB_FOLLOW）。
+
+## 被驱动骨骼 → 跟随的骨骼（实际骨骼名；不同骨架见 CharacterRig.limb_follow）
+var follow: Dictionary = StudentRig.LIMB_FOLLOW
 
 var _links: Array = []  # [bone, follow, rest_offset: Transform3D, rest_basis_inv: Basis]
 
@@ -16,9 +19,9 @@ func _cache() -> void:
 	var sk := get_skeleton()
 	if sk == null:
 		return
-	for bone_name in StudentRig.LIMB_FOLLOW:
+	for bone_name in follow:
 		var b := sk.find_bone(bone_name)
-		var f := sk.find_bone(StudentRig.LIMB_FOLLOW[bone_name])
+		var f := sk.find_bone(follow[bone_name])
 		if b < 0 or f < 0:
 			continue
 		var offset := sk.get_bone_global_rest(f).affine_inverse() * sk.get_bone_global_rest(b)

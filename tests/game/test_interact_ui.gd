@@ -80,6 +80,8 @@ func test_prompt_show_hide() -> void:
 	check(ui.is_available(), "能操作")
 	ui.show_prompt("锁着", false)
 	check(not ui.is_available(), "锁着时标记为不能操作（不显示按键）")
+	ui.show_prompt("起身", true, true)
+	check(ui.is_corner(), "坐着时的起身提示放左下角")
 	ui.show_prompt("")
 	eq(ui.text(), "", "移开准星后隐藏")
 

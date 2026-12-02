@@ -93,3 +93,44 @@ func test_main_scene_is_empty_shell() -> void:
 	var main := (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	eq(main.get_child_count(), 0, "scenes/main.tscn 不放任何子节点（关卡用 --level= 或主菜单进入）")
 	main.free()
+
+
+## 道具的碰撞不能矮到玩家会自动迈上去（step_height 0.32 m）：踩到杂物上容易在墙边、家具缝里卡住。
+## 故意让人站上去的（讲台地台、地砖）列在白名单里
+const STEP_ON_OK := ["podium_platform", "floor_tile_4m"]
+
+func test_props_not_low_enough_to_step_on() -> void:
+	var step: float = load("res://data/defs/player_tuning/default.tres").step_height
+	for dir in ["res://assets/props/", "res://assets/env/teaching/"]:
+		for path in _glbs(dir):
+			if STEP_ON_OK.has(path.get_file().get_basename()):
+				continue
+			var root := (load(path) as PackedScene).instantiate()
+			for cs in root.find_children("*", "CollisionShape3D", true, false):
+				var aabb: AABB = cs.shape.get_debug_mesh().get_aabb()
+				var h: float = (_rel(root, cs) * aabb).end.y
+				check(h <= 0.05 or h > step + 0.03, "%s 的碰撞高 %.2f m，玩家会迈上去" % [path.get_file(), h])
+			root.free()
+
+
+func _rel(root: Node, n: Node3D) -> Transform3D:
+	var t := n.transform
+	var p := n.get_parent()
+	while p != null and p != root:
+		if p is Node3D:
+			t = (p as Node3D).transform * t
+		p = p.get_parent()
+	return t
+
+
+func _glbs(dir: String) -> Array:
+	var out := []
+	var d := DirAccess.open(dir)
+	if d == null:
+		return out
+	for f in d.get_files():
+		if f.ends_with(".glb"):
+			out.append(dir + f)
+	for sub in d.get_directories():
+		out.append_array(_glbs(dir + sub + "/"))
+	return out

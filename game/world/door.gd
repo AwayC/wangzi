@@ -13,6 +13,9 @@ extends Toggleable
 ## 其他系统可以用 set_locked() / set_open() 改状态（只在房主端调用，会广播）。开关与联机逻辑在基类 Toggleable。
 
 const OPEN_ANGLE := 95.0
+## 门扇的碰撞层（第 2 层）：玩家、推的家具、NPC 的视线会被门挡，NPC 走路的身体不撞门扇
+## （导航网格不知道门扇开着时停在哪，NPC 过门时会被开着的门扇卡住；关着的门 NPC 会先开门再过）
+const COLLISION_LAYER := 2
 const SWING_TIME := 0.35
 const LEAF_THICK := 0.045
 ## 开局开着的门（其余关着）
@@ -139,6 +142,8 @@ func _build_leaf(pivot: Node3D, w: float, h: float, side: float) -> void:
 	var body := AnimatableBody3D.new()
 	# 门扇是跟着父节点（合页）转的；sync_to_physics 打开时物理体只跟随自己的变换，父节点转动不会同步到物理空间
 	body.sync_to_physics = false
+	body.collision_layer = COLLISION_LAYER
+	body.collision_mask = 1
 	body.position = Vector3(w / 2.0, h / 2.0 + 0.01, 0)
 	pivot.add_child(body)
 	var cs := CollisionShape3D.new()

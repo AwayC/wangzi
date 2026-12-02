@@ -41,7 +41,7 @@ if [ $ok -eq 1 ]; then
   echo "房主（门）:   ${h2:-（没有输出）}"
   echo "客户端（门）: ${j2:-（没有输出）}"
   for line in "$h2" "$j2"; do
-    [[ "$line" == *"astronomy=true"* && "$line" == *"office=true"* && "$line" == *"drawer=true"* && "$line" != *"doors=0"* ]] || ok=0
+    [[ "$line" == *"astronomy=true"* && "$line" == *"office=true"* && "$line" == *"drawer=true"* && "$line" == *"desk=true"* && "$line" == *"guard=true"* && "$line" != *"doors=0"* ]] || ok=0
   done
   [ "${h2#* doors=}" == "${j2#* doors=}" ] || ok=0
 fi

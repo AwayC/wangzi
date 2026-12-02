@@ -792,8 +792,9 @@ def build_cuihua(cfg, coll, rooms, doors):
             A.slab_with_ceiling(acc, col, 24.4 + dx, 74.0 + dz, 41.6 + dx, 84.48 + dz, y0 - 0.22, y0)
             A.slab_with_ceiling(acc, col, 41.6 + dx, 77.6 + dz, 44.08 + dx, 84.48 + dz, y0 - 0.22, y0)
 
-        A.arc_wall(acc, None, tcx, tcz, tr - 0.16, tr + 0.05, y0 - (0.22 if fl > 0 else 0.0), y0 + 0.22,
-                   a_start, a_end, facade, seg=36, add_col=False, cap_ends=False)
+        # 幕墙底下的窗台也要碰撞：玻璃的碰撞从窗台顶（y0 + 0.22）才开始，下面空着人会从脚下挤出去
+        A.arc_wall(acc, col, tcx, tcz, tr - 0.16, tr + 0.05, y0 - (0.22 if fl > 0 else 0.0), y0 + 0.22,
+                   a_start, a_end, facade, seg=36, add_col=True, cap_ends=False)
         A.arc_wall(acc, col, tcx, tcz, tr - 0.06, tr, y0 + 0.22, y1,
                    a_start, a_end, glass_b, seg=36, add_col=True, cap_ends=False)
         n_mul = 16

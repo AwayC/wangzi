@@ -1,6 +1,13 @@
 class_name Seating
 extends Node3D
 ## 从关卡中实际使用的家具模型生成座位。房主负责占座和起身位置，同一座位只能坐一个人。
+## 马桶（素材库厕所隔间 ce_suo_*.glb）也是座位：提示"上厕所"，坐上去播坐马桶的动作（StudentModel.Stance.TOILET），
+## 起身提示"冲水"，起身时两端各自播冲水效果和音效（ToiletFlush）。
+
+## 马桶座位：隔间本地 (0.25, 0, 0)（碗的中后部）、人朝隔间本地 -X（朝门）；座圈高 0.53 m，屁股陷进去一点按 0.47 算
+## （玩家原点因此在地面上方 0.20 m，和 build_student_anims.gd 的 TOILET_ROOT_LIFT 一致）
+const TOILET_SEAT_AT := Vector3(0.25, 0, 0)
+const TOILET_SURFACE := 0.47
 
 const REACH := 2.4
 
@@ -10,6 +17,18 @@ class Seat extends Area3D:
 	var occupant := 0
 	var surface_height: float
 	var prop: Node3D
+	## 座位相对家具的变换（家具被推走时座位跟着走，见 follow_prop）
+	var local_xf: Transform3D
+	## 座位种类：&"" 普通座位，&"toilet" 马桶
+	var kind := &""
+
+	## 坐上去后的姿势
+	func sit_stance() -> int:
+		return StudentModel.Stance.TOILET if kind == &"toilet" else StudentModel.Stance.SIT
+
+	## 坐着时左下角的起身提示
+	func leave_prompt() -> String:
+		return "冲水" if kind == &"toilet" else "起身"
 
 	## 描边描整件家具
 	func highlight_target() -> Node:
@@ -19,8 +38,10 @@ class Seat extends Area3D:
 		return occupant == 0
 
 	func interact_prompt(player: PlayerController) -> String:
-		if not seating._in_reach(player, self):
+		if not seating._in_reach(player, self) or prop.get_meta(&"being_pushed", false):
 			return ""
+		if kind == &"toilet":
+			return "有人在用" if occupant != 0 else "上厕所"
 		return "有人坐着" if occupant != 0 else "坐下"
 
 	func interact(player: PlayerController) -> void:
@@ -45,6 +66,10 @@ func build(level: Node3D, players: Node3D) -> void:
 			"reading_sofa.glb":
 				for x in [-0.35, 0.35]:
 					_add_seat(prop, Vector3(x, 0, -0.015), 0.39, 0.0, Vector3(0.73, 0.83, 0.78))
+			"ce_suo_left.glb", "ce_suo_mid.glb", "ce_suo_right.glb":
+				var seat := _add_seat(prop, TOILET_SEAT_AT, TOILET_SURFACE, PI / 2.0, Vector3(0.54, 0.95, 0.72))
+				seat.kind = &"toilet"
+				ToiletFlush.of(prop)
 			"canteen_table.glb":
 				for z in [-0.61, 0.61]:
 					for x in [-0.4, 0.4]:
@@ -56,7 +81,7 @@ func build(level: Node3D, players: Node3D) -> void:
 	Log.info("Seating", "生成座位 %d 个" % _seats.size())
 
 
-func _add_seat(prop: Node3D, at: Vector3, height: float, yaw: float, size: Vector3) -> void:
+func _add_seat(prop: Node3D, at: Vector3, height: float, yaw: float, size: Vector3) -> Seat:
 	var seat := Seat.new()
 	seat.index = _seats.size()
 	seat.name = "Seat%03d" % seat.index
@@ -70,7 +95,24 @@ func _add_seat(prop: Node3D, at: Vector3, height: float, yaw: float, size: Vecto
 	seat.add_child(_box_shape(size, Vector3.UP * size.y * 0.5))
 	add_child(seat)
 	seat.global_transform = Transform3D(prop.global_basis.orthonormalized() * Basis(Vector3.UP, yaw), prop.to_global(at))
+	seat.local_xf = prop.global_transform.affine_inverse() * seat.global_transform
 	_seats.append(seat)
+	return seat
+
+
+## 家具被移动后（Pushable）把它上面的座位挪过去
+func follow_prop(prop: Node3D) -> void:
+	for seat in _seats:
+		if seat.prop == prop:
+			seat.global_transform = prop.global_transform * seat.local_xf
+
+
+## 这件家具上有没有人坐着
+func prop_occupied(prop: Node3D) -> bool:
+	for seat in _seats:
+		if seat.prop == prop and seat.occupant != 0:
+			return true
+	return false
 
 
 func _add_bench_collision(prop: Node3D) -> void:
@@ -174,6 +216,10 @@ func _apply(peer: int, index: int, exit: Vector3) -> void:
 		if player != null:
 			player.sit_on_furniture(seat, seat.surface_height)
 	elif _occupied.has(peer):
+		if _occupied[peer].kind == &"toilet":
+			var flush := ToiletFlush.of(_occupied[peer].prop)
+			if flush != null:
+				flush.flush()
 		_occupied[peer].occupant = 0
 		_occupied.erase(peer)
 		_entered_from.erase(peer)

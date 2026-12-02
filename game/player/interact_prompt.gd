@@ -5,14 +5,17 @@ extends Control
 ## 准星：平时是一个小白点；对准可交互物时外面套一圈暖黄色圆环（弹出动画）。
 ## 提示：准星右侧一个半透明胶囊，里面是按键键帽 + 动作文字，如 [E] 开门；
 ## 不能操作的提示（锁着、有人坐着）不显示键帽，文字变灰，圆环也变灰。
-## show_prompt(文字, 能否操作)；文字为空时隐藏。
+## show_prompt(文字, 能否操作, corner)；文字为空时隐藏。
+## corner = true：不是对准某个东西的提示（如坐着时的"起身"），放在屏幕左下角，准星不套圆环。
 
 const ACCENT := Color(1.0, 0.86, 0.3)
 const MUTED := Color(0.78, 0.8, 0.84)
 const KEY := "E"
+const CORNER_MARGIN := 32.0
 
 var _text := ""
 var _available := true
+var _corner := false
 var _focus := 0.0         # 圆环展开程度 0~1
 var _focus_target := 0.0
 var _pill: PanelContainer
@@ -66,13 +69,18 @@ func is_available() -> bool:
 	return _available
 
 
-func show_prompt(text: String, available := true) -> void:
-	if text == _text and available == _available:
+func is_corner() -> bool:
+	return _corner
+
+
+func show_prompt(text: String, available := true, corner := false) -> void:
+	if text == _text and available == _available and corner == _corner:
 		return
-	var was_shown := _text != ""
+	var was_shown := _text != "" and corner == _corner
 	_text = text
 	_available = available
-	_focus_target = 1.0 if text != "" else 0.0
+	_corner = corner
+	_focus_target = 1.0 if text != "" and not corner else 0.0
 	if text == "":
 		_fade(false)
 		return
@@ -90,26 +98,31 @@ func _fade(on: bool) -> void:
 	_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if on:
 		_pill.visible = true
-		_pill.position.x = _pill_x() - 8.0
+		_pill.modulate.a = 0.0
+		_pill.reset_size()
+		var to := _pill_pos()
+		_pill.position = to + Vector2(-8.0, 0.0)
 		_tween.tween_property(_pill, "modulate:a", 1.0, 0.12)
-		_tween.tween_property(_pill, "position:x", _pill_x(), 0.16)
+		_tween.tween_property(_pill, "position", to, 0.16)
 	else:
 		_tween.tween_property(_pill, "modulate:a", 0.0, 0.1)
 		_tween.chain().tween_callback(func(): _pill.visible = _text != "")
 
 
-func _pill_x() -> float:
-	return size.x / 2.0 + 26.0
+## 胶囊位置：对准提示在准星右侧、垂直居中；角落提示在左下角
+func _pill_pos() -> Vector2:
+	if _corner:
+		return Vector2(CORNER_MARGIN, size.y - CORNER_MARGIN - _pill.size.y)
+	return Vector2(size.x / 2.0 + 26.0, size.y / 2.0 - _pill.size.y / 2.0)
 
 
 func _process(delta: float) -> void:
 	var prev := _focus
 	_focus = move_toward(_focus, _focus_target, delta * 8.0)
-	# 胶囊跟着窗口大小，垂直居中在准星右侧
+	# 胶囊跟着窗口大小走
 	_pill.reset_size()
-	_pill.position.y = size.y / 2.0 - _pill.size.y / 2.0
 	if _tween == null or not _tween.is_running():
-		_pill.position.x = _pill_x()
+		_pill.position = _pill_pos()
 	if _focus != prev:
 		queue_redraw()
 

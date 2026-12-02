@@ -39,7 +39,9 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 | `core/flow/` | `SceneFlow` 场景切换 |
 | `core/net/` | `Net` 联机服务（两人房间、角色、场景就绪、时钟同步） |
 | `game/flow/` | `Flow` 业务流程入口（启动参数、主菜单、联机开局） |
+| `game/actors/` | 角色骨架规格 `CharacterRig`（学生 / 班主任 / 保安共用一套动画姿势）、`GuardOutfit` 保安造型 |
 | `game/actors/student/` | 学生角色：`StudentModel`（外观 + 动画状态树）、`StudentRig`（骨架换算、头发修正）、`StudentLook` 外观配置、手脚跟随 / 眨眼 / 转头的骨骼修改器 |
+| `game/ai/` | AI：`NpcNavigation`（导航网格 + 门的导航连接）、`Npc`（NPC 身体：外观、寻路、过门、同步）、`NpcPerception`（视觉 / 听觉）、`NpcDirector`（按 `data/map/npcs.json` 生成 NPC、调试显示）、`NpcState` 行为状态基类；`guard/` 保安的巡逻、查看 |
 | `game/player/` | `PlayerController` 玩家控制（第一 / 第三人称、走跑蹲跳、联机同步）、`PlayerTuning` 参数配置 |
 | `game/world/` | 世界里的可交互物：`Toggleable`（可开关物件基类，房主权威 + 联机同步）、`Door` / `DoorBuilder`（门）、`Drawer`（抽屉）、`HingedPart`（模型自带的合页部件，如厕所隔间门） |
 | `game/level/` | 关卡：`GameLevel`（总关卡根节点，生成玩家）、`LevelArea`（分区场景根节点）、`SpawnPoint` 出生点 |
@@ -65,7 +67,7 @@ tools/test.sh
 tools/test.sh ui
 # 本机双开联机：左窗口建房（王子）、右窗口加入（小赤佬），到齐后自动进联机沙盒；后面可加游戏参数
 tools/dual.sh
-# 联机冒烟测试（headless，不开窗口）：检查两端玩家、灯状态、位置同步；第二阶段进 demo 关卡检查门的开关与天文社钥匙规则
+# 联机冒烟测试（headless，不开窗口）：检查两端玩家、灯状态、位置同步；第二阶段进 demo 关卡检查门的开关、天文社钥匙规则和推电脑桌
 tools/net_smoke.sh
 # 新增 / 移动 / 删除资源后重新生成资源清单
 $G --headless --path . --script res://tools/build_manifest.gd
@@ -86,12 +88,20 @@ python3 -I tools/map/render_floor_sections.py
 # 重建校园后检查楼梯能不能走上去（玩家沿路线从 1F 走到 2F / 3F），以及从室外走进各楼入口（台基、台阶）
 $G --headless --path . --script res://tools/check_stairs.gd
 $G --path . --script res://tools/screenshot_scene.gd -- res://scenes/levels/campus.tscn /绝对路径/out.png 1600 1000 OverviewCamera
+# 天文社道具（Blender，后面跟资源名只重建这几件）→ 导入 → 生成天文社分区场景（覆盖 astronomy.tscn，布局改脚本里的表）
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python tools/blender/build_astronomy_props.py -- [display_cabinet_a ...]
+$G --headless --path . --import && $G --headless --path . --script res://tools/build_astronomy_area.gd
 # demo 关卡：本机双开直接进关卡；新增分区后生成分区场景初稿（已存在的不覆盖）
 tools/dual.sh --level=scenes/levels/demo/demo_level
 $G --headless --path . --script res://tools/build_campus.gd -- --seed-areas
-# 学生骨骼动画：改了 tools/build_student_anims.gd 里的姿势后重新生成动画库，再重建清单；评审截图（每行一个动画，每列一个外观或时刻）
+# 角色骨骼动画：改了 tools/build_student_anims.gd 里的姿势后重新生成动画库（学生、班主任、保安各一份，后面写 student / teacher / guard 只生成这几份），再重建清单；
+# 评审截图（每行一个动画，每列一个外观或时刻；外观写 teacher / guard = 班主任 / 保安）
 $G --headless --path . --script res://tools/build_student_anims.gd
-$G --path . --script res://tools/preview_students.gd -- /绝对路径/out.png idle,walk,run boy_glasses 0,0.25,0.5,0.75 side
+$G --path . --script res://tools/preview_students.gd -- /绝对路径/out.png idle,walk,run boy_glasses,teacher,guard 0.25 side
+# 保安制服贴图（素材库男老师贴图换色 + 胡子）
+python3 -I tools/make_guard_texture.py
+# 校园、分区场景的墙和家具改了之后重新烘焙导航网格（AI 寻路），再重建清单
+$G --headless --path . --script res://tools/build_navmesh.gd
 # 单个模型在标准灯光下截图
 $G --path . --script res://tools/preview_model.gd -- res://assets/env/campus/cuihua.gltf /绝对路径/out.png 515,30,540 500,12,475
 ```
@@ -118,13 +128,24 @@ Blender 建模约定（`tools/blender/kit_lib.py`）：
 - **场景切换**：`await SceneFlow.change_to("scenes/...", {"group": 加载组地址, "title": 标题})`，失败保留旧场景并返回 false。
 - **联机**：`Net.host()` / `join(地址)` / `leave()`；房主 = 玩家 1 = 王子，客户端 = 玩家 2 = 小赤佬；`Net.start_scene(地址)` 两端一起切场景，场景 `_ready` 里 `Net.report_scene_ready(地址)`，房主收到 `scene_all_ready` 后再生成联机对象。世界状态只在房主端改：客户端 `rpc_id(1, ...)` 请求，房主改完广播（写法参考 `game/dev/sandbox_lamp.gd`）。传输目前是 ENet 直连，正式方式见待定设计 DS-01。
 - **学生角色**：外观配置 `data/defs/student_looks/*.tres`（身体 / 衣服 / 头发各 1~4），模型来自素材库 `library/models/unit/player/model_student`（本身没有动画）。`StudentModel` 设 `speed` / `stance`（站 / 蹲 / 坐 / 空中）/ `typing` 驱动动画，`play_action(&"interact" | &"wave")` 播上半身动作，`jump()`。动画库 `assets/characters/student/student_anims.tres` 由 `tools/build_student_anims.gd` 生成，不要手改。手脚骨骼原本靠 IK，由 `LimbFollowModifier` 跟随前臂 / 小腿；眼皮由 `FaceModifier` 打开和眨眼。注意 Godot 4.7 的骨骼修改器结果只在修改阶段有效，读最终姿势要在 `modification_processed` 信号里读。
-- **玩家**：`PlayerController`（CharacterBody3D），参数在 `data/defs/player_tuning/default.tres`；角色外观按 `ROLE_LOOKS`（王子 = 眼镜男生，小赤佬 = 碎发男生）。低于 `step_height`（0.32 m）的台阶、台基会自动迈上去，不用跳（`_try_step_up`）。第一人称能看到自己的身体：`StudentModel.set_first_person(true)` 显示一份删掉头部三角形的身体网格（原网格只投影子），相机水平位置跟着头骨骼走并放在脸的位置（`first_person_forward` 等参数）。按键：WASD、Shift 跑、C / Ctrl 蹲、空格跳、E 交互（发 `interacted` 信号）、G 挥手、V 切第一 / 第三人称。坐下用电脑调 `sit_down(typing)` / `stand_up()`。坐着时身体不转，鼠标只转头（左右各 75°），起身时身体转到视线方向；模型上由 `HeadLookModifier` 按 `StudentModel.look_yaw / look_pitch` 转脖子和头（站着时也会抬头低头，对方能看到），评审截图 `preview_students.gd` 第 6 个参数可指定转头角度。
+- **玩家**：`PlayerController`（CharacterBody3D），参数在 `data/defs/player_tuning/default.tres`；角色外观按 `ROLE_LOOKS`（王子 = 眼镜男生，小赤佬 = 碎发男生）。低于 `step_height`（0.32 m）的台阶、台基会自动迈上去，不用跳（`StepUp`，NPC 也用它，台阶高 0.35 m）。第一人称能看到自己的身体：`StudentModel.set_first_person(true)` 显示一份删掉头部三角形的身体网格（原网格只投影子），相机水平位置跟着头骨骼走并放在脸的位置（`first_person_forward` 等参数）。按键：WASD、Shift 跑、C / Ctrl 蹲、空格跳、E 交互（发 `interacted` 信号）、G 挥手、V 切第一 / 第三人称。坐下用电脑调 `sit_down(typing)` / `stand_up()`。坐着时身体不转，鼠标只转头（左右各 75°），起身时身体转到视线方向；模型上由 `HeadLookModifier` 按 `StudentModel.look_yaw / look_pitch` 转脖子和头（站着时也会抬头低头，对方能看到），评审截图 `preview_students.gd` 第 6 个参数可指定转头角度。
 - **交互（PL-02 雏形）**：玩家准星（相机正前方 2.4 m 射线，含 Area）对准 `interactable` 组的节点时显示提示，按 E 调用它的 `interact(player)`；可交互物实现 `interact_prompt(player) -> String` 和 `interact(player)`，结果按房主权威自己处理（参考 `Door`）。对准的物体会描边（`InteractHighlight`，只在本机显示），提示 UI 是准星圆环 + 键帽胶囊（`InteractPrompt`）。可选接口：`interact_available(player) -> bool`（false 时提示变灰、不显示按键，如锁着的门、有人的座位）、`highlight_target() -> Node`（描哪个节点，默认描自己）、`highlight_xray() -> bool`（嵌在框里的门扇返回 true，描边画在门框上面）。描边做法：原网格挂 overlay 写模板缓冲，再加一份平滑法线副本在屏幕空间往外推固定像素、只画模板外面一圈（和主画面同一遍渲染，不另开视图；平滑法线让方盒子转角不断线）。
 - **门**：`GameLevel` 加载时由 `DoorBuilder` 按校园底图的门位标记（`doors` 组，meta：type / facing / lock）往两侧、上方打射线量门洞，生成 `Door`（宽门洞做双开，两侧没墙的通道、卷帘门、小机房铁门不做）。门朝房间里开；开局开着的类型见 `Door.DEFAULT_OPEN`。锁：`key_astronomy` 只有小赤佬能开，`key_small_lab` 锁死，宵禁由时间系统调 `set_locked(true)`。建模里不再建静态门扇，只留门框。
 - **可开关物件**：继承 `Toggleable`，覆盖 `can_open(role)`、`interact_prompt(player)`、`_apply_state(open, animate)`；交互、房主判定、RPC 广播都在基类。两端节点路径要一致（按同样顺序、同样名字生成）。
 - **抽屉**：家具模型里名字带 `_drawer` 的子物体就是抽屉（Blender 里做成独立子物体，枢轴在面板中心，往 Blender -Y = Godot 本地 +Z 拉出；`Part.bake_offset` 让它烘焙时摆在拉开的位置，内部才不会烘成全黑）。`GameLevel` 加载时 `Drawer.build_all` 自动给全部抽屉加交互；`HingedPart.build_all` 按 `HingedPart.KNOWN`（节点名 + 父节点名）给模型自带的合页部件（素材库厕所隔间门）加开关和碰撞，默认关着、向外开 48°（刚够人侧身进出，人在隔间里也能关）。
+- **上厕所**：素材库厕所隔间（`ce_suo_*.glb`）的马桶由 `Seating` 生成座位（`kind = &"toilet"`），提示"上厕所"，坐上去模型换成 `Stance.TOILET`（先播一次 `toilet_sit` 坐上去，再循环 `toilet_use` 托腮）；左下角提示"冲水"，起身时两端各自播 `ToiletFlush`（模型自带的 FlushWater 水面换成旋涡着色器、内壁水流、水花、按钮按下）和冲水音效 `audio/sfx/toilet_flush`（同时发噪声事件，响度 9 m）。音效由 `python3 -I tools/audio/make_toilet_flush.py` 合成。
+- **推家具与 WiFi**：家具根节点 meta `pushable = true` 就能推（`Pushable`，`GameLevel` 加载时生成到 `Pushables/*`），`push_with` 是一起走的节点（如椅子，座位由 `Seating.follow_prop` 跟着挪）；站在某一边按 E 抓住（人挪到这条边正中、面朝家具，模型换成 `Stance.PUSH` 推的动作 `push_idle` / `push_walk`），之后身体朝向锁定、只能按 W 往前慢慢推（`Pushable.PUSH_SPEED`），被挡住就停、人也走不动，再按 E 放开；谁在推由房主定，推的人本机移动并把位置发给对方。天文社电脑桌连学校 WiFi：信号源是门外走廊的 `WifiSource` 标记，`WifiSignal.strength(level, 位置)` 给 0~1（门口满格，越往里越弱），电脑（PC-02）用它判断能不能下载。
+- **角色骨架**：`StudentModel.rig_id` 选骨架（`CharacterRig`）：`student` 学生（默认）、`teacher` 班主任（素材库女老师 teacher2，拿教鞭）、`guard` 保安（素材库男老师 teacher1 换保安制服贴图，加大檐帽、红袖章、钥匙串、手电筒，见 `GuardOutfit`）。三种骨架用同一套姿势函数各烘一份动画库（`assets/characters/<id>/<id>_anims.tres`）；姿势按学生骨架的"标准骨骼名"写，别的骨架名字不同的写在 `CharacterRig.bone_map`。走跑动画速度按腿长（胯高）换算。成年人（`CharacterRig.adult`）跑步用正常摆臂的 `_pose_run_adult`（学生那套手往后甩、仰头的跑只给学生）。右手拿着东西的（`hold_right`：班主任教鞭、保安手电筒）右手握拳、走跑时右臂收着小幅摆，手腕不翻转：手臂垂着时拇指朝前，东西从虎口一侧伸出，手腕只往拇指一侧翘一个固定角度（`WRIST_TILT`，教鞭 30°、手电 25°）；保安拿手电的手臂走跑都端着不动（灯才稳），另一只手照常摆；东西的朝向靠手臂姿势（`CARRY` 表），跟着手一起摆；跑的时候也不大屈肘（屈肘时前臂朝前、拇指朝上，教鞭会竖起来戳到脸），交互 / 挥手换左手做。
+- **AI**：`GameLevel` 加载时生成 `Navigation`（`NpcNavigation`）和 `NPCs`（`NpcDirector`）。
+  - 导航：`data/map/campus_navmesh.tres` 由 `tools/build_navmesh.gd` 烘焙，烘焙时门洞都堵上，运行时每扇门一条 `NavigationLink3D`；门能不能过靠导航层：`LAYER_WALK` 地面、`LAYER_DOOR` 没锁的门（NPC 走到门口自己开）、`LAYER_KEY` 上锁的门（只有保安能过），小机房门谁都过不去。
+  - 过门：走到门的导航连接时门关着就先开门（另外每帧往前 1.1 m 看有没有关着的门扇，能开就开），等门开好后顺着连接直线走到另一头（高度按比例插值，门槛、门口没做台阶的高坎都能过）。1F 楼梯口的卷帘门也有连接（`NpcNavigation.shutters`，降下时调 `set_shutter_down` 切断）。
+  - NPC（`Npc`）：`move_to(点, 跑)` / `stop()` / `face(点)`，房主算、`MultiplayerSynchronizer` 同步位置和动画给客户端；两端按 `data/map/npcs.json` 的顺序生成同名 NPC，状态机（`Brain`，子节点是 `NpcState`）只在房主端跑。
+  - 感知（`NpcPerception`）：视锥 + 遮挡射线 + 视距（亮处 / 暗处 / 手电，亮度接口 `light_at` 等灯光系统接），蹲着视距打折；听觉接 `Events.noise_made`，强度按距离衰减、每隔一堵墙再乘 0.45；信号 `saw` / `lost` / `heard`。
+  - 保安现在：沿路线往返巡逻 → 听到声音 / 看见人 → 跑过去查看、转一圈 → 回去巡逻（追人、抓人是 AI-08）。班主任先站在讲台（点名 AI-05 等时间轴）。
+  - 门扇的碰撞在第 2 层（`Door.COLLISION_LAYER`）：玩家、推的家具、NPC 视线会被门挡，NPC 走路不撞门扇（开着的门扇停在导航网格以外的地方会卡住 NPC）。
+  - 测玩家机制的测试里设 `GameLevel.spawn_npcs = false`（或启动参数 `--no-npc`），免得保安走过来挡路。DebugDraw 打开（F3）时画 NPC 视锥、听到的声音、寻路路线和当前状态。
 - **调试**：`DebugDraw.line / circle / sphere / sector / text_3d / screen`（F3 开关，`--debug-draw` 默认开）；`Console`（`` ` `` 键打开）内置 help / clock / scale / pause / resume / skip / draw / net，系统用 `Console.register(名字, 回调, 说明)` 加命令。
-- **调试参数**：`-- --debug`（DEBUG 日志）、`--quiet`、`--time-scale=40`、`--debug-draw`、`--host`、`--join[=地址]`、`--port=7777`、`--level=场景地址`、`--exit-after=秒`、`--smoke`（联机冒烟）；业务参数用 `DebugArgs.get_*` 读取。
+- **调试参数**：`-- --debug`（DEBUG 日志）、`--quiet`、`--time-scale=40`、`--debug-draw`、`--host`、`--join[=地址]`、`--port=7777`、`--level=场景地址`、`--no-npc`（不生成 NPC）、`--exit-after=秒`、`--smoke`（联机冒烟）；业务参数用 `DebugArgs.get_*` 读取。
 
 ## 约定与踩过的坑
 

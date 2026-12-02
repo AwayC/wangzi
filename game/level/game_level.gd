@@ -1,6 +1,6 @@
 class_name GameLevel
 extends Node3D
-## 关卡根节点（LV-01）：校园底图 Campus + 各分区场景 Areas/*，并在出生点生成两名玩家；按门位标记生成可开关的门（Doors/*），给家具里的抽屉、厕所隔间门等模型自带的活动部件生成交互（Drawers/*、HingedParts/*）。
+## 关卡根节点（LV-01）：校园底图 Campus + 各分区场景 Areas/*，并在出生点生成两名玩家；按门位标记生成可开关的门（Doors/*），给家具里的抽屉、厕所隔间门等模型自带的活动部件生成交互（Drawers/*、HingedParts/*），给带轮子的家具生成推的交互（Pushables/*）。
 ##
 ## 联机流程同联机沙盒：房主通过 Net.start_scene 拉起，两端就绪后由房主在各自角色的出生点生成玩家；
 ## 单机直接打开时只生成王子。分区场景的约定见 LevelArea。
@@ -8,10 +8,16 @@ extends Node3D
 
 signal players_spawned
 
+## 生成 NPC（保安、班主任）；测试玩家机制时关掉，免得 AI 走过来挡路。启动参数 --no-npc 也会关掉
+var spawn_npcs := true
+
 var players: Node3D
 var doors: Array[Door] = []
 var drawers: Array[Drawer] = []
 var hinged: Array[HingedPart] = []
+var pushables: Array[Pushable] = []
+var navigation: NpcNavigation
+var npc_director: NpcDirector
 var _spawner: MultiplayerSpawner
 var _hint: Label
 
@@ -35,6 +41,15 @@ func _ready() -> void:
 	seating.name = "Seating"
 	add_child(seating)
 	seating.build(self, players)
+	pushables = Pushable.build_all(self, seating, players)
+	# AI：导航网格 + 门的导航连接，再生成 NPC（两端一样，状态机只在房主端跑）
+	navigation = NpcNavigation.new()
+	add_child(navigation)
+	navigation.build(self, doors)
+	npc_director = NpcDirector.new()
+	add_child(npc_director)
+	if spawn_npcs and not DebugArgs.has("no-npc"):
+		npc_director.build(self, players)
 	if Net.is_online():
 		if Net.is_host():
 			Net.scene_all_ready.connect(_on_all_ready)
@@ -100,7 +115,8 @@ func _rpc_begin() -> void:
 		_smoke_doors()
 
 
-## 联机冒烟（tools/net_smoke.sh 第二阶段）：王子开天文社门应被拒，小赤佬开天文社门、一间办公室门和一个抽屉应成功，两端状态一致
+## 联机冒烟（tools/net_smoke.sh 第二阶段）：王子开天文社门应被拒，小赤佬开天文社门、一间办公室门和一个抽屉应成功，
+## 小赤佬推天文社电脑桌往东 1 m 再放开，两端状态一致；保安在巡逻、客户端看到他在动（位置同步）
 func _smoke_doors() -> void:
 	var me: PlayerController = null
 	for p in players.get_children():
@@ -108,16 +124,32 @@ func _smoke_doors() -> void:
 			me = p
 	var astro := _first_door("astronomy")
 	var office := _first_door("office")
+	var desk: Pushable = pushables[0] if not pushables.is_empty() else null
+	var desk_x := desk.prop.global_position.x if desk != null else 0.0
 	if Net.is_host():
 		GameClock.after(0.5, func(): astro.interact(me))
 	else:
 		GameClock.after(1.2, func():
 			astro.interact(me)
 			office.interact(me)
-			drawers[0].interact(me))
+			drawers[0].interact(me)
+			# 推桌子：先站到桌子西边（位置同步给房主），再请求抓住、往东推 1 m、放开
+			if desk != null:
+				me.global_position = desk.prop.global_position + Vector3(-1.05, 0.02, 0))
+		if desk != null:
+			GameClock.after(1.6, func(): desk.interact(me))
+			GameClock.after(2.0, func():
+				for i in 10:
+					me.global_position.x += 0.1
+					desk.follow(me, 0.05))
+			GameClock.after(2.4, func(): desk.release(me))
 	GameClock.after(3.0, func():
-		print("SMOKE_DOORS role=%s doors=%d drawers=%d astronomy=%s office=%s drawer=%s" % [
-			Net.role_name(Net.local_role()), doors.size(), drawers.size(), astro.is_open, office.is_open, drawers[0].is_open]))
+		var pushed := desk != null and desk.pusher == 0 and absf(desk.prop.global_position.x - desk_x - 1.0) < 0.05
+		# 保安只在房主端算：客户端的保安离开了出生点 = 位置同步过来了
+		var guard := npc_director.find("Guard") if npc_director != null else null
+		var guard_moved := guard != null and guard.global_position.distance_to(guard.get_meta(&"spawn", guard.global_position)) > 0.5
+		print("SMOKE_DOORS role=%s doors=%d drawers=%d astronomy=%s office=%s drawer=%s desk=%s guard=%s" % [
+			Net.role_name(Net.local_role()), doors.size(), drawers.size(), astro.is_open, office.is_open, drawers[0].is_open, pushed, guard_moved]))
 
 
 func _first_door(type: String) -> Door:
