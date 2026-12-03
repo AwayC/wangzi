@@ -329,9 +329,11 @@ class MeshAcc:
         top = [P(x, y1, z) for x, z in cs]
         self.poly([top[0], top[3], top[2], top[1]], m)
         self.poly([bot[0], bot[1], bot[2], bot[3]], m)
+        # 侧面法线朝外：to_bl 把游戏 z 翻成 Blender -Y（镜像），顶点顺序要按 bot[i] → top[i] → top[j] → bot[j]
+        # （以前写成 bot[i] → bot[j] → top[j] → top[i]，四个侧面全朝里：围墙碰撞从外面碰不到，人会走进墙里卡住）
         for i in range(4):
             j = (i + 1) % 4
-            self.poly([bot[i], bot[j], top[j], top[i]], m)
+            self.poly([bot[i], top[i], top[j], bot[j]], m)
 
     def build(self, name, coll, smooth=False):
         if not self.faces:
@@ -1571,6 +1573,26 @@ def export_gltf(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLTF_SEPARATE', export_keep_originals=True, export_apply=True,
                               export_yup=True, export_materials='EXPORT', use_selection=False)
+    _stamp_bin_hash(path)
+
+
+def _stamp_bin_hash(path):
+    """把 .bin 的哈希写进 .gltf 的 asset.extras。
+    Godot 只看 .gltf 文件本身有没有变来决定要不要重新导入；只改了几何（.bin 变、.gltf 不变）时，
+    别人拉下来不会重新导入，还在用旧模型 / 旧碰撞。写上哈希后几何一变 .gltf 也跟着变。"""
+    import hashlib
+    import json
+    with open(path, encoding='utf-8') as f:
+        doc = json.load(f)
+    h = hashlib.sha1()
+    for buf in doc.get('buffers', []):
+        uri = buf.get('uri', '')
+        if uri and not uri.startswith('data:'):
+            with open(os.path.join(os.path.dirname(path), uri), 'rb') as f:
+                h.update(f.read())
+    doc['asset'].setdefault('extras', {})['bin_sha1'] = h.hexdigest()
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(doc, indent='\t', separators=(',', ':'), ensure_ascii=False) + '\n')
 
 
 def tri_count():
