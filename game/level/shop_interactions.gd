@@ -37,13 +37,13 @@ func _ready() -> void:
 	for fixture in _furniture.get_children():
 		if not fixture is StaticBody3D:
 			continue
-		for product in fixture.get_children():
+		for product in fixture.find_children("*", "Node3D", true, false):
 			if product.has_meta(&"product_id"):
 				_add_product(product, fixture)
 
 
 func _add_product(product: Node3D, fixture: StaticBody3D) -> void:
-	var id := StringName(_furniture.get_path_to(product))
+	var id := StringName("%s/%s" % [fixture.name, product.name])
 	var bounds: AABB = product.get_meta(&"product_bounds")
 	_add_target(id, product, fixture, bounds.get_center(), bounds.size.max(Vector3.ONE * 0.018))
 

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ShopItemDef" format=3 uid="uid://dmrxjkq7j7qbg"]
+
+[ext_resource type="Script" uid="uid://b78l6irf45wb6" path="res://game/items/shop_item_def.gd" id="1_gph0g"]
+
+[resource]
+script = ExtResource("1_gph0g")
+consumable = true
+stamina_restore = 25
+id = &"coffee"
+metadata/_custom_type_script = "uid://b78l6irf45wb6"
