@@ -50,10 +50,10 @@ static func build_all(parent: Node3D) -> Array[Door]:
 	return out
 
 
-## 量门洞；不该做门时返回空字典
-static func probe(space: PhysicsDirectSpaceState3D, m: Node3D) -> Dictionary:
+## 量门洞；不该做门时返回空字典。skip：跳过的门位类型（导航烘焙要量卷帘门，传别的表）
+static func probe(space: PhysicsDirectSpaceState3D, m: Node3D, skip: Array = SKIP_TYPES, max_w := MAX_W) -> Dictionary:
 	var type := String(m.get_meta("type", ""))
-	if SKIP_TYPES.has(type):
+	if skip.has(type):
 		return {}
 	var facing: Vector3 = FACING.get(String(m.get_meta("facing", "south")), Vector3(0, 0, 1))
 	var along := Vector3(facing.z, 0, -facing.x).normalized()
@@ -69,7 +69,7 @@ static func probe(space: PhysicsDirectSpaceState3D, m: Node3D) -> Dictionary:
 	if up < 0.0:
 		return {}
 	var height := up + 0.3
-	if width < MIN_W or width > MAX_W or height < MIN_H:
+	if width < MIN_W or width > max_w or height < MIN_H:
 		return {}
 	return {"type": type, "lock": String(m.get_meta("lock", "")), "facing": facing, "along": along,
 		"center": center, "width": width, "height": minf(height, 2.6),

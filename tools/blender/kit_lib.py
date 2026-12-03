@@ -65,6 +65,29 @@ PALETTE = {
     'screen': ('flat', (0.05, 0.06, 0.08)),
     'stainless': ('noise', (0.78, 0.79, 0.80), (0.72, 0.73, 0.75), 40.0),
     'plastic_orange': ('flat', (0.92, 0.55, 0.20)),
+    # 天文社
+    'whiteboard': ('flat', (0.97, 0.97, 0.95)),
+    'marker_blue': ('flat', (0.15, 0.32, 0.72)),
+    'marker_red': ('flat', (0.80, 0.18, 0.16)),
+    'marker_black': ('flat', (0.10, 0.10, 0.12)),
+    'cardboard': ('noise', (0.74, 0.57, 0.38), (0.68, 0.51, 0.33), 18.0),
+    'tape': ('flat', (0.82, 0.70, 0.48)),
+    'gold': ('noise', (0.95, 0.77, 0.30), (0.85, 0.66, 0.22), 30.0),
+    'silver': ('flat', (0.82, 0.83, 0.85)),
+    'brass': ('flat', (0.78, 0.62, 0.30)),
+    'telescope_white': ('flat', (0.95, 0.95, 0.94)),
+    'night_navy': ('noise', (0.10, 0.14, 0.30), (0.14, 0.19, 0.38), 6.0),
+    'star_yellow': ('flat', (1.00, 0.93, 0.60)),
+    'foam': ('noise', (0.16, 0.16, 0.17), (0.20, 0.20, 0.21), 50.0),
+    'rock': ('noise', (0.30, 0.27, 0.25), (0.42, 0.38, 0.34), 25.0),
+    'planet_blue': ('noise', (0.25, 0.48, 0.80), (0.35, 0.62, 0.45), 8.0),
+    'planet_red': ('noise', (0.78, 0.38, 0.22), (0.66, 0.30, 0.18), 10.0),
+    'planet_tan': ('noise', (0.86, 0.74, 0.55), (0.74, 0.58, 0.40), 6.0),
+    'sun_orange': ('noise', (1.00, 0.70, 0.20), (0.96, 0.55, 0.12), 6.0),
+    'red_frame': ('flat', (0.62, 0.14, 0.14)),
+    'paper': ('flat', (0.96, 0.94, 0.88)),
+    'electric_gray': ('noise', (0.70, 0.72, 0.72), (0.64, 0.66, 0.66), 30.0),
+    'warning_yellow': ('flat', (0.98, 0.80, 0.10)),
 }
 
 
@@ -86,9 +109,10 @@ def get_mat(name):
     nt = m.node_tree
     bsdf = nt.nodes['Principled BSDF']
     bsdf.inputs['Roughness'].default_value = 1.0
-    if name == 'glass':
-        bsdf.inputs['Base Color'].default_value = (*lin((0.72, 0.86, 0.90)), 1)
-        bsdf.inputs['Alpha'].default_value = 0.28
+    if name in ('glass', 'glass_clear'):
+        # glass：门窗玻璃；glass_clear：展柜玻璃，更透，看得清里面的东西
+        bsdf.inputs['Base Color'].default_value = (*lin((0.72, 0.86, 0.90) if name == 'glass' else (0.85, 0.93, 0.95)), 1)
+        bsdf.inputs['Alpha'].default_value = 0.28 if name == 'glass' else 0.10
         m.surface_render_method = 'BLENDED'
         return m
     spec = PALETTE[name]
@@ -186,6 +210,12 @@ class Part:
         q = Vector((0, 0, 1)).rotation_difference(d.normalized())
         bmesh.ops.rotate(tmp, verts=tmp.verts, cent=(0, 0, 0), matrix=q.to_matrix())
         bmesh.ops.translate(tmp, verts=tmp.verts, vec=(p0 + p1) / 2)
+        return self._merge(tmp, mat)
+
+    def sphere(self, r, loc, mat, seg=12):
+        tmp = bmesh.new()
+        bmesh.ops.create_uvsphere(tmp, u_segments=seg, v_segments=max(6, seg // 2), radius=r)
+        bmesh.ops.translate(tmp, verts=tmp.verts, vec=Vector(loc))
         return self._merge(tmp, mat)
 
     def tube(self, pts, r, mat, fillet=0.03, res=1):

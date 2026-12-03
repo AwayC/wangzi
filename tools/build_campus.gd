@@ -387,9 +387,12 @@ func _reading_lounge(g: Node, room: Dictionary) -> void:
 	var W: float = room.W
 	for z in [-2.0, 0.0, 2.0]:
 		_kit(g, "lib_bookrack", room, Vector3(W / 2.0 - 0.28, 0.0, z), -90)
-	_kit(g, "lib_board2", room, Vector3(-W / 2.0 + 0.04, 1.45, -1.8), 90)
-	_kit(g, "lib_board1", room, Vector3(-W / 2.0 + 0.04, 1.45, 0.3), 90)
-	_kit(g, "lib_poster", room, Vector3(-W / 2.0 + 0.05, 1.50, 2.1), 90)
+	# 房间框（campus_rooms.json 的 box）西边比西墙内表面靠里 0.22 m（x 108.84 vs 墙面 108.62），这里取 0.215 让背面离墙 5 mm，
+	# 墙上的板子按墙面放：背面离墙 5 mm（防闪烁），中心离墙 = 半厚 + 5 mm（公告板 0.02、海报 0.035）
+	var wall := -W / 2.0 - 0.215
+	_kit(g, "lib_board2", room, Vector3(wall + 0.02, 1.45, -1.8), 90)
+	_kit(g, "lib_board1", room, Vector3(wall + 0.02, 1.45, 0.3), 90)
+	_kit(g, "lib_poster", room, Vector3(wall + 0.035, 1.50, 2.1), 90)
 	_kit(g, "sofa", room, Vector3(-W / 2.0 + 0.55, 0.0, -1.3), -90)
 	_kit(g, "sofa", room, Vector3(-W / 2.0 + 0.55, 0.0, 1.1), -90)
 
@@ -415,15 +418,9 @@ func _small_lab(g: Node, room: Dictionary) -> void:
 	_kit(g, "locker", room, Vector3(2.55, 0.0, 0.95), 180)
 
 
-func _astronomy(g: Node, room: Dictionary) -> void:
-	# 萃华楼 1F 圆塔南半整间天文社：中央大桌、两台电脑桌、讲台暗格与书架
-	_kit(g, "table", room, Vector3(0.2, 0.0, 0.2), 0)
-	_kit(g, "pc", room, Vector3(-0.8, 0.0, -1.6), 0)
-	_kit(g, "chair", room, Vector3(-0.8, 0.0, -1.05), 0)
-	_kit(g, "pc", room, Vector3(0.9, 0.0, -1.6), 0)
-	_kit(g, "chair", room, Vector3(0.9, 0.0, -1.05), 0)
-	_kit(g, "podium", room, Vector3(-0.9, 0.0, 2.2), 90)
-	_kit(g, "bookshelf", room, Vector3(1.5, 0.0, 1.6), 180)
+func _astronomy(_g: Node, _room: Dictionary) -> void:
+	# 天文社整间由 tools/build_astronomy_area.gd 生成到分区场景（LV-02），这里不摆家具
+	pass
 
 
 func _office(g: Node, room: Dictionary) -> void:

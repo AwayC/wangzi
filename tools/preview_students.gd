@@ -43,7 +43,10 @@ func _run() -> void:
 		for c in cols:
 			var m := StudentModel.new()
 			var look_id: String = looks[mini(c, looks.size() - 1)]
-			m.look = load("res://data/defs/student_looks/%s.tres" % look_id)
+			if CharacterRig.IDS.has(StringName(look_id)) and look_id != "student":
+				m.rig_id = StringName(look_id)  # 外观写 teacher / guard = 班主任 / 保安骨架
+			else:
+				m.look = load("res://data/defs/student_looks/%s.tres" % look_id)
 			m.position = Vector3((c - (cols - 1) / 2.0) * spacing, -r * 2.0, 0)
 			m.rotation_degrees.y = yaw + 180.0  # 面朝相机
 			var hp: PackedStringArray = heads[mini(c, heads.size() - 1)].split(":")

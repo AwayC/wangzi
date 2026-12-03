@@ -254,8 +254,11 @@ def arc_wall(acc, col, cx, cz, r_in, r_out, y0, y1, a0, a1, m, seg=24, add_col=T
         poly(acc, [(ox0, y1, oz0), (ox1, y1, oz1), (ix1, y1, iz1), (ix0, y1, iz0)], m)
         poly(acc, [(ox1, y0, oz1), (ox0, y0, oz0), (ix0, y0, iz0), (ix1, y0, iz1)], m)
         if add_col and col is not None:
-            poly(col, [(ox0, y0, oz0), (ox1, y0, oz1), (ox1, y1, oz1), (ox0, y1, oz0)], cm)
-            poly(col, [(ix1, y0, iz1), (ix0, y0, iz0), (ix0, y1, iz0), (ix1, y1, iz1)], cm)
+            # 碰撞面的朝向要对：外面朝外、里面朝里（Godot 的网格碰撞只挡法线那一侧）。
+            # 外观那两个面的点序法线是反的（外面朝里），碰撞照抄会变成从屋里只有外层一张面挡人，
+            # 用力挤（跳到墙边的东西上）会穿出去。
+            poly(col, [(ox0, y1, oz0), (ox1, y1, oz1), (ox1, y0, oz1), (ox0, y0, oz0)], cm)
+            poly(col, [(ix1, y1, iz1), (ix0, y1, iz0), (ix0, y0, iz0), (ix1, y0, iz1)], cm)
     if cap_ends and abs((a1 - a0) - 2 * math.pi) > 1e-3:
         for ang, rev in ((a0, False), (a1, True)):
             c, s = math.cos(ang), math.sin(ang)

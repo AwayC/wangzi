@@ -55,12 +55,16 @@ var _label: Label3D
 var _crouching := false
 var _sitting := false
 var _furniture_seat: Node3D
+## 坐着时的姿势（椅子 SIT、马桶 TOILET）
+var _seat_stance := StudentModel.Stance.SIT
 var _eye := 0.0
 ## 迈台阶后镜头的高度偏移（瞬间迈上去，镜头慢慢跟上，不突跳）
 var _step_smooth := 0.0
 var _seen_action := 0
 ## 当前准星对准的可交互物（只在本机玩家上有值）
 var focus: Node = null
+## 正在推的家具（Pushable，只在本机玩家上有值）
+var pushing: Pushable = null
 var _hud_prompt: InteractPrompt
 var _highlight: InteractHighlight
 
@@ -68,6 +72,7 @@ const INTERACT_RANGE := 2.4
 
 
 func _init() -> void:
+	collision_mask = 1 | Door.COLLISION_LAYER  # 墙、家具 + 门扇
 	_shape = CollisionShape3D.new()
 	_shape.name = "Shape"
 	_capsule = CapsuleShape3D.new()
@@ -163,6 +168,7 @@ func record_pickup(kind: StringName, display: String) -> void:
 ## 坐下（用电脑等）：停止移动，typing 为 true 时播打字动作
 func sit_down(typing := false) -> void:
 	_sitting = true
+	_seat_stance = StudentModel.Stance.SIT
 	_crouching = false
 	net_typing = typing
 	velocity = Vector3.ZERO
@@ -175,6 +181,27 @@ func stand_up() -> void:
 		return
 	_sitting = false
 	net_typing = false
+	_fold_head_yaw()
+
+
+## 开始推家具（Pushable 抓住时调用）：人挪到 at（家具某条边的正中，面朝家具），换成推的姿势；
+## 之后身体朝向锁定（鼠标只转头），只能往前慢慢推，不能跑、跳、蹲
+func start_pushing(p: Pushable, at: Transform3D) -> void:
+	pushing = p
+	if _crouching:
+		_crouching = false
+		_apply_capsule(tuning.stand_height)
+	# 身体转过去，视线方向不变（转头角度记在头上，超过 75° 的部分才跟着转）
+	var view_yaw := rotation.y + _head.rotation.y
+	global_position = at.origin
+	rotation.y = at.basis.get_euler().y
+	var side := deg_to_rad(75.0)
+	_head.rotation.y = clampf(wrapf(view_yaw - rotation.y, -PI, PI), -side, side)
+	velocity = Vector3.ZERO
+
+
+func stop_pushing() -> void:
+	pushing = null
 	_fold_head_yaw()
 
 
@@ -197,7 +224,9 @@ func sit_on_furniture(seat: Node3D, surface_height: float) -> void:
 	net_speed = 0.0
 	net_model_yaw = 0.0
 	model.rotation.y = 0.0
-	net_stance = StudentModel.Stance.SIT
+	if seat.has_method(&"sit_stance"):
+		_seat_stance = seat.sit_stance()
+	net_stance = _seat_stance
 	focus = null
 
 
@@ -251,8 +280,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _look(yaw: float, pitch: float) -> void:
-	# 坐着时身体不转，只转头（模型上由 HeadLookModifier 转脖子和头）
-	if not _sitting:
+	# 坐着、推家具时身体不转，只转头（模型上由 HeadLookModifier 转脖子和头）
+	if not _sitting and pushing == null:
 		rotate_y(yaw)
 	else:
 		var side := deg_to_rad(75.0)
@@ -283,7 +312,10 @@ func _local_update(delta: float) -> void:
 		if Controls.just_pressed(&"jump") or Controls.just_pressed(&"crouch") \
 				or (was_seated and Controls.just_pressed(&"interact")):
 			stand_up()
-	_update_crouch()
+	if pushing == null:
+		_update_crouch()
+	else:
+		input = Vector2(0.0, minf(input.y, 0.0))  # 推的时候只能往前
 
 	var dir := (transform.basis * Vector3(input.x, 0, input.y))
 	if dir.length() > 1.0:
@@ -291,27 +323,41 @@ func _local_update(delta: float) -> void:
 	var target_speed := tuning.walk_speed
 	if _crouching:
 		target_speed = tuning.crouch_speed
-	elif Controls.pressed(&"sprint"):
+	elif Controls.pressed(&"sprint") and pushing == null:
 		target_speed = tuning.run_speed
 	var hv := Vector3(velocity.x, 0, velocity.z)
 	var accel := tuning.acceleration * (1.0 if is_on_floor() else tuning.air_control)
+	if pushing != null:
+		target_speed = Pushable.PUSH_SPEED
+		accel = Pushable.PUSH_ACCEL if dir.length() > 0.01 else Pushable.PUSH_BRAKE
 	hv = hv.move_toward(dir * target_speed, accel * delta)
 	velocity.x = hv.x
 	velocity.z = hv.z
 	if is_on_floor():
 		velocity.y = 0.0
-		if tuning.can_jump and not _crouching and not _sitting and not was_seated and Controls.just_pressed(&"jump"):
+		if tuning.can_jump and not _crouching and not _sitting and not was_seated and pushing == null and Controls.just_pressed(&"jump"):
 			velocity.y = tuning.jump_velocity
 			model.jump()
 	else:
 		velocity.y -= tuning.gravity * delta
 	if _furniture_seat == null:
-		_try_step_up(delta)
+		if pushing == null:
+			_try_step_up(delta)
 		move_and_slide()
+		if pushing != null:
+			pushing.follow(self, delta)
 	else:
 		velocity = Vector3.ZERO
 
-	if not _sitting:
+	if pushing != null:
+		# 推家具时不对准别的东西；"放开"提示放左下角
+		focus = null
+		if _highlight != null:
+			_highlight.set_target(null)
+		_show_interact_prompt(pushing.push_prompt(self), true, true)
+		if Controls.just_pressed(&"interact"):
+			pushing.release(self)
+	elif not _sitting:
 		_update_focus()
 		if not was_seated and Controls.just_pressed(&"interact"):
 			play_action(&"interact")
@@ -323,19 +369,25 @@ func _local_update(delta: float) -> void:
 	else:
 		if _highlight != null:
 			_highlight.set_target(null)
-		_show_interact_prompt("起身" if _furniture_seat != null else "")
+		# 坐着时的"起身"不是对准某个东西，放左下角，不挡画面中间
+		var leave := ""
+		if _furniture_seat != null:
+			leave = _furniture_seat.leave_prompt() if _furniture_seat.has_method(&"leave_prompt") else "起身"
+		_show_interact_prompt(leave, true, true)
 
 	# 第三人称：模型转向移动方向；第一人称：模型始终朝前
-	if third_person and not _sitting and hv.length() > 0.3:
+	if third_person and not _sitting and pushing == null and hv.length() > 0.3:
 		var local_dir := transform.basis.inverse() * hv
 		var want := atan2(-local_dir.x, -local_dir.z)
 		net_model_yaw = lerp_angle(net_model_yaw, want, clampf(tuning.turn_speed * delta, 0.0, 1.0))
-	elif not third_person:
+	elif not third_person or pushing != null:
 		net_model_yaw = 0.0
 
 	net_speed = 0.0 if _sitting else hv.length()
 	if _sitting:
-		net_stance = StudentModel.Stance.SIT
+		net_stance = _seat_stance
+	elif pushing != null:
+		net_stance = StudentModel.Stance.PUSH
 	elif not is_on_floor():
 		net_stance = StudentModel.Stance.AIR
 	elif _crouching:
@@ -354,51 +406,9 @@ func _local_update(delta: float) -> void:
 	_update_camera_anchor(delta)
 
 
-## 自动迈台阶：在地面上往前走被挡住（前面不是平地）时，看前方一个身位处抬高 step_height 后往下能不能落到一块平地上，
-## 能的话把人抬到那个高度、照常往前走（台基、室外台阶、门槛这类没做斜坡碰撞的小高差都不用跳）。
-## 注意：台阶棱碰到胶囊体圆弧形的底部时接触法线是斜的，所以不能用"碰到的面陡不陡"来区分台阶和坡道；
-## 改用落脚点是否平整来区分：楼梯斜坡、普通坡道的落脚点是斜的，交给 move_and_slide。
+## 自动迈台阶（逻辑在 StepUp，NPC 共用）；迈上去后镜头慢慢跟上
 func _try_step_up(delta: float) -> void:
-	if not is_on_floor() or velocity.y > 0.0:
-		return
-	var hv := Vector3(velocity.x, 0, velocity.z)
-	if hv.length() < 0.1:
-		return
-	var dir := hv.normalized()
-	var motion := dir * hv.length() * delta
-	# 从离地 5 cm 处往前探：前面没东西，或者碰到的是平地，就不用迈
-	var lift := Vector3.UP * 0.05
-	if test_move(global_transform, lift):
-		return
-	var hit := KinematicCollision3D.new()
-	if not test_move(global_transform.translated(lift), dir * maxf(motion.length(), 0.05), hit):
-		return
-	if hit.get_normal().y > 0.95:
-		return
-	# 头顶要有空间，抬高后往前一个身位要没东西挡
-	var up := Vector3.UP * tuning.step_height
-	if test_move(global_transform, up):
-		return
-	var raised := global_transform.translated(up)
-	var reach := dir * tuning.capsule_radius
-	if test_move(raised, reach):
-		return  # 抬高了还是撞墙：不是台阶
-	# 从前方一个身位往下落：要落到一块平地上
-	var down := KinematicCollision3D.new()
-	if not test_move(raised.translated(reach), -up, down):
-		return  # 前面悬空
-	if down.get_normal().y < 0.95:
-		return  # 斜坡（楼梯斜坡碰撞等），交给 move_and_slide
-	var rise: float = tuning.step_height - down.get_travel().length()
-	if rise < 0.02:
-		return
-	# 抬到台阶高度，并按这一帧本来的速度往前走一点
-	var lifted := global_transform.translated(Vector3.UP * (rise + 0.01))
-	if test_move(lifted, motion):
-		return
-	global_position = lifted.origin + motion
-	velocity.y = 0.0
-	_step_smooth -= rise
+	_step_smooth -= StepUp.try(self, tuning.step_height, tuning.capsule_radius, delta)
 
 
 ## 第一人称相机水平位置：跟着头骨骼（跑步前倾、蹲下前倾时一起往前），再往脸前挪一点；
@@ -459,9 +469,14 @@ func _update_focus() -> void:
 		_highlight.set_target(focus if text != "" and not Controls.is_blocked() else null, available)
 
 
-func _show_interact_prompt(message: String, available := true) -> void:
+func _show_interact_prompt(message: String, available := true, corner := false) -> void:
 	if _hud_prompt != null:
-		_hud_prompt.show_prompt("" if Controls.is_blocked() else message, available)
+		_hud_prompt.show_prompt("" if Controls.is_blocked() else message, available, corner)
+
+
+## 推家具时左下角的提示文字（测试用）
+func push_prompt_text() -> String:
+	return pushing.push_prompt(self) if pushing != null else ""
 
 
 ## 当前准星提示文字（测试用）
