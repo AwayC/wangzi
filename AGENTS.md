@@ -38,7 +38,9 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 | `core/debug/` | `DebugDraw` 调试绘制、`Console` 调试控制台 |
 | `core/flow/` | `SceneFlow` 场景切换 |
 | `core/net/` | `Net` 联机服务（两人房间、角色、场景就绪、时钟同步） |
-| `game/flow/` | `Flow` 业务流程入口（启动参数、主菜单、联机开局） |
+| `core/settings/` | `Settings` 设置服务（读写 `user://settings.cfg`、启动时生效）、`GameSettings` 设置数据（默认值、范围、改键） |
+| `game/flow/` | `Flow` 业务流程入口（启动参数、标题界面、联机开局、测试入口进场景） |
+| `game/menu/` | 标题界面的动态背景 `TitleBackdrop`（校园实景 + 角色小动作，操场黄昏 / 天文社夜里两个镜头轮换，圆形收缩转场） |
 | `game/actors/` | 角色骨架规格 `CharacterRig`（学生 / 班主任 / 保安共用一套动画姿势）、`GuardOutfit` 保安造型 |
 | `game/actors/student/` | 学生角色：`StudentModel`（外观 + 动画状态树）、`StudentRig`（骨架换算、头发修正）、`StudentLook` 外观配置、手脚跟随 / 眨眼 / 转头的骨骼修改器 |
 | `game/ai/` | AI：`NpcNavigation`（导航网格 + 门的导航连接）、`Npc`（NPC 身体：外观、寻路、过门、同步）、`NpcPerception`（视觉 / 听觉）、`NpcDirector`（按 `data/map/npcs.json` 生成 NPC、调试显示）、`NpcState` 行为状态基类；`guard/` 保安的巡逻、查看 |
@@ -48,10 +50,12 @@ Godot 路径（macOS）: `/Applications/Godot.app/Contents/MacOS/Godot`（下文
 | `game/level/` | 关卡：`GameLevel`（总关卡根节点，生成玩家）、`LevelArea`（分区场景根节点）、`SpawnPoint` 出生点 |
 | `game/dev/` | 联机沙盒（原型 PT-01）的灯、学生动画展示 |
 | `ui/panels/common/` | 通用面板：Toast / Confirm / Loading |
-| `ui/panels/menu/` | 临时主菜单（建房 / 加入 / 开始） |
-| `ui/theme/` | 主题 |
+| `ui/panels/menu/` | 卡通风格菜单：标题界面 `title_menu`、开始游戏（建房 / 加入）`lobby_panel`、设置 `settings_panel`、测试入口 `dev_panel`（场景由 `tools/build_menu_ui.gd` 生成） |
+| `ui/widgets/` | 卡通菜单的调色板和控件：`Candy`（颜色、工厂函数）、`CandyIcon` 矢量小图标、`CandySwitch` 开关、`CandySlider` 滑条 |
+| `ui/theme/` | 主题：`main_theme.tres` 项目默认（深色，通用面板和 HUD 用）、`cartoon_theme.tres` 菜单用（工具生成，不要手改） |
 | `data/` | 配置数据；`asset_manifest.tres` 由工具生成，不要手改 |
-| `scenes/main.tscn` | 主场景（空壳；启动后由 `Flow` 打开主菜单） |
+| `scenes/main.tscn` | 主场景（空壳；启动后由 `Flow` 切到标题界面） |
+| `scenes/menu/` | 标题界面背景场景 `title_backdrop.tscn` |
 | `scenes/dev/` | 开发 / 评审用场景（`kit_classroom.tscn` 教室套件预览，由工具生成；`net_sandbox.tscn` 联机沙盒） |
 | `scenes/levels/` | 关卡场景；`campus.tscn` 是校园底图，由 `tools/build_campus.gd` 拼装，不要手改；`surroundings.tscn` 是围墙外的外景，由 `tools/build_surroundings.gd` 生成，不要手改，demo 关卡实例化它；`demo/demo_level.tscn` 是 demo 关卡（安全出口牌直接摆在它的 `ExitSigns` 节点下，手动编辑），玩法内容按分区放在 `demo/areas/<id>.tscn`，一人一个分区（分区与负责人见 `data/map/level_areas.json`，规则见 04 文档第六节） |
 | `assets/` | 美术资源（按地址组织，规范见 `docs/production/02_美术资源清单.md`）；当前是 Blender 脚本生成的教室样例套件，和参数化重建的校园地块 `env/campus/`（.gltf + 共用贴图 `textures/`） |
@@ -72,8 +76,14 @@ tools/dual.sh
 tools/net_smoke.sh
 # 新增 / 移动 / 删除资源后重新生成资源清单
 $G --headless --path . --script res://tools/build_manifest.gd
-# 生成主题、通用面板和临时主菜单（已存在的文件不覆盖，加 -- --force 覆盖）
+# 生成主题和通用面板（Toast / Confirm / Loading；已存在的文件不覆盖，加 -- --force 覆盖）
 $G --headless --path . --script res://tools/build_ui.gd
+# 生成卡通菜单主题和四个菜单面板（主题每次重写；面板已存在的不覆盖，加 -- --force 覆盖），之后重建清单
+$G --headless --path . --script res://tools/build_menu_ui.gd -- --force
+# 标题界面 / 菜单评审截图（动态背景 + 面板；shots 可选 title,lobby,settings,audio,controls,dev，bg 选背景镜头）
+$G --path . --resolution 1600x900 --script res://tools/preview_menu.gd -- --out=/绝对路径/目录 [--shots=title,settings] [--bg=astronomy]
+# 标题背景单独截图 / 录帧（--shot 镜头、--t 第几秒、--anim 连续录几秒，录帧时给 Godot 加 --fixed-fps 15）
+$G --path . --script res://tools/preview_title.gd -- --out=/绝对路径/out.png [--shot=astronomy] [--t=2,6]
 # 校验某个场景能否加载
 $G --headless --path . --script res://tools/check_scene.gd -- res://scenes/main.tscn
 # Blender 生成教室样例套件和室内家具（电脑桌、办公桌、上下铺、食堂餐桌）（全部重建；后面跟资源名只重建这几件），之后要 --import 和重建清单
@@ -168,6 +178,8 @@ Blender 建模约定（`tools/blender/kit_lib.py`）：
   - 不建碰撞，只在校门外沥青路外沿有挡墙（导航网格因此只动了沥青路四个角）；外景不进校园（`tests/game/test_surroundings.gd` 检查）。翻墙点 W1 以后要让人翻出去的话，需要给墙外人行道加碰撞和外沿挡墙。
   - 性能：只有第一排沿街楼投影；树、路灯、亮窗按 64 m 一格做 MultiMesh。**MultiMesh 的实例数据存在节点 meta `buffer` 里、加载时由 `Surroundings` 填进去**：`--headless` 下 MultiMesh 缓冲区存不住，用 buffer 填时也不会重算包围盒，所以生成工具同时写 `custom_aabb`。本机 1600×900 全景多 1.5~2.6 ms/帧（多约 1000 次绘制）。
   - 夜里：`Surroundings` 在 `CampusLighting.NIGHT_GROUP` 里，`set_night` 显示 `Night`（约 16% 的窗户亮、24 小时小店门面、路灯发光面、校园附近 34 盏路灯聚光灯不带阴影、高楼航空障碍灯慢闪）。
+- **标题界面与菜单**：不带联机参数启动时 `Flow.open_menu()` 先切到背景场景 `scenes/menu/title_backdrop`（`TitleBackdrop`，镜头表 `SHOTS`：机位、光照时段、钟点牌文字、角色走位和小动作；换镜头发 `shot_changed`），再打开 `TitleMenu`（NORMAL 层）。开始游戏 → `LobbyPanel`（建房 / 加入，到齐后房主按开始 `Net.start_scene(Flow.menu_level())`，默认 demo 关卡，`--level` 可改；关掉界面时离开房间，`Flow.entering_game` 时除外）；测试（只在调试版本显示）→ `DevPanel`：单人进入 `Flow.enter_solo(地址, {"no-npc": true, "clock": "22:00", ...})`（键就是启动参数名，写进 `DebugArgs.set_value`）、联机进入、预览场景 `Flow.enter_preview`（Esc 回标题）。菜单界面用 `cartoon_theme.tres`（字体素材库方正粗圆，D3 前要确认授权），运行时生成的行用 `Candy.button / label / chip / icon_button` 和主题类型变体（见 `ui/widgets/candy.gd` 开头）。
+- **设置**：`Settings`（autoload）启动时读 `user://settings.cfg` 并生效（工具 / 测试脚本不读，保持默认）；改设置 `var s := Settings.current.duplicate_settings(); s.set_value("audio/music", 0.5); Settings.commit(s)`（生效 + 存盘，发 `changed`）。生效范围：窗口模式 / 大小（headless 或命令行带 `--resolution` / `--position` 时不改，双开布局不受影响）、垂直同步、帧率上限、阴影图尺寸和软阴影质量、抗锯齿、渲染精度（根视口，<100% 用 FSR）、各总线音量（音效同时管 Voice）、改键（`InputBindings.apply_primary`：只换 `REBINDABLE` 动作的第一个键盘 / 鼠标键，手柄不动）。读设置：`Settings.mouse_sensitivity()`（乘在 `PlayerTuning.mouse_sensitivity` 上）/ `invert_y()` / `fov()`（本机玩家相机）/ `night_brightness()`（`GameLevel` 接到 `CampusLighting.set_night_brightness`）。新增设置项：`GameSettings.DEFAULTS` 加默认值、`RANGES` 或 `OPTIONS` 加范围、`ROWS` 加一行（设置界面自动出控件），再在 `Settings._apply_*` 里生效。按键提示的键帽文字用 `InputBindings.primary_text(动作)`。
 - **调试**：`DebugDraw.line / circle / sphere / sector / text_3d / screen`（F3 开关，`--debug-draw` 默认开）；`Console`（`` ` `` 键打开）内置 help / clock / scale / pause / resume / skip / draw / net（关卡里另有 time / phase / brightness），系统用 `Console.register(名字, 回调, 说明)` 加命令。
 - **调试参数**：`-- --debug`（DEBUG 日志）、`--quiet`、`--time-scale=40`、`--debug-draw`、`--host`、`--join[=地址]`、`--port=7777`、`--level=场景地址`、`--no-npc`（不生成 NPC）、`--clock=22:00`（开局跳到某个钟点）、`--phase=night`（手动固定光照时段）、`--exit-after=秒`、`--smoke`（联机冒烟）；业务参数用 `DebugArgs.get_*` 读取。
 

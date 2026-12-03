@@ -136,7 +136,14 @@ func _ready() -> void:
 		_camera.current = true
 		Controls.want_capture(true)
 		_build_hud()
+		# 视野、灵敏度、Y 轴反转按玩家设置（设置界面改完立即生效）
+		_on_settings_changed(Settings.current)
+		Settings.changed.connect(_on_settings_changed)
 	_apply_view()
+
+
+func _on_settings_changed(_s: GameSettings) -> void:
+	_camera.fov = Settings.fov()
 
 
 func is_local() -> bool:
@@ -274,9 +281,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion and Controls.should_capture():
 		var m := event as InputEventMouseMotion
-		_look(-m.relative.x * tuning.mouse_sensitivity, -m.relative.y * tuning.mouse_sensitivity)
+		var k := tuning.mouse_sensitivity * Settings.mouse_sensitivity()
+		_look(-m.relative.x * k, -m.relative.y * k * _pitch_sign())
 	elif event is InputEventMouseButton and event.pressed and not Controls.is_blocked():
 		Controls.want_capture(true)
+
+
+## 设置里勾了 Y 轴反转时上下视角反过来
+func _pitch_sign() -> float:
+	return -1.0 if Settings.invert_y() else 1.0
 
 
 func _look(yaw: float, pitch: float) -> void:
@@ -301,7 +314,7 @@ func _physics_process(delta: float) -> void:
 func _local_update(delta: float) -> void:
 	var pad := Controls.look_vector()
 	if pad != Vector2.ZERO:
-		_look(-pad.x * tuning.pad_look_speed * delta, -pad.y * tuning.pad_look_speed * delta)
+		_look(-pad.x * tuning.pad_look_speed * delta, -pad.y * tuning.pad_look_speed * delta * _pitch_sign())
 	if Controls.just_pressed(&"toggle_view"):
 		set_third_person(not third_person)
 

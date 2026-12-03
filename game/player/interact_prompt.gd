@@ -10,7 +10,7 @@ extends Control
 
 const ACCENT := Color(1.0, 0.86, 0.3)
 const MUTED := Color(0.78, 0.8, 0.84)
-const KEY := "E"
+const ACTION := &"interact"  # 键帽显示这个动作当前的主按键（可在设置里改）
 const CORNER_MARGIN := 32.0
 
 var _text := ""
@@ -43,7 +43,7 @@ func _init() -> void:
 	_keycap.add_theme_stylebox_override(&"panel", cap)
 	_keycap.custom_minimum_size = Vector2(32, 32)
 	var key := Label.new()
-	key.text = KEY
+	key.text = InputBindings.primary_text(ACTION)
 	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	key.add_theme_font_size_override(&"font_size", 19)

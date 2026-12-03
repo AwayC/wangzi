@@ -1,0 +1,372 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/cartoon_theme.tres" id="1_q7psf"]
+[ext_resource type="Script" path="res://ui/panels/menu/title_menu.gd" id="2_t57jw"]
+[ext_resource type="Script" path="res://core/ui/ui_transition.gd" id="3_eugrx"]
+[ext_resource type="Script" path="res://ui/widgets/candy_icon.gd" id="4_24670"]
+
+[sub_resource type="Gradient" id="Gradient_t5836"]
+colors = PackedColorArray(0.105882354, 0.08627451, 0.2509804, 0.42, 0.105882354, 0.08627451, 0.2509804, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ejjk0"]
+gradient = SubResource("Gradient_t5836")
+width = 256
+height = 4
+
+[node name="TitleMenu" type="Control" unique_id=676525644]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_q7psf")
+script = ExtResource("2_t57jw")
+
+[node name="UITransition" type="Node" parent="." unique_id=94861152]
+script = ExtResource("3_eugrx")
+kind = 1
+show_time = 0.22
+
+[node name="Shade" type="TextureRect" parent="." unique_id=1844886344]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_right = 1100.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_ejjk0")
+
+[node name="Logo" type="Control" parent="." unique_id=509452247]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 96.0
+offset_top = 54.0
+offset_right = 1076.0
+offset_bottom = 474.0
+pivot_offset = Vector2(290, 250)
+mouse_filter = 2
+
+[node name="Badge" type="PanelContainer" parent="Logo" unique_id=692778048]
+layout_mode = 0
+rotation = -0.034906585
+mouse_filter = 2
+theme_type_variation = &"ChipMint"
+
+[node name="Text" type="Label" parent="Logo/Badge" unique_id=2070901191]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 27
+text = "双人合作闯关"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleText" type="Label" parent="Logo" unique_id=1041675549]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 52.0
+offset_right = -6.0
+offset_bottom = 52.0
+theme_type_variation = &"Title"
+text = "王子历险记"
+vertical_alignment = 1
+
+[node name="Subtitle" type="PanelContainer" parent="Logo" unique_id=1941515541]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 292.0
+offset_right = 300.0
+offset_bottom = 292.0
+rotation = 0.05235988
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Text" type="Label" parent="Logo/Subtitle" unique_id=128741701]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 42
+text = "Demo · 天文社一夜"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Clock" type="PanelContainer" parent="." unique_id=385702949]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 54.0
+offset_right = -60.0
+grow_horizontal = 0
+rotation = 0.034906585
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Row" type="HBoxContainer" parent="Clock" unique_id=405997193]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="Control" parent="Clock/Row" unique_id=1136831448]
+custom_minimum_size = Vector2(69, 69)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_24670")
+kind = &"clock"
+fill = Color(1, 0.8117647, 0.24705882, 1)
+
+[node name="Col" type="VBoxContainer" parent="Clock/Row" unique_id=1101779359]
+layout_mode = 2
+theme_override_constants/separation = -6
+
+[node name="ClockTime" type="Label" parent="Clock/Row/Col" unique_id=1481610277]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 51
+text = "17:05"
+vertical_alignment = 1
+
+[node name="ClockCaption" type="Label" parent="Clock/Row/Col" unique_id=419661979]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 21
+text = "放学了"
+vertical_alignment = 1
+
+[node name="Nav" type="Control" parent="." unique_id=219132313]
+anchors_preset = 0
+offset_left = 96.0
+offset_top = 507.0
+offset_right = 656.0
+offset_bottom = 1027.0
+
+[node name="StartBtn" type="Button" parent="Nav" unique_id=1505966829]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(558, 132)
+layout_mode = 0
+offset_right = 558.0
+offset_bottom = 132.0
+theme_type_variation = &"CandyYellow"
+
+[node name="Row" type="HBoxContainer" parent="Nav/StartBtn" unique_id=1768672106]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_right = -24.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="Icon" type="Control" parent="Nav/StartBtn/Row" unique_id=192359757]
+custom_minimum_size = Vector2(69.3, 69.3)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_24670")
+
+[node name="Text" type="Label" parent="Nav/StartBtn/Row" unique_id=1236950998]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 63
+text = "开始游戏"
+vertical_alignment = 1
+
+[node name="DevBtn" type="Button" parent="Nav" unique_id=349304935]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(558, 96)
+layout_mode = 0
+offset_top = 156.0
+offset_right = 558.0
+offset_bottom = 252.0
+theme_type_variation = &"CandyMint"
+
+[node name="Row" type="HBoxContainer" parent="Nav/DevBtn" unique_id=1918433262]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_right = -24.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="Icon" type="Control" parent="Nav/DevBtn/Row" unique_id=220470066]
+custom_minimum_size = Vector2(49.5, 49.5)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_24670")
+kind = &"flask"
+
+[node name="Text" type="Label" parent="Nav/DevBtn/Row" unique_id=226559814]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 45
+text = "测试"
+vertical_alignment = 1
+
+[node name="@Control@2" type="Control" parent="Nav/DevBtn/Row" unique_id=608270564]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Tag" type="PanelContainer" parent="Nav/DevBtn/Row" unique_id=1755814342]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Text" type="Label" parent="Nav/DevBtn/Row/Tag" unique_id=6142914]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 22
+text = "开发用"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsBtn" type="Button" parent="Nav" unique_id=1555472027]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(558, 96)
+layout_mode = 0
+offset_top = 276.0
+offset_right = 558.0
+offset_bottom = 372.0
+theme_type_variation = &"CandySky"
+
+[node name="Row" type="HBoxContainer" parent="Nav/SettingsBtn" unique_id=745877254]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_right = -24.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="Icon" type="Control" parent="Nav/SettingsBtn/Row" unique_id=1997955559]
+custom_minimum_size = Vector2(49.5, 49.5)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_24670")
+kind = &"gear"
+
+[node name="Text" type="Label" parent="Nav/SettingsBtn/Row" unique_id=42657085]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 45
+text = "设置"
+vertical_alignment = 1
+
+[node name="QuitBtn" type="Button" parent="Nav" unique_id=569370136]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(558, 96)
+layout_mode = 0
+offset_top = 396.0
+offset_right = 558.0
+offset_bottom = 492.0
+theme_type_variation = &"CandyCoral"
+
+[node name="Row" type="HBoxContainer" parent="Nav/QuitBtn" unique_id=1098156523]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_right = -24.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="Icon" type="Control" parent="Nav/QuitBtn/Row" unique_id=2099520536]
+custom_minimum_size = Vector2(49.5, 49.5)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_24670")
+kind = &"exit"
+
+[node name="Text" type="Label" parent="Nav/QuitBtn/Row" unique_id=693975338]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 45
+text = "退出"
+vertical_alignment = 1
+
+[node name="Version" type="PanelContainer" parent="." unique_id=1436155709]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -78.0
+offset_bottom = -33.0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"InkChip"
+
+[node name="VersionText" type="Label" parent="Version" unique_id=786486294]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Cream"
+theme_override_font_sizes/font_size = 21
+text = "v0.1 · demo 内部测试版"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hints" type="PanelContainer" parent="." unique_id=1760011422]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -84.0
+offset_right = -54.0
+offset_bottom = -33.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"InkChip"
+
+[node name="Row" type="HBoxContainer" parent="Hints" unique_id=548639684]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="KeyEnter" type="PanelContainer" parent="Hints/Row" unique_id=1561229934]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Text" type="Label" parent="Hints/Row/KeyEnter" unique_id=318146147]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 20
+text = "Enter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="@Label@3" type="Label" parent="Hints/Row" unique_id=1120560087]
+layout_mode = 2
+theme_type_variation = &"Cream"
+theme_override_font_sizes/font_size = 22
+text = "确认"
+vertical_alignment = 1
+
+[node name="KeyEsc" type="PanelContainer" parent="Hints/Row" unique_id=1960187936]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Text" type="Label" parent="Hints/Row/KeyEsc" unique_id=1396825850]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 20
+text = "Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="@Label@4" type="Label" parent="Hints/Row" unique_id=1177604134]
+layout_mode = 2
+theme_type_variation = &"Cream"
+theme_override_font_sizes/font_size = 22
+text = "返回"
+vertical_alignment = 1

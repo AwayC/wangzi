@@ -1,0 +1,584 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/cartoon_theme.tres" id="1_2sm0w"]
+[ext_resource type="Script" path="res://ui/panels/menu/lobby_panel.gd" id="2_ndec8"]
+[ext_resource type="Script" path="res://core/ui/ui_transition.gd" id="3_gx0yg"]
+[ext_resource type="Script" path="res://ui/widgets/candy_icon.gd" id="4_tmlqi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2xrtq"]
+bg_color = Color(1, 0.8117647, 0.24705882, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.105882354, 0.08627451, 0.2509804, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_govgs"]
+bg_color = Color(1, 0.5568628, 0.5019608, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.105882354, 0.08627451, 0.2509804, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 10
+
+[node name="LobbyPanel" type="Control" unique_id=1475008930]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_2sm0w")
+script = ExtResource("2_ndec8")
+
+[node name="UITransition" type="Node" parent="." unique_id=544486245]
+script = ExtResource("3_gx0yg")
+kind = 1
+show_time = 0.22
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1467236376]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.14901961, 0.16862746, 0.4, 0.86)
+
+[node name="Stars" type="Control" parent="." unique_id=1209506357]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Star0" type="Control" parent="Stars" unique_id=1118845484]
+modulate = Color(1, 1, 1, 0.7682297)
+anchors_preset = 0
+offset_left = 1493.3324
+offset_top = 137.05237
+offset_right = 1517.0995
+offset_bottom = 160.81949
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"star"
+
+[node name="Star1" type="Control" parent="Stars" unique_id=1903986769]
+modulate = Color(1, 1, 1, 0.57858765)
+anchors_preset = 0
+offset_left = 1557.502
+offset_top = 26.244408
+offset_right = 1587.9077
+offset_bottom = 56.65016
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"star"
+
+[node name="Star2" type="Control" parent="Stars" unique_id=1930941046]
+modulate = Color(1, 1, 1, 0.6473318)
+anchors_preset = 0
+offset_left = 1064.2783
+offset_top = 25.299366
+offset_right = 1095.8107
+offset_bottom = 56.831665
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"star"
+
+[node name="Star3" type="Control" parent="Stars" unique_id=2024284160]
+modulate = Color(1, 1, 1, 0.8326109)
+anchors_preset = 0
+offset_left = 1324.5586
+offset_top = 88.50997
+offset_right = 1348.4409
+offset_bottom = 112.39235
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"star"
+
+[node name="Star4" type="Control" parent="Stars" unique_id=427163984]
+modulate = Color(1, 1, 1, 0.71689725)
+anchors_preset = 0
+offset_left = 1824.4082
+offset_top = 100.26073
+offset_right = 1849.4834
+offset_bottom = 125.33597
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"star"
+
+[node name="Star5" type="Control" parent="Stars" unique_id=2024424534]
+modulate = Color(1, 1, 1, 0.62976605)
+anchors_preset = 0
+offset_left = 1065.1406
+offset_top = 107.93943
+offset_right = 1088.3424
+offset_bottom = 131.14127
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"star"
+
+[node name="Star6" type="Control" parent="Stars" unique_id=397901157]
+modulate = Color(1, 1, 1, 0.74613994)
+anchors_preset = 0
+offset_left = 1632.221
+offset_top = 23.24849
+offset_right = 1665.2626
+offset_bottom = 56.290085
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"star"
+
+[node name="Star7" type="Control" parent="Stars" unique_id=1872084007]
+modulate = Color(1, 1, 1, 0.7354656)
+anchors_preset = 0
+offset_left = 694.64636
+offset_top = 62.073692
+offset_right = 727.2485
+offset_bottom = 94.67583
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"star"
+
+[node name="Star8" type="Control" parent="Stars" unique_id=274910097]
+modulate = Color(1, 1, 1, 0.63877934)
+anchors_preset = 0
+offset_left = 581.0845
+offset_top = 82.037155
+offset_right = 598.6419
+offset_bottom = 99.59459
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"star"
+
+[node name="Top" type="HBoxContainer" parent="." unique_id=1244924367]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 72.0
+offset_top = 48.0
+offset_right = -72.0
+offset_bottom = 150.0
+theme_override_constants/separation = 36
+
+[node name="BackBtn" type="Button" parent="Top" unique_id=275358112]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(186, 90)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CandySky"
+
+[node name="Row" type="HBoxContainer" parent="Top/BackBtn" unique_id=1075464324]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icon" type="Control" parent="Top/BackBtn/Row" unique_id=1863769737]
+custom_minimum_size = Vector2(39.6, 39.6)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"back"
+
+[node name="Text" type="Label" parent="Top/BackBtn/Row" unique_id=1209766197]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 36
+text = "返回"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Top" unique_id=824958143]
+layout_mode = 2
+theme_type_variation = &"PageTitle"
+text = "开始游戏"
+vertical_alignment = 1
+
+[node name="@Control@5" type="Control" parent="Top" unique_id=153536401]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Steps" type="PanelContainer" parent="Top" unique_id=523201139]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Chip"
+
+[node name="Row" type="HBoxContainer" parent="Top/Steps" unique_id=2043593563]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Num1" type="Label" parent="Top/Steps/Row" unique_id=2096237595]
+custom_minimum_size = Vector2(39, 39)
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_2xrtq")
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="@Label@6" type="Label" parent="Top/Steps/Row" unique_id=839585176]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 25
+text = "一人建房"
+vertical_alignment = 1
+
+[node name="Num2" type="Label" parent="Top/Steps/Row" unique_id=1234594189]
+custom_minimum_size = Vector2(39, 39)
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_govgs")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="@Label@7" type="Label" parent="Top/Steps/Row" unique_id=1043910698]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 25
+text = "另一人加入"
+vertical_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="." unique_id=958227154]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 120.0
+offset_top = 210.0
+offset_right = -120.0
+theme_override_constants/separation = 90
+
+[node name="HostCard" type="PanelContainer" parent="Cards" unique_id=1717589749]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardFlat"
+
+[node name="Col" type="VBoxContainer" parent="Cards/HostCard" unique_id=345541789]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Head" type="PanelContainer" parent="Cards/HostCard/Col" unique_id=1595735944]
+layout_mode = 2
+theme_type_variation = &"HeadYellow"
+
+[node name="Row" type="HBoxContainer" parent="Cards/HostCard/Col/Head" unique_id=1819143549]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Avatar" type="Control" parent="Cards/HostCard/Col/Head/Row" unique_id=1538590039]
+custom_minimum_size = Vector2(102, 102)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"prince"
+
+[node name="Text" type="VBoxContainer" parent="Cards/HostCard/Col/Head/Row" unique_id=1074670311]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="@Label@8" type="Label" parent="Cards/HostCard/Col/Head/Row/Text" unique_id=1802555218]
+layout_mode = 2
+theme_type_variation = &"Head"
+text = "建房"
+vertical_alignment = 1
+
+[node name="@Label@9" type="Label" parent="Cards/HostCard/Col/Head/Row/Text" unique_id=2033604259]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 24
+text = "你是 王子 · 玩家 1"
+vertical_alignment = 1
+
+[node name="Body" type="MarginContainer" parent="Cards/HostCard/Col" unique_id=799376907]
+layout_mode = 2
+theme_override_constants/margin_left = 42
+theme_override_constants/margin_top = 33
+theme_override_constants/margin_right = 42
+theme_override_constants/margin_bottom = 42
+
+[node name="Col" type="VBoxContainer" parent="Cards/HostCard/Col/Body" unique_id=1880847353]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Desc" type="Label" parent="Cards/HostCard/Col/Body/Col" unique_id=265634554]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_type_variation = &"Body"
+text = "在本机开一个房间，把地址告诉伙伴。局域网里两台电脑都能连。"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Well" type="PanelContainer" parent="Cards/HostCard/Col/Body/Col" unique_id=1999438013]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"Well"
+
+[node name="Row" type="HBoxContainer" parent="Cards/HostCard/Col/Body/Col/Well" unique_id=51995234]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="@Label@10" type="Label" parent="Cards/HostCard/Col/Body/Col/Well/Row" unique_id=1220547988]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "房间地址"
+vertical_alignment = 1
+
+[node name="HostAddress" type="Label" parent="Cards/HostCard/Col/Body/Col/Well/Row" unique_id=1899187867]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 39
+text = "本机 · 端口 7777"
+vertical_alignment = 1
+clip_text = true
+
+[node name="CopyBtn" type="Button" parent="Cards/HostCard/Col/Body/Col/Well/Row" unique_id=996856640]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Chipbtn"
+text = "复制"
+
+[node name="HostBtn" type="Button" parent="Cards/HostCard/Col/Body/Col" unique_id=168320200]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 105)
+layout_mode = 2
+theme_type_variation = &"CandyYellow"
+theme_override_font_sizes/font_size = 48
+text = "建房"
+
+[node name="JoinCard" type="PanelContainer" parent="Cards" unique_id=1720118595]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardFlat"
+
+[node name="Col" type="VBoxContainer" parent="Cards/JoinCard" unique_id=1807711158]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Head" type="PanelContainer" parent="Cards/JoinCard/Col" unique_id=1434531810]
+layout_mode = 2
+theme_type_variation = &"HeadCoral"
+
+[node name="Row" type="HBoxContainer" parent="Cards/JoinCard/Col/Head" unique_id=544892668]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Avatar" type="Control" parent="Cards/JoinCard/Col/Head/Row" unique_id=802049691]
+custom_minimum_size = Vector2(102, 102)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+kind = &"kid"
+
+[node name="Text" type="VBoxContainer" parent="Cards/JoinCard/Col/Head/Row" unique_id=883584914]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="@Label@11" type="Label" parent="Cards/JoinCard/Col/Head/Row/Text" unique_id=1480016315]
+layout_mode = 2
+theme_type_variation = &"Head"
+text = "加入"
+vertical_alignment = 1
+
+[node name="@Label@12" type="Label" parent="Cards/JoinCard/Col/Head/Row/Text" unique_id=1308210279]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 24
+text = "你是 小赤佬 · 玩家 2"
+vertical_alignment = 1
+
+[node name="Body" type="MarginContainer" parent="Cards/JoinCard/Col" unique_id=513069373]
+layout_mode = 2
+theme_override_constants/margin_left = 42
+theme_override_constants/margin_top = 33
+theme_override_constants/margin_right = 42
+theme_override_constants/margin_bottom = 42
+
+[node name="Col" type="VBoxContainer" parent="Cards/JoinCard/Col/Body" unique_id=1020552103]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Desc" type="Label" parent="Cards/JoinCard/Col/Body/Col" unique_id=202637281]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_type_variation = &"Body"
+text = "填上房主给你的地址。本机双开就用 127.0.0.1。"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Well" type="PanelContainer" parent="Cards/JoinCard/Col/Body/Col" unique_id=1782912316]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"Well"
+
+[node name="Row" type="HBoxContainer" parent="Cards/JoinCard/Col/Body/Col/Well" unique_id=365229853]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="@Label@13" type="Label" parent="Cards/JoinCard/Col/Body/Col/Well/Row" unique_id=1543895254]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "房主地址"
+vertical_alignment = 1
+
+[node name="Address" type="LineEdit" parent="Cards/JoinCard/Col/Body/Col/Well/Row" unique_id=229934754]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "127.0.0.1"
+placeholder_text = "例如 192.168.1.8"
+
+[node name="JoinBtn" type="Button" parent="Cards/JoinCard/Col/Body/Col" unique_id=557388613]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 105)
+layout_mode = 2
+theme_type_variation = &"CandyCoral"
+theme_override_font_sizes/font_size = 48
+text = "加入"
+
+[node name="Bar" type="PanelContainer" parent="." unique_id=899976814]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = -228.0
+offset_right = -120.0
+offset_bottom = -60.0
+theme_type_variation = &"InkBar"
+
+[node name="Row" type="HBoxContainer" parent="Bar" unique_id=1394906159]
+layout_mode = 2
+theme_override_constants/separation = 27
+
+[node name="Seat1" type="PanelContainer" parent="Bar/Row" unique_id=1425922962]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Chip"
+
+[node name="Row" type="HBoxContainer" parent="Bar/Row/Seat1" unique_id=50583830]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Seat1Name" type="Label" parent="Bar/Row/Seat1/Row" unique_id=474737698]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 36
+text = "王子"
+vertical_alignment = 1
+
+[node name="Seat1State" type="PanelContainer" parent="Bar/Row/Seat1/Row" unique_id=1686405916]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Text" type="Label" parent="Bar/Row/Seat1/Row/Seat1State" unique_id=820417850]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 21
+text = "空位"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Seat2" type="PanelContainer" parent="Bar/Row" unique_id=830260512]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Chip"
+
+[node name="Row" type="HBoxContainer" parent="Bar/Row/Seat2" unique_id=1186658467]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Seat2Name" type="Label" parent="Bar/Row/Seat2/Row" unique_id=205825276]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 36
+text = "小赤佬"
+vertical_alignment = 1
+
+[node name="Seat2State" type="PanelContainer" parent="Bar/Row/Seat2/Row" unique_id=117766638]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Text" type="Label" parent="Bar/Row/Seat2/Row/Seat2State" unique_id=349493823]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 21
+text = "空位"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="Bar/Row" unique_id=570153498]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Cream"
+theme_override_font_sizes/font_size = 25
+text = "两人联机：一台建房（王子），另一台填地址加入（小赤佬）"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LeaveBtn" type="Button" parent="Bar/Row" unique_id=1450946663]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CandyWhite"
+theme_override_font_sizes/font_size = 25
+text = "离开房间"
+
+[node name="StartBtn" type="Button" parent="Bar/Row" unique_id=1879832487]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 114)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CandyYellow"
+
+[node name="Row" type="HBoxContainer" parent="Bar/Row/StartBtn" unique_id=438651616]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icon" type="Control" parent="Bar/Row/StartBtn/Row" unique_id=183229869]
+custom_minimum_size = Vector2(59.4, 59.4)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_tmlqi")
+
+[node name="Text" type="Label" parent="Bar/Row/StartBtn/Row" unique_id=737721683]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 54
+text = "开始"
+vertical_alignment = 1

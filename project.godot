@@ -30,6 +30,7 @@ SceneFlow="*res://core/flow/scene_flow.gd"
 Net="*res://core/net/net.gd"
 Console="*res://core/debug/console.gd"
 Flow="*res://game/flow/flow.gd"
+Settings="*res://core/settings/settings.gd"
 
 [display]
 

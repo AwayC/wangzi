@@ -54,6 +54,8 @@ func _ready() -> void:
 	lighting = CampusLighting.new()
 	add_child(lighting)
 	lighting.build(self)
+	lighting.set_night_brightness(Settings.night_brightness())  # 设置界面的"夜间亮度"
+	Settings.changed.connect(_on_settings_changed)
 	# AI：导航网格 + 门的导航连接，再生成 NPC（两端一样，状态机只在房主端跑）
 	navigation = NpcNavigation.new()
 	add_child(navigation)
@@ -175,6 +177,11 @@ func _smoke_doors() -> void:
 
 ## 时间轴事件：光照、卷帘门两端各自做（导航只有房主在用，客户端做了也无妨），提示两端都弹；
 ## 跳钟点补触发的事件（late > 0）光照按剩下的过渡时间切，过时太久的提示不弹
+func _on_settings_changed(_s: GameSettings) -> void:
+	if lighting != null:
+		lighting.set_night_brightness(Settings.night_brightness())
+
+
 func _on_timeline_event(e: TimelineEvent, late: float) -> void:
 	if e.phase != &"" and lighting != null:
 		var fade_end := timeline.def.minute_of(e.time) + e.fade_minutes

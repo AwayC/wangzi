@@ -1,12 +1,12 @@
 extends SceneTree
-## 一次性引导：生成主题 ui/theme/main_theme.tres、通用面板场景（Toast / Confirm / Loading）和临时主菜单。
+## 一次性引导：生成主题 ui/theme/main_theme.tres 和通用面板场景（Toast / Confirm / Loading）。
+## 标题界面和菜单（卡通风格）由 tools/build_menu_ui.gd 生成。
 ## 生成后在编辑器里直接改这些场景；已存在的文件默认不覆盖，加 -- --force 才覆盖。
 ##   Godot --headless --path . --script res://tools/build_ui.gd [-- --force]
 ## 注意：面板脚本引用了 autoload（UI 等），所以构建放在 call_deferred 里，等 autoload 就绪后再加载脚本。
 
 const THEME_PATH := "res://ui/theme/main_theme.tres"
 const PANEL_DIR := "res://ui/panels/common/"
-const MENU_DIR := "res://ui/panels/menu/"
 ## 中文字体：先用系统字体（各平台自带的中文黑体），以后可以换成项目内置的思源黑体
 const CJK_FONTS := ["PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
 	"Source Han Sans SC", "WenQuanYi Micro Hei"]
@@ -24,12 +24,10 @@ func _init() -> void:
 func _build() -> void:
 	DirAccess.make_dir_recursive_absolute("res://ui/theme")
 	DirAccess.make_dir_recursive_absolute(PANEL_DIR)
-	DirAccess.make_dir_recursive_absolute(MENU_DIR)
 	_save(_theme(), THEME_PATH)
 	_save_scene(_toast(), PANEL_DIR + "toast_panel.tscn")
 	_save_scene(_confirm(), PANEL_DIR + "confirm_popup.tscn")
 	_save_scene(_loading(), PANEL_DIR + "loading_panel.tscn")
-	_save_scene(_main_menu(), MENU_DIR + "main_menu.tscn")
 	print("build_ui: 写入 %d 个，跳过已存在 %d 个%s" % [written, skipped, "" if force else "（加 -- --force 覆盖）"])
 	quit()
 
@@ -205,55 +203,3 @@ func _loading() -> Control:
 	vbox.add_child(tip)
 	return root
 
-
-func _main_menu() -> Control:
-	var root := _panel_root(MENU_DIR + "main_menu.gd", "MainMenu")
-	_transition(root, UITransition.Kind.FADE)
-	var bg := ColorRect.new()
-	bg.name = "Background"
-	bg.color = Color(0.08, 0.09, 0.13)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.add_child(bg)
-	var center := CenterContainer.new()
-	center.name = "Center"
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.add_child(center)
-	var panel := PanelContainer.new()
-	panel.name = "Panel"
-	panel.custom_minimum_size = Vector2(720, 0)
-	center.add_child(panel)
-	var vbox := VBoxContainer.new()
-	vbox.name = "VBox"
-	vbox.add_theme_constant_override("separation", 18)
-	panel.add_child(vbox)
-	var title := Label.new()
-	title.name = "Title"
-	title.text = "王子历险记 · demo"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 40)
-	vbox.add_child(title)
-	var status: Label = _unique(Label.new(), "Status")
-	status.text = "状态"
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	status.custom_minimum_size = Vector2(660, 64)
-	vbox.add_child(status)
-	var row := HBoxContainer.new()
-	row.name = "JoinRow"
-	row.add_theme_constant_override("separation", 12)
-	vbox.add_child(row)
-	var addr: LineEdit = _unique(LineEdit.new(), "Address")
-	addr.text = "127.0.0.1"
-	addr.placeholder_text = "房主地址"
-	addr.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(addr)
-	var join: Button = _unique(Button.new(), "JoinBtn")
-	join.text = "加入"
-	join.custom_minimum_size = Vector2(160, 52)
-	row.add_child(join)
-	for pair in [["HostBtn", "建房（本机 / 局域网）"], ["StartBtn", "开始"], ["LeaveBtn", "离开房间"], ["QuitBtn", "退出"]]:
-		var b: Button = _unique(Button.new(), pair[0])
-		b.text = pair[1]
-		b.custom_minimum_size = Vector2(0, 52)
-		vbox.add_child(b)
-	return root

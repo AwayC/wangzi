@@ -1,0 +1,321 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/cartoon_theme.tres" id="1_7kpl8"]
+[ext_resource type="Script" path="res://ui/panels/menu/dev_panel.gd" id="2_rr751"]
+[ext_resource type="Script" path="res://core/ui/ui_transition.gd" id="3_cktla"]
+[ext_resource type="Script" path="res://ui/widgets/candy_icon.gd" id="4_pi77k"]
+[ext_resource type="Script" path="res://ui/widgets/candy_switch.gd" id="5_5tmr0"]
+
+[node name="DevPanel" type="Control" unique_id=1172038655]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_7kpl8")
+script = ExtResource("2_rr751")
+
+[node name="UITransition" type="Node" parent="." unique_id=121592439]
+script = ExtResource("3_cktla")
+kind = 1
+show_time = 0.22
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1837980707]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.14901961, 0.16862746, 0.4, 0.86)
+
+[node name="Stars" type="Control" parent="." unique_id=10084291]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Star0" type="Control" parent="Stars" unique_id=976965894]
+modulate = Color(1, 1, 1, 0.7682297)
+anchors_preset = 0
+offset_left = 1493.3324
+offset_top = 137.05237
+offset_right = 1517.0995
+offset_bottom = 160.81949
+mouse_filter = 2
+script = ExtResource("4_pi77k")
+kind = &"star"
+
+[node name="Star1" type="Control" parent="Stars" unique_id=1070796391]
+modulate = Color(1, 1, 1, 0.57858765)
+anchors_preset = 0
+offset_left = 1557.502
+offset_top = 26.244408
+offset_right = 1587.9077
+offset_bottom = 56.65016
+mouse_filter = 2
+script = ExtResource("4_pi77k")
+kind = &"star"
+
+[node name="Star2" type="Control" parent="Stars" unique_id=143227921]
+modulate = Color(1, 1, 1, 0.6473318)
+anchors_preset = 0
+offset_left = 1064.2783
+offset_top = 25.299366
+offset_right = 1095.8107
+offset_bottom = 56.831665
+mouse_filter = 2
+script = ExtResource("4_pi77k")
+kind = &"star"
+
+[node name="Star3" type="Control" parent="Stars" unique_id=2101115815]
+modulate = Color(1, 1, 1, 0.8326109)
+anchors_preset = 0
+offset_left = 1324.5586
+offset_top = 88.50997
+offset_right = 1348.4409
+offset_bottom = 112.39235
+mouse_filter = 2
+script = ExtResource("4_pi77k")
+kind = &"star"
+
+[node name="Star4" type="Control" parent="Stars" unique_id=1177576569]
+modulate = Color(1, 1, 1, 0.71689725)
+anchors_preset = 0
+offset_left = 1824.4082
+offset_top = 100.26073
+offset_right = 1849.4834
+offset_bottom = 125.33597
+mouse_filter = 2
+script = ExtResource("4_pi77k")
+kind = &"star"
+
+[node name="Star5" type="Control" parent="Stars" unique_id=1998643249]
+modulate = Color(1, 1, 1, 0.62976605)
+anchors_preset = 0
+offset_left = 1065.1406
+offset_top = 107.93943
+offset_right = 1088.3424
+offset_bottom = 131.14127
+mouse_filter = 2
+script = ExtResource("4_pi77k")
+kind = &"star"
+
+[node name="Star6" type="Control" parent="Stars" unique_id=1241303372]
+modulate = Color(1, 1, 1, 0.74613994)
+anchors_preset = 0
+offset_left = 1632.221
+offset_top = 23.24849
+offset_right = 1665.2626
+offset_bottom = 56.290085
+mouse_filter = 2
+script = ExtResource("4_pi77k")
+kind = &"star"
+
+[node name="Star7" type="Control" parent="Stars" unique_id=423230093]
+modulate = Color(1, 1, 1, 0.7354656)
+anchors_preset = 0
+offset_left = 694.64636
+offset_top = 62.073692
+offset_right = 727.2485
+offset_bottom = 94.67583
+mouse_filter = 2
+script = ExtResource("4_pi77k")
+kind = &"star"
+
+[node name="Star8" type="Control" parent="Stars" unique_id=1539935848]
+modulate = Color(1, 1, 1, 0.63877934)
+anchors_preset = 0
+offset_left = 581.0845
+offset_top = 82.037155
+offset_right = 598.6419
+offset_bottom = 99.59459
+mouse_filter = 2
+script = ExtResource("4_pi77k")
+kind = &"star"
+
+[node name="Top" type="HBoxContainer" parent="." unique_id=2081755667]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 72.0
+offset_top = 48.0
+offset_right = -72.0
+offset_bottom = 150.0
+theme_override_constants/separation = 36
+
+[node name="BackBtn" type="Button" parent="Top" unique_id=717584164]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(186, 90)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CandySky"
+
+[node name="Row" type="HBoxContainer" parent="Top/BackBtn" unique_id=1434771797]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icon" type="Control" parent="Top/BackBtn/Row" unique_id=217353722]
+custom_minimum_size = Vector2(39.6, 39.6)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_pi77k")
+kind = &"back"
+
+[node name="Text" type="Label" parent="Top/BackBtn/Row" unique_id=1625847543]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 36
+text = "返回"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Top" unique_id=8881437]
+layout_mode = 2
+theme_type_variation = &"PageTitle"
+theme_override_colors/font_color = Color(0.37254903, 0.827451, 0.65882355, 1)
+text = "测试"
+vertical_alignment = 1
+
+[node name="Tag" type="PanelContainer" parent="Top" unique_id=1255711207]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Text" type="Label" parent="Top/Tag" unique_id=120878604]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 24
+text = "开发用入口 · 正式版隐藏"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Entries" type="GridContainer" parent="." unique_id=131271303]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 90.0
+offset_top = 216.0
+offset_right = 1230.0
+offset_bottom = 976.0
+theme_override_constants/h_separation = 36
+theme_override_constants/v_separation = 48
+columns = 2
+
+[node name="Options" type="PanelContainer" parent="." unique_id=1706295224]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -636.0
+offset_top = 204.0
+offset_right = -90.0
+offset_bottom = 999.0
+grow_horizontal = 0
+theme_type_variation = &"Card"
+
+[node name="Col" type="VBoxContainer" parent="Options" unique_id=1063925792]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Head" type="HBoxContainer" parent="Options/Col" unique_id=1916845538]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="@Label@15" type="Label" parent="Options/Col/Head" unique_id=1795487538]
+layout_mode = 2
+theme_type_variation = &"Head"
+theme_override_font_sizes/font_size = 45
+text = "开局选项"
+vertical_alignment = 1
+
+[node name="@Label@16" type="Label" parent="Options/Col/Head" unique_id=218795569]
+layout_mode = 2
+theme_type_variation = &"Muted"
+theme_override_font_sizes/font_size = 21
+text = "只对单人进入生效"
+vertical_alignment = 1
+
+[node name="NoNpcRow" type="HBoxContainer" parent="Options/Col" unique_id=1277710049]
+layout_mode = 2
+
+[node name="@Label@17" type="Label" parent="Options/Col/NoNpcRow" unique_id=1959584627]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 27
+text = "不生成 NPC"
+vertical_alignment = 1
+
+[node name="NoNpc" type="Button" parent="Options/Col/NoNpcRow" unique_id=315952231]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(138, 76)
+layout_mode = 2
+size_flags_vertical = 4
+toggle_mode = true
+flat = true
+script = ExtResource("5_5tmr0")
+
+[node name="DebugDrawRow" type="HBoxContainer" parent="Options/Col" unique_id=1381480614]
+layout_mode = 2
+
+[node name="@Label@18" type="Label" parent="Options/Col/DebugDrawRow" unique_id=1222955865]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 27
+text = "调试绘制（F3）"
+vertical_alignment = 1
+
+[node name="DebugDraw" type="Button" parent="Options/Col/DebugDrawRow" unique_id=615477910]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(138, 76)
+layout_mode = 2
+size_flags_vertical = 4
+toggle_mode = true
+flat = true
+script = ExtResource("5_5tmr0")
+
+[node name="@Label@19" type="Label" parent="Options/Col" unique_id=1332795052]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 27
+text = "开局钟点"
+vertical_alignment = 1
+
+[node name="Clocks" type="HFlowContainer" parent="Options/Col" unique_id=1045959840]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="@Label@20" type="Label" parent="Options/Col" unique_id=1321198423]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 27
+text = "光照"
+vertical_alignment = 1
+
+[node name="Phases" type="GridContainer" parent="Options/Col" unique_id=979614209]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+columns = 4
+
+[node name="Spacer" type="Control" parent="Options/Col" unique_id=217983011]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Args" type="PanelContainer" parent="Options/Col" unique_id=446968211]
+layout_mode = 2
+theme_type_variation = &"InkChip"
+
+[node name="ArgsLine" type="Label" parent="Options/Col/Args" unique_id=388779023]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_type_variation = &"Code"
+text = "等同启动参数：（无）"
+vertical_alignment = 1
+autowrap_mode = 1

@@ -51,3 +51,14 @@ static func get_float(key: String, default := 0.0) -> float:
 static func get_int(key: String, default := 0) -> int:
 	var s := get_str(key, "")
 	return int(s) if s.is_valid_int() else default
+
+
+## 运行中改一个参数（测试入口按勾选的选项设 --no-npc / --clock 等，之后加载的关卡照常用 get_* 读）。
+## value 为 null 时删掉这个参数。
+static func set_value(key: String, value: Variant) -> void:
+	var d: Dictionary = all().duplicate()
+	if value == null:
+		d.erase(key)
+	else:
+		d[key] = value
+	_cache = d

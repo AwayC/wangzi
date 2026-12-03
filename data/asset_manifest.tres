@@ -1781,10 +1781,14 @@ paths = {
 "scenes/levels/demo/demo_level": "res://scenes/levels/demo/demo_level.tscn",
 "scenes/levels/surroundings": "res://scenes/levels/surroundings.tscn",
 "scenes/main": "res://scenes/main.tscn",
+"scenes/menu/title_backdrop": "res://scenes/menu/title_backdrop.tscn",
 "ui/common/confirm_popup": "res://ui/panels/common/confirm_popup.tscn",
 "ui/common/loading_panel": "res://ui/panels/common/loading_panel.tscn",
 "ui/common/toast_panel": "res://ui/panels/common/toast_panel.tscn",
-"ui/menu/main_menu": "res://ui/panels/menu/main_menu.tscn"
+"ui/menu/dev_panel": "res://ui/panels/menu/dev_panel.tscn",
+"ui/menu/lobby_panel": "res://ui/panels/menu/lobby_panel.tscn",
+"ui/menu/settings_panel": "res://ui/panels/menu/settings_panel.tscn",
+"ui/menu/title_menu": "res://ui/panels/menu/title_menu.tscn"
 }
 deps = {
 "data/defs/player_tuning/default": PackedStringArray("res://game/player/player_tuning.gd"),
@@ -1926,8 +1930,12 @@ deps = {
 "scenes/levels/demo/areas/toilet": PackedStringArray("res://game/level/level_area.gd", "res://assets/library/models/content/toilet/ce_suo_right.glb", "res://assets/library/models/content/toilet/ce_suo_mid.glb", "res://assets/library/models/content/toilet/ce_suo_left.glb", "res://assets/library/models/content/toilet/shuichi.glb", "res://assets/library/textures/content/toilet/xing_bie_biao_ji/lambert1_base_color_1.png", "res://assets/props/classroom/ceiling_light.glb", "res://assets/library/textures/content/toilet/xing_bie_biao_ji/lambert1_base_color.png"),
 "scenes/levels/demo/demo_level": PackedStringArray("res://game/level/game_level.gd", "res://scenes/levels/campus.tscn", "res://scenes/levels/demo/areas/classroom.tscn", "res://scenes/levels/demo/areas/astronomy.tscn", "res://scenes/levels/demo/areas/canteen.tscn", "res://scenes/levels/demo/areas/shop.tscn", "res://scenes/levels/demo/areas/toilet.tscn", "res://scenes/levels/surroundings.tscn", "res://assets/props/signs/exit_sign.tscn"),
 "scenes/levels/surroundings": PackedStringArray("res://game/world/surroundings.gd", "res://assets/env/surroundings/ground.gltf", "res://assets/env/surroundings/shops_a.gltf", "res://assets/env/surroundings/shops_b.gltf", "res://assets/env/surroundings/shops_c.gltf", "res://assets/env/surroundings/shops_d.gltf", "res://assets/env/surroundings/res_a.gltf", "res://assets/env/surroundings/res_c.gltf", "res://assets/env/surroundings/res_b.gltf", "res://assets/env/surroundings/tower_b.gltf", "res://assets/env/surroundings/tower_a.gltf", "res://assets/library/models/content/building/a3.glb", "res://assets/library/models/content/building/a1.glb", "res://assets/library/models/content/building/a5.glb", "res://assets/library/models/content/building/a2.glb", "res://assets/env/campus/textures/tinted/concrete_858585.png", "res://assets/env/campus/textures/tinted/soil_665f59.png", "res://assets/env/campus/textures/bark.png", "res://assets/env/campus/textures/tinted/leaves_708570.png", "res://assets/env/campus/textures/tinted/bark_fffff2.png", "res://assets/env/campus/textures/tinted/leaves_85856c.png", "res://assets/env/campus/textures/concrete.png", "res://assets/env/campus/textures/tinted/metal_4f5156.png"),
+"scenes/menu/title_backdrop": PackedStringArray("res://game/menu/title_backdrop.gd"),
 "ui/common/confirm_popup": PackedStringArray("res://ui/panels/common/confirm_popup.gd", "res://core/ui/ui_transition.gd"),
 "ui/common/loading_panel": PackedStringArray("res://ui/panels/common/loading_panel.gd", "res://core/ui/ui_transition.gd"),
 "ui/common/toast_panel": PackedStringArray("res://ui/panels/common/toast_panel.gd"),
-"ui/menu/main_menu": PackedStringArray("res://ui/panels/menu/main_menu.gd", "res://core/ui/ui_transition.gd")
+"ui/menu/dev_panel": PackedStringArray("res://ui/theme/cartoon_theme.tres", "res://ui/panels/menu/dev_panel.gd", "res://core/ui/ui_transition.gd", "res://ui/widgets/candy_icon.gd", "res://ui/widgets/candy_switch.gd"),
+"ui/menu/lobby_panel": PackedStringArray("res://ui/theme/cartoon_theme.tres", "res://ui/panels/menu/lobby_panel.gd", "res://core/ui/ui_transition.gd", "res://ui/widgets/candy_icon.gd"),
+"ui/menu/settings_panel": PackedStringArray("res://ui/theme/cartoon_theme.tres", "res://ui/panels/menu/settings_panel.gd", "res://core/ui/ui_transition.gd", "res://ui/widgets/candy_icon.gd"),
+"ui/menu/title_menu": PackedStringArray("res://ui/theme/cartoon_theme.tres", "res://ui/panels/menu/title_menu.gd", "res://core/ui/ui_transition.gd", "res://ui/widgets/candy_icon.gd")
 }

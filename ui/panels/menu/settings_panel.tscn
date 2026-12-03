@@ -1,0 +1,353 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/cartoon_theme.tres" id="1_4d5yl"]
+[ext_resource type="Script" path="res://ui/panels/menu/settings_panel.gd" id="2_r7ut1"]
+[ext_resource type="Script" path="res://core/ui/ui_transition.gd" id="3_1vi7u"]
+[ext_resource type="Script" path="res://ui/widgets/candy_icon.gd" id="4_i6pgs"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_vi0lr"]
+
+[node name="SettingsPanel" type="Control" unique_id=387303375]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_4d5yl")
+script = ExtResource("2_r7ut1")
+
+[node name="UITransition" type="Node" parent="." unique_id=1501943362]
+script = ExtResource("3_1vi7u")
+kind = 1
+show_time = 0.22
+
+[node name="Dim" type="ColorRect" parent="." unique_id=890762410]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.14901961, 0.16862746, 0.4, 0.86)
+
+[node name="Stars" type="Control" parent="." unique_id=162647285]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Star0" type="Control" parent="Stars" unique_id=1395664313]
+modulate = Color(1, 1, 1, 0.7682297)
+anchors_preset = 0
+offset_left = 1493.3324
+offset_top = 137.05237
+offset_right = 1517.0995
+offset_bottom = 160.81949
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"star"
+
+[node name="Star1" type="Control" parent="Stars" unique_id=1784156395]
+modulate = Color(1, 1, 1, 0.57858765)
+anchors_preset = 0
+offset_left = 1557.502
+offset_top = 26.244408
+offset_right = 1587.9077
+offset_bottom = 56.65016
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"star"
+
+[node name="Star2" type="Control" parent="Stars" unique_id=260962035]
+modulate = Color(1, 1, 1, 0.6473318)
+anchors_preset = 0
+offset_left = 1064.2783
+offset_top = 25.299366
+offset_right = 1095.8107
+offset_bottom = 56.831665
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"star"
+
+[node name="Star3" type="Control" parent="Stars" unique_id=887068800]
+modulate = Color(1, 1, 1, 0.8326109)
+anchors_preset = 0
+offset_left = 1324.5586
+offset_top = 88.50997
+offset_right = 1348.4409
+offset_bottom = 112.39235
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"star"
+
+[node name="Star4" type="Control" parent="Stars" unique_id=420219483]
+modulate = Color(1, 1, 1, 0.71689725)
+anchors_preset = 0
+offset_left = 1824.4082
+offset_top = 100.26073
+offset_right = 1849.4834
+offset_bottom = 125.33597
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"star"
+
+[node name="Star5" type="Control" parent="Stars" unique_id=621721657]
+modulate = Color(1, 1, 1, 0.62976605)
+anchors_preset = 0
+offset_left = 1065.1406
+offset_top = 107.93943
+offset_right = 1088.3424
+offset_bottom = 131.14127
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"star"
+
+[node name="Star6" type="Control" parent="Stars" unique_id=2109399084]
+modulate = Color(1, 1, 1, 0.74613994)
+anchors_preset = 0
+offset_left = 1632.221
+offset_top = 23.24849
+offset_right = 1665.2626
+offset_bottom = 56.290085
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"star"
+
+[node name="Star7" type="Control" parent="Stars" unique_id=1309152461]
+modulate = Color(1, 1, 1, 0.7354656)
+anchors_preset = 0
+offset_left = 694.64636
+offset_top = 62.073692
+offset_right = 727.2485
+offset_bottom = 94.67583
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"star"
+
+[node name="Star8" type="Control" parent="Stars" unique_id=650677689]
+modulate = Color(1, 1, 1, 0.63877934)
+anchors_preset = 0
+offset_left = 581.0845
+offset_top = 82.037155
+offset_right = 598.6419
+offset_bottom = 99.59459
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"star"
+
+[node name="Head" type="HBoxContainer" parent="." unique_id=1857527884]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 33.0
+offset_right = 90.0
+offset_bottom = 33.0
+theme_override_constants/separation = 18
+
+[node name="Gear" type="Control" parent="Head" unique_id=776252151]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"gear"
+fill = Color(0.43137255, 0.7647059, 1, 1)
+
+[node name="Title" type="Label" parent="Head" unique_id=976491819]
+layout_mode = 2
+theme_type_variation = &"PageTitle"
+theme_override_font_sizes/font_size = 84
+text = "设置"
+vertical_alignment = 1
+
+[node name="Card" type="PanelContainer" parent="." unique_id=828509481]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = 168.0
+offset_right = -90.0
+offset_bottom = -54.0
+theme_type_variation = &"CardFlat"
+
+[node name="Col" type="VBoxContainer" parent="Card" unique_id=2059223616]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Body" type="MarginContainer" parent="Card/Col" unique_id=415041701]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 45
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 24
+
+[node name="Pages" type="Control" parent="Card/Col/Body" unique_id=1613695768]
+layout_mode = 2
+
+[node name="DisplayPage" type="GridContainer" parent="Card/Col/Body/Pages" unique_id=10002304]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/h_separation = 78
+theme_override_constants/v_separation = 21
+columns = 2
+
+[node name="AudioPage" type="MarginContainer" parent="Card/Col/Body/Pages" unique_id=744857941]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 60
+
+[node name="AudioRows" type="VBoxContainer" parent="Card/Col/Body/Pages/AudioPage" unique_id=35759659]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 33
+
+[node name="ControlsPage" type="HBoxContainer" parent="Card/Col/Body/Pages" unique_id=655932961]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 78
+
+[node name="ControlsLeft" type="VBoxContainer" parent="Card/Col/Body/Pages/ControlsPage" unique_id=1641249712]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 21
+
+[node name="KeyGrid" type="GridContainer" parent="Card/Col/Body/Pages/ControlsPage" unique_id=2108986321]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 21
+theme_override_constants/v_separation = 15
+columns = 2
+
+[node name="Footer" type="PanelContainer" parent="Card/Col" unique_id=1254795219]
+layout_mode = 2
+theme_type_variation = &"Footer"
+
+[node name="Row" type="HBoxContainer" parent="Card/Col/Footer" unique_id=307164995]
+custom_minimum_size = Vector2(0, 108)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ResetBtn" type="Button" parent="Card/Col/Footer/Row" unique_id=2112940198]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 84)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CandyWhite"
+
+[node name="Row" type="HBoxContainer" parent="Card/Col/Footer/Row/ResetBtn" unique_id=944469831]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icon" type="Control" parent="Card/Col/Footer/Row/ResetBtn/Row" unique_id=1960933096]
+custom_minimum_size = Vector2(29.7, 29.7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_i6pgs")
+kind = &"reset"
+
+[node name="Text" type="Label" parent="Card/Col/Footer/Row/ResetBtn/Row" unique_id=1570691843]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 27
+text = "恢复默认"
+vertical_alignment = 1
+
+[node name="SavedChip" type="PanelContainer" parent="Card/Col/Footer/Row" unique_id=1718535307]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"ChipMint"
+
+[node name="Text" type="Label" parent="Card/Col/Footer/Row/SavedChip" unique_id=2093913041]
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_font_sizes/font_size = 25
+text = "已保存，下次启动也生效"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirtyLabel" type="Label" parent="Card/Col/Footer/Row" unique_id=1008861982]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Warn"
+text = "有改动还没应用"
+vertical_alignment = 1
+
+[node name="@Control@14" type="Control" parent="Card/Col/Footer/Row" unique_id=338732120]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BackBtn" type="Button" parent="Card/Col/Footer/Row" unique_id=901464623]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(186, 90)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CandySky"
+theme_override_font_sizes/font_size = 42
+text = "返回"
+
+[node name="ApplyBtn" type="Button" parent="Card/Col/Footer/Row" unique_id=1258717982]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 90)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CandyYellow"
+theme_override_font_sizes/font_size = 42
+text = "应用"
+
+[node name="Tabs" type="HBoxContainer" parent="." unique_id=877132438]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 75.0
+offset_right = 450.0
+offset_bottom = 75.0
+theme_override_constants/separation = 18
+
+[node name="TabDisplay" type="Button" parent="Tabs" unique_id=1405013869]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 93)
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"Tab"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_vi0lr")
+text = "画面"
+metadata/ui_no_bounce = true
+
+[node name="TabAudio" type="Button" parent="Tabs" unique_id=509424121]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 93)
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"Tab"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_vi0lr")
+text = "声音"
+metadata/ui_no_bounce = true
+
+[node name="TabControls" type="Button" parent="Tabs" unique_id=600430412]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 93)
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"Tab"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_vi0lr")
+text = "操作"
+metadata/ui_no_bounce = true
