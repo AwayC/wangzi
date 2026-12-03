@@ -192,11 +192,11 @@ func _params(p: StringName) -> Dictionary:
 			}
 		&"night":
 			return {
-				"sun_color": Color(0.55, 0.66, 1.0), "sun_energy": 0.16, "sun_q": _sun_dir(38.0, -35.0),
-				"sky_top": Color(0.006, 0.01, 0.03), "sky_horizon": Color(0.035, 0.05, 0.1),
-				"ground_bottom": Color(0.005, 0.006, 0.01), "ground_horizon": Color(0.03, 0.04, 0.075), "sky_energy": 1.0,
-				"ambient_energy": 0.05 * night_brightness, "ambient_sky": 0.0, "ambient_color": Color(0.32, 0.4, 0.62),
-				"fog_density": 0.01, "fog_albedo": Color(0.7, 0.76, 0.9), "glow": 1.0, "exposure": 1.0, "night": 1.0,
+				"sun_color": Color(0.55, 0.66, 1.0), "sun_energy": 0.08, "sun_q": _sun_dir(38.0, -35.0),
+				"sky_top": Color(0.004, 0.006, 0.018), "sky_horizon": Color(0.022, 0.03, 0.06),
+				"ground_bottom": Color(0.003, 0.004, 0.007), "ground_horizon": Color(0.018, 0.024, 0.045), "sky_energy": 1.0,
+				"ambient_energy": 0.028 * night_brightness, "ambient_sky": 0.0, "ambient_color": Color(0.32, 0.4, 0.62),
+				"fog_density": 0.01, "fog_albedo": Color(0.7, 0.76, 0.9), "glow": 1.0, "exposure": 0.7, "night": 1.0,
 			}
 	return {
 		"sun_color": Color(1.0, 0.95, 0.86), "sun_energy": 1.4, "sun_q": _day_q,
