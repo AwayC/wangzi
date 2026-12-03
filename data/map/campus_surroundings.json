@@ -1,0 +1,109 @@
+{
+ "_说明": "校园围墙外的外景布局（游戏坐标：米，x 向东，z 向南，地面 y=0；校园在 x 0..174、z 0..88）。Blender 脚本 tools/blender/build_surroundings.py 按 ground / roads / crossings / lots 建地面与路网，并建 models 里的楼和道具；Godot 工具 tools/build_surroundings.gd 按 rows / singles / library / trees / lamps / barriers 拼成 scenes/levels/surroundings.tscn（demo 关卡实例化它）。外景全部不加碰撞，只在校门外沥青路的外沿加 barriers 挡墙；改了这里要重跑两步（见 AGENTS.md）。",
+ "ground": {"box": [-520, -480, 700, 580], "y": -0.06},
+ "road_y": -0.02,
+ "walk_h": 0.12,
+ "campus_cut": [[0, 10, 174, 88], [48, 0, 174, 10], [44, 88, 110, 104]],
+ "roads": [
+  {"id": "south", "name": "建设路", "axis": "x", "from": -300, "to": 480, "c": [92, 104], "walk": [[88.3, 92], [104, 109.5]]},
+  {"id": "north", "name": "学府路", "axis": "x", "from": -300, "to": 480, "c": [-16, -4], "walk": [[-21.5, -16], [-4, -0.3]]},
+  {"id": "west", "name": "西环路", "axis": "z", "from": -300, "to": 420, "c": [-16, -4], "walk": [[-21.5, -16], [-4, -0.3]]},
+  {"id": "east", "name": "东环路", "axis": "z", "from": -300, "to": 420, "c": [178, 190], "walk": [[174.3, 178], [190, 195.5]]},
+  {"id": "lane_s0", "name": "校门对面的小街", "axis": "z", "from": 104, "to": 260, "c": [73.5, 80.5], "walk": [[70.5, 73.5], [80.5, 83.5]], "lanes": 1},
+  {"id": "lane_s1", "axis": "z", "from": 104, "to": 260, "c": [22, 29], "walk": [], "lanes": 1},
+  {"id": "lane_s2", "axis": "z", "from": 104, "to": 260, "c": [134, 141], "walk": [], "lanes": 1},
+  {"id": "lane_n1", "axis": "z", "from": -200, "to": -16, "c": [60, 67], "walk": [], "lanes": 1},
+  {"id": "lane_n2", "axis": "z", "from": -200, "to": -16, "c": [122, 129], "walk": [], "lanes": 1}
+ ],
+ "crossings": [
+  {"axis": "x", "at": [74, 80], "c": [92, 104]},
+  {"axis": "x", "at": [-21, -16], "c": [92, 104]},
+  {"axis": "x", "at": [190, 195], "c": [92, 104]},
+  {"axis": "z", "at": [104, 109], "c": [-16, -4]},
+  {"axis": "z", "at": [104, 109], "c": [178, 190]},
+  {"axis": "x", "at": [-21, -16], "c": [-16, -4]},
+  {"axis": "x", "at": [190, 195], "c": [-16, -4]}
+ ],
+ "lots": [
+  {"box": [0, -0.3, 48, 10], "mat": "park", "_": "校园西北缺角：街角小游园"},
+  {"box": [-120, 128, 330, 133], "mat": "grass"},
+  {"box": [-120, 154, 330, 159], "mat": "grass"},
+  {"box": [-120, 180, 330, 185], "mat": "grass"},
+  {"box": [-120, -50, 330, -45], "mat": "grass"},
+  {"box": [-120, -75, 330, -70], "mat": "grass"},
+  {"box": [-120, -100, 330, -95], "mat": "grass"},
+  {"box": [-74, -21, -70, 109], "mat": "grass"},
+  {"box": [262, -21, 266, 109], "mat": "grass"}
+ ],
+ "park": {"box": [0, 0, 48, 10], "trees": [[6, 3.2], [15, 6.8], [26, 3.0], [36, 6.6], [44, 3.4]]},
+ "rows": [
+  {"_": "rows：沿 axis 从 from 到 to 依次摆 models（循环），间距 gap，占地和 skip 区间相交或超出 to 就换别的模型、再试 fill 里的短楼，都放不下才跳到 skip 后面；front = 正面外沿对齐的坐标，没写就按 line 居中；face = 正面朝向；shadow = 投影（只给第一排开）"},
+  {"_": "南：校门对面一排沿街商住楼（正面朝北对着学校）", "models": ["shops_a", "shops_b", "shops_c"], "fill": ["shops_d"], "axis": "x", "from": -150, "to": 330, "front": 109.5, "face": "north", "gap": 3, "skip": [[-24, 1], [19, 32], [69, 85], [131, 144], [173, 198]], "shadow": true, "seed": 1},
+  {"_": "南：居民小区", "models": ["res_a", "res_b", "res_a", "res_c"], "axis": "x", "from": -150, "to": 330, "line": 143, "face": "south", "gap": 9, "skip": [[-24, 1], [19, 32], [69, 85], [131, 144], [173, 198]], "seed": 2},
+  {"models": ["res_b", "res_a", "res_c", "res_a"], "axis": "x", "from": -150, "to": 330, "line": 169, "face": "south", "gap": 9, "skip": [[-24, 1], [19, 32], [69, 85], [131, 144], [173, 198]], "seed": 3},
+  {"models": ["res_c", "res_a", "res_b"], "axis": "x", "from": -150, "to": 330, "line": 196, "face": "south", "gap": 11, "skip": [[-24, 1], [19, 32], [69, 85], [131, 144], [173, 198]], "seed": 4},
+  {"_": "北：沿街商住楼（正面朝南对着学校）", "models": ["shops_b", "shops_a", "shops_c"], "fill": ["shops_d"], "axis": "x", "from": -150, "to": 330, "front": -21.5, "face": "south", "gap": 3, "skip": [[-24, 1], [57, 70], [119, 132], [173, 198]], "shadow": true, "seed": 5},
+  {"models": ["res_a", "res_c", "res_b", "res_a"], "axis": "x", "from": -150, "to": 330, "line": -60, "face": "south", "gap": 9, "skip": [[-24, 1], [57, 70], [119, 132], [173, 198]], "seed": 6},
+  {"models": ["res_b", "res_a", "res_a", "res_c"], "axis": "x", "from": -150, "to": 330, "line": -86, "face": "south", "gap": 9, "skip": [[-24, 1], [57, 70], [119, 132], [173, 198]], "seed": 7},
+  {"models": ["res_a", "res_b", "res_c"], "axis": "x", "from": -150, "to": 330, "line": -112, "face": "south", "gap": 11, "skip": [[-24, 1], [57, 70], [119, 132], [173, 198]], "seed": 8},
+  {"_": "西：沿街商住楼（正面朝东）+ 小区", "models": ["shops_a", "shops_c", "shops_b"], "fill": ["shops_d"], "axis": "z", "from": -19, "to": 107, "front": -21.5, "face": "east", "gap": 3, "shadow": true, "seed": 9},
+  {"models": ["res_a"], "axis": "z", "from": -15, "to": 107, "line": -100, "face": "south", "gap": 16, "seed": 10},
+  {"_": "东：沿街商住楼（正面朝西）+ 小区", "models": ["shops_c", "shops_b", "shops_a"], "fill": ["shops_d"], "axis": "z", "from": -19, "to": 107, "front": 195.5, "face": "west", "gap": 3, "shadow": true, "seed": 11},
+  {"models": ["res_b"], "axis": "z", "from": -15, "to": 107, "line": 286, "face": "south", "gap": 16, "seed": 12},  {"_": "外圈：中景高层", "models": ["tower_b", "res_c", "tower_a", "res_c"], "axis": "x", "from": -230, "to": 400, "line": 232, "face": "south", "gap": 22, "skip": [[-24, 1], [19, 32], [69, 85], [131, 144], [173, 198]], "seed": 13},
+  {"models": ["res_c", "tower_b", "res_c", "tower_a"], "axis": "x", "from": -230, "to": 400, "line": -146, "face": "south", "gap": 22, "skip": [[-24, 1], [57, 70], [119, 132], [173, 198]], "seed": 14},
+  {"models": ["tower_b", "res_c", "tower_a"], "axis": "z", "from": -120, "to": 205, "line": -170, "face": "south", "gap": 20, "skip": [[-23, 1], [90, 111]], "seed": 15},
+  {"models": ["tower_a", "res_c", "tower_b"], "axis": "z", "from": -120, "to": 205, "line": 350, "face": "south", "gap": 20, "skip": [[-23, 1], [90, 111]], "seed": 16}
+ ],
+ "singles": [
+  ["res_c", -53, 12, 180], ["res_c", -53, 64, 180], ["res_a", 236, 12, 180], ["res_c", 230, 64, 180]
+ ],
+ "library": {
+  "_": "素材库低多边形城市楼（assets/library/models/content/building/*.glb），按目标高度缩放，放在远处当天际线",
+  "models": {
+   "lib_a1": {"path": "res://assets/library/models/content/building/a1.glb", "height": 46},
+   "lib_a2": {"path": "res://assets/library/models/content/building/a2.glb", "height": 40},
+   "lib_a3": {"path": "res://assets/library/models/content/building/a3.glb", "height": 150},
+   "lib_a5": {"path": "res://assets/library/models/content/building/a5.glb", "height": 44}
+  },
+  "place": [
+   ["lib_a3", 420, 230, 30], ["lib_a1", 380, 280, 0], ["lib_a5", 455, 160, 0], ["lib_a2", 470, 300, 90],
+   ["lib_a1", 300, 320, 90], ["lib_a5", 520, 260, 45],
+   ["lib_a3", -330, -260, 210], ["lib_a1", -280, -300, 0], ["lib_a2", -380, -200, 0], ["lib_a5", -240, -340, 0],
+   ["lib_a1", 420, -260, 90], ["lib_a2", 480, -200, 0], ["lib_a5", -300, 280, 0], ["lib_a2", -360, 330, 90],
+   ["lib_a1", 120, 380, 0], ["lib_a2", 60, -320, 0]
+  ]
+ },
+ "trees": {
+  "step": 9,
+  "lines": [
+   {"axis": "x", "from": -110, "to": 290, "at": 90.3, "skip": [[42, 112], [-18, -2], [176, 192]]},
+   {"axis": "x", "from": -110, "to": 290, "at": 107.0, "skip": [[-23, -14], [176, 197], [17, 34], [71, 83], [129, 146]]},
+   {"axis": "x", "from": -110, "to": 290, "at": -2.2, "skip": [[-18, -2], [176, 192]]},
+   {"axis": "x", "from": -110, "to": 290, "at": -18.6, "skip": [[-23, -14], [176, 197], [55, 72], [117, 134]]},
+   {"axis": "z", "from": -110, "to": 240, "at": -2.2, "skip": [[-18, -2], [90, 106]]},
+   {"axis": "z", "from": -110, "to": 240, "at": -18.6, "skip": [[-23, -14], [90, 111]]},
+   {"axis": "z", "from": -110, "to": 240, "at": 176.2, "skip": [[-18, -2], [90, 106]]},
+   {"axis": "z", "from": -110, "to": 240, "at": 192.6, "skip": [[-23, -14], [90, 111]]}
+  ]
+ },
+ "lamps": {
+  "step": 27,
+  "light_box": [-30, -30, 205, 120],
+  "lines": [
+   {"axis": "x", "from": -114.5, "to": 310, "at": 91.4, "arm": 1, "skip": [[42, 112], [-18, -2], [176, 192]]},
+   {"axis": "x", "from": -114.5, "to": 310, "at": 104.6, "arm": -1, "skip": [[-23, -14], [176, 197], [17, 34], [71, 83], [129, 146]]},
+   {"axis": "x", "from": -114.5, "to": 310, "at": -3.4, "arm": -1, "skip": [[-18, -2], [176, 192]]},
+   {"axis": "x", "from": -114.5, "to": 310, "at": -16.6, "arm": 1, "skip": [[-23, -14], [176, 197], [55, 72], [117, 134]]},
+   {"axis": "z", "from": -114.5, "to": 250, "at": -3.4, "arm": -1, "skip": [[-18, -2], [90, 106]]},
+   {"axis": "z", "from": -114.5, "to": 250, "at": -16.6, "arm": 1, "skip": [[-23, -14], [90, 111]]},
+   {"axis": "z", "from": -114.5, "to": 250, "at": 177.4, "arm": 1, "skip": [[-18, -2], [90, 106]]},
+   {"axis": "z", "from": -114.5, "to": 250, "at": 190.6, "arm": -1, "skip": [[-23, -14], [90, 111]]}
+  ]
+ },
+ "barriers": [
+  {"_": "校门外沥青路（extras 模块自带碰撞）的外沿：西、东、南三面", "box": [43.6, 88.2, 44.0, 104.4]},
+  {"box": [110.0, 88.2, 110.4, 104.4]},
+  {"box": [43.6, 104.0, 110.4, 104.4]}
+ ],
+ "windows": {"lit_ratio": 0.16, "shop_lit": 0.35, "seed": 7}
+}

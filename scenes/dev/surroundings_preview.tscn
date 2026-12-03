@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campus.tscn" id="1_w78q4"]
+[ext_resource type="PackedScene" path="res://scenes/levels/surroundings.tscn" id="2_o26bj"]
+[ext_resource type="Script" path="res://game/world/surroundings.gd" id="3_he5fe"]
+
+[node name="SurroundingsPreview" type="Node3D" unique_id=1720467680]
+
+[node name="Campus" type="Node3D" parent="." unique_id=1248473798 instance=ExtResource("1_w78q4")]
+metadata/source = "res://data/map/campus_layout.json"
+
+[node name="Surroundings" type="Node3D" parent="." unique_id=1604173780 instance=ExtResource("2_o26bj")]
+script = ExtResource("3_he5fe")
+metadata/source = "res://data/map/campus_surroundings.json"
