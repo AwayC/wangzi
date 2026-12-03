@@ -117,6 +117,20 @@ func set_shutter_down(marker: Node3D, down: bool) -> void:
 		(shutters[marker] as NavigationLink3D).enabled = not down
 
 
+## 按门位 lock（"curfew_22" / "curfew_23"）一起降下 / 升起（时间轴调），返回动了几道
+func set_shutters(lock: String, down: bool) -> int:
+	var n := 0
+	for m in shutters:
+		if is_instance_valid(m) and String((m as Node).get_meta("lock", "")) == lock:
+			set_shutter_down(m, down)
+			n += 1
+	return n
+
+
+func is_shutter_down(marker: Node3D) -> bool:
+	return shutters.has(marker) and not (shutters[marker] as NavigationLink3D).enabled
+
+
 func _process(delta: float) -> void:
 	_refresh -= delta
 	if _refresh <= 0.0:

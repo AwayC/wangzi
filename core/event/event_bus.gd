@@ -21,6 +21,9 @@ signal notice(text: String)
 signal noise_made(position: Vector3, loudness: float, source: Node)
 ## 场景切换完成（address: 新场景的地址，直接传 PackedScene 时为空）
 signal scene_changed(address: String)
+## 时间轴到点的定时事件（id: 事件表 data/defs/timeline/*.tres 里的 id，如 &"evening_study"、&"content_update"）。
+## 两端各自按同步的钟点触发；跳钟点时中间的事件按顺序补发。改世界状态的接收方自己判断房主。
+signal timeline_event(id: StringName)
 
 
 func setup() -> void:

@@ -18,6 +18,9 @@ var hinged: Array[HingedPart] = []
 var pushables: Array[Pushable] = []
 ## 昼夜光照（白天 / 傍晚 / 夜里，夜灯、调色），见 CampusLighting
 var lighting: CampusLighting
+## 一天的时间轴（校园钟点、定时事件），见 CampusTimeline
+var timeline: CampusTimeline
+var clock_hud: ClockHud
 var navigation: NpcNavigation
 var npc_director: NpcDirector
 var _spawner: MultiplayerSpawner
@@ -56,12 +59,20 @@ func _ready() -> void:
 	add_child(npc_director)
 	if spawn_npcs and not DebugArgs.has("no-npc"):
 		npc_director.build(self, players)
+	# 时间轴：到点切光照、降 / 升卷帘门、弹提示；联机时开局 RPC 里两端一起开始走
+	timeline = CampusTimeline.new()
+	add_child(timeline)
+	timeline.build()
+	timeline.event_fired.connect(_on_timeline_event)
+	lighting.timeline_phase = timeline.phase_now
+	_build_clock_hud()
 	if Net.is_online():
 		if Net.is_host():
 			Net.scene_all_ready.connect(_on_all_ready)
 		Net.report_scene_ready(address())
 	else:
 		players.add_child(_spawn_player({"peer": 1, "role": Net.Role.PRINCE}))
+		timeline.start()
 		players_spawned.emit()
 
 
@@ -116,6 +127,7 @@ func _on_all_ready(key: String) -> void:
 func _rpc_begin() -> void:
 	if not Net.is_host():
 		GameClock.reset()
+	timeline.start()
 	players_spawned.emit()
 	if DebugArgs.has("smoke"):
 		_smoke_doors()
@@ -156,6 +168,29 @@ func _smoke_doors() -> void:
 		var guard_moved := guard != null and guard.global_position.distance_to(guard.get_meta(&"spawn", guard.global_position)) > 0.5
 		print("SMOKE_DOORS role=%s doors=%d drawers=%d astronomy=%s office=%s drawer=%s desk=%s guard=%s" % [
 			Net.role_name(Net.local_role()), doors.size(), drawers.size(), astro.is_open, office.is_open, drawers[0].is_open, pushed, guard_moved]))
+
+
+## 时间轴事件：光照、卷帘门两端各自做（导航只有房主在用，客户端做了也无妨），提示两端都弹；
+## 跳钟点补触发的事件（late > 0）光照按剩下的过渡时间切，过时太久的提示不弹
+func _on_timeline_event(e: TimelineEvent, late: float) -> void:
+	if e.phase != &"" and lighting != null:
+		var fade_end := timeline.def.minute_of(e.time) + e.fade_minutes
+		lighting.follow_timeline(e.phase, timeline.real_seconds_until(fade_end))
+	for lock in e.locks():
+		var n := navigation.set_shutters(lock, not e.shutter_open) if navigation != null else 0
+		Log.info("Timeline", "%s 卷帘门 %s：%d 道" % [TimelineDef.format(timeline.minute()), "升起" if e.shutter_open else "降下", n])
+	if e.notice != "" and late < 1.0:
+		UI.toast("%s  %s" % [e.time, e.notice])
+
+
+func _build_clock_hud() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "Hud"
+	layer.layer = 10
+	add_child(layer)
+	clock_hud = ClockHud.new()
+	clock_hud.timeline = timeline
+	layer.add_child(clock_hud)
 
 
 func _first_door(type: String) -> Door:

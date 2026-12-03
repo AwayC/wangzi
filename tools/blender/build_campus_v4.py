@@ -1422,6 +1422,20 @@ def build_playground(cfg, coll):
                 changed = True
     for obj in list(del_set):
         bpy.data.objects.remove(obj, do_unlink=True)
+    # 素材库跑道材质 PAoDao 带的法线贴图是坏的（整张平均色 (255,127,127)：法线全朝切线方向横躺），
+    # 跑道各段朝向不同，朝着太阳的一段亮红、背着的暗红。去掉法线贴图，跑道按平面打光
+    for mat in bpy.data.materials:
+        if mat.node_tree is None:
+            continue
+        nodes = mat.node_tree.nodes
+        # 先收集再删（边遍历边删会访问到已删除的节点，Blender 直接崩）
+        drop = []
+        for node in nodes:
+            if node.type == 'NORMAL_MAP':
+                drop.append(node)
+                drop.extend(link.from_node for link in node.inputs['Color'].links)
+        for node in {n.name: n for n in drop}.values():
+            nodes.remove(node)
     bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
 
     root = bpy.data.objects.get('Set1')

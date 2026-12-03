@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5wl5juj76ybv"
-path="res://.godot/imported/display_cabinet_a_albedo.png-ca96db1bb9b1a10b08a9af5d76d5fc6b.ctex"
+path.s3tc="res://.godot/imported/display_cabinet_a_albedo.png-ca96db1bb9b1a10b08a9af5d76d5fc6b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d309c63aac88e4aef7fbf9d2aa498e93"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/props/astronomy/display_cabinet_a_albedo.png"
-dest_files=["res://.godot/imported/display_cabinet_a_albedo.png-ca96db1bb9b1a10b08a9af5d76d5fc6b.ctex"]
+dest_files=["res://.godot/imported/display_cabinet_a_albedo.png-ca96db1bb9b1a10b08a9af5d76d5fc6b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

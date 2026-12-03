@@ -1,0 +1,112 @@
+[gd_resource type="Resource" script_class="TimelineDef" format=3]
+
+[ext_resource type="Script" path="res://game/timeline/timeline_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/timeline/timeline_segment.gd" id="2_seg"]
+[ext_resource type="Script" path="res://game/timeline/timeline_event.gd" id="3_ev"]
+
+[sub_resource type="Resource" id="seg_after_school"]
+script = ExtResource("2_seg")
+id = &"after_school"
+label = "放学"
+start = "17:05"
+real_minutes = 6.0
+
+[sub_resource type="Resource" id="seg_evening_study"]
+script = ExtResource("2_seg")
+id = &"evening_study"
+label = "晚自习"
+start = "18:30"
+real_minutes = 10.0
+
+[sub_resource type="Resource" id="seg_lights_out"]
+script = ExtResource("2_seg")
+id = &"lights_out"
+label = "熄灯后"
+start = "22:00"
+real_minutes = 22.0
+
+[sub_resource type="Resource" id="seg_dawn"]
+script = ExtResource("2_seg")
+id = &"dawn"
+label = "天亮"
+start = "05:30"
+real_minutes = 4.0
+
+[sub_resource type="Resource" id="ev_school_out"]
+script = ExtResource("3_ev")
+id = &"school_out"
+time = "17:05"
+
+[sub_resource type="Resource" id="ev_sunset"]
+script = ExtResource("3_ev")
+id = &"sunset"
+time = "17:35"
+phase = &"dusk"
+fade_minutes = 25.0
+
+[sub_resource type="Resource" id="ev_nightfall"]
+script = ExtResource("3_ev")
+id = &"nightfall"
+time = "18:15"
+phase = &"night"
+fade_minutes = 35.0
+
+[sub_resource type="Resource" id="ev_evening_study"]
+script = ExtResource("3_ev")
+id = &"evening_study"
+time = "18:30"
+notice = "晚自习开始了"
+
+[sub_resource type="Resource" id="ev_lights_out"]
+script = ExtResource("3_ev")
+id = &"lights_out"
+time = "22:00"
+notice = "熄灯了，宿舍楼卷帘门降下"
+shutter_locks = "curfew_22"
+
+[sub_resource type="Resource" id="ev_content_update"]
+script = ExtResource("3_ev")
+id = &"content_update"
+time = "22:00"
+
+[sub_resource type="Resource" id="ev_shutters_down"]
+script = ExtResource("3_ev")
+id = &"shutters_down"
+time = "23:00"
+notice = "教学楼卷帘门降下"
+shutter_locks = "curfew_23"
+
+[sub_resource type="Resource" id="ev_lights_patrol"]
+script = ExtResource("3_ev")
+id = &"lights_patrol"
+time = "23:30"
+
+[sub_resource type="Resource" id="ev_dawn"]
+script = ExtResource("3_ev")
+id = &"dawn"
+time = "05:30"
+notice = "天亮了"
+phase = &"dusk"
+fade_minutes = 20.0
+shutter_locks = "curfew_22,curfew_23"
+shutter_open = true
+
+[sub_resource type="Resource" id="ev_sunrise"]
+script = ExtResource("3_ev")
+id = &"sunrise"
+time = "05:50"
+phase = &"day"
+fade_minutes = 10.0
+
+[sub_resource type="Resource" id="ev_morning_study"]
+script = ExtResource("3_ev")
+id = &"morning_study"
+time = "06:00"
+notice = "早自习"
+
+[resource]
+script = ExtResource("1_def")
+id = &"demo"
+segments = Array[ExtResource("2_seg")]([SubResource("seg_after_school"), SubResource("seg_evening_study"), SubResource("seg_lights_out"), SubResource("seg_dawn")])
+end = "06:00"
+events = Array[ExtResource("3_ev")]([SubResource("ev_school_out"), SubResource("ev_sunset"), SubResource("ev_nightfall"), SubResource("ev_evening_study"), SubResource("ev_lights_out"), SubResource("ev_content_update"), SubResource("ev_shutters_down"), SubResource("ev_lights_patrol"), SubResource("ev_dawn"), SubResource("ev_sunrise"), SubResource("ev_morning_study")])

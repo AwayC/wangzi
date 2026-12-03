@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4ggggayc41vk"
-path="res://.godot/imported/display_cabinet_a_ao.png-9fe637362bb73e62932de07b1bd8ccc1.ctex"
+path.s3tc="res://.godot/imported/display_cabinet_a_ao.png-9fe637362bb73e62932de07b1bd8ccc1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3c36ec461b07be24241d9251151a5c92"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/props/astronomy/display_cabinet_a_ao.png"
-dest_files=["res://.godot/imported/display_cabinet_a_ao.png-9fe637362bb73e62932de07b1bd8ccc1.ctex"]
+dest_files=["res://.godot/imported/display_cabinet_a_ao.png-9fe637362bb73e62932de07b1bd8ccc1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

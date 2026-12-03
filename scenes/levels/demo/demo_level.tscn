@@ -1,26 +1,89 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://kd1gxejkyxnw"]
 
-[ext_resource type="Script" path="res://game/level/game_level.gd" id="1_level"]
+[ext_resource type="Script" uid="uid://bx7w502ap44hm" path="res://game/level/game_level.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/levels/campus.tscn" id="2_campus"]
 [ext_resource type="PackedScene" path="res://scenes/levels/demo/areas/classroom.tscn" id="3_classroom"]
 [ext_resource type="PackedScene" path="res://scenes/levels/demo/areas/astronomy.tscn" id="4_astronomy"]
 [ext_resource type="PackedScene" path="res://scenes/levels/demo/areas/canteen.tscn" id="5_canteen"]
 [ext_resource type="PackedScene" path="res://scenes/levels/demo/areas/shop.tscn" id="6_shop"]
 [ext_resource type="PackedScene" path="res://scenes/levels/demo/areas/toilet.tscn" id="7_toilet"]
+[ext_resource type="PackedScene" path="res://scenes/levels/surroundings.tscn" id="8_surroundings"]
+[ext_resource type="PackedScene" path="res://assets/props/signs/exit_sign.tscn" id="9_exit_sign"]
 
-[node name="DemoLevel" type="Node3D"]
+[node name="DemoLevel" type="Node3D" unique_id=359935626]
 script = ExtResource("1_level")
 
-[node name="Campus" parent="." instance=ExtResource("2_campus")]
+[node name="Campus" parent="." unique_id=1700824512 instance=ExtResource("2_campus")]
 
-[node name="Areas" type="Node3D" parent="."]
+[node name="Surroundings" parent="." unique_id=65264666 instance=ExtResource("8_surroundings")]
 
-[node name="Classroom" parent="Areas" instance=ExtResource("3_classroom")]
+[node name="ExitSigns" type="Node3D" parent="." unique_id=533796295]
 
-[node name="Astronomy" parent="Areas" instance=ExtResource("4_astronomy")]
+[node name="Exit00" parent="ExitSigns" unique_id=1722427067 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 108.742, 0.65, 64.3)
+arrow = 2
+low = true
 
-[node name="Canteen" parent="Areas" instance=ExtResource("5_canteen")]
+[node name="Exit01" parent="ExitSigns" unique_id=1311773652 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 133.742, 0.65, 59.9)
+arrow = 2
+low = true
 
-[node name="Shop" parent="Areas" instance=ExtResource("6_shop")]
+[node name="Exit02" parent="ExitSigns" unique_id=629893130 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 159, 0.3485124, 59.209824)
+arrow = 2
+low = true
 
-[node name="Toilet" parent="Areas" instance=ExtResource("7_toilet")]
+[node name="Exit03" parent="ExitSigns" unique_id=1330952343 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 119.378, 0.65, 16.28)
+arrow = 2
+low = true
+
+[node name="Exit04" parent="ExitSigns" unique_id=1169420661 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 120, 0.65, 18.678)
+arrow = 2
+low = true
+
+[node name="Exit05" parent="ExitSigns" unique_id=919182040 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.418116, 0.63933223, 24.694817)
+arrow = 1
+low = true
+
+[node name="Exit06" parent="ExitSigns" unique_id=100934872 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3, 0.65, 20.922)
+arrow = 2
+low = true
+
+[node name="Exit07" parent="ExitSigns" unique_id=1693929176 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(-0.0013692614, 0.0006689113, -0.9999988, -0.0050062938, 0.99998724, 0.0006757655, 0.9999865, 0.005007214, -0.0013658917, 40.878002, 0.47248405, 30.154867)
+arrow = 2
+low = true
+
+[node name="Exit08" parent="ExitSigns" unique_id=636367219 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 41.5, 0.34484798, 34.977383)
+arrow = 2
+low = true
+
+[node name="Exit09" parent="ExitSigns" unique_id=1739776421 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 142.868, 3.01, 25.1)
+
+[node name="Exit10" parent="ExitSigns" unique_id=54747070 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 143.132, 3.01, 25.1)
+
+[node name="Exit11" parent="ExitSigns" unique_id=1332387666 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.9, 3.01, 39.332)
+
+[node name="Exit12" parent="ExitSigns" unique_id=1680151081 instance=ExtResource("9_exit_sign")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 157.9, 3.01, 39.068)
+
+[node name="Areas" type="Node3D" parent="." unique_id=235974109]
+
+[node name="Classroom" parent="Areas" unique_id=273834056 instance=ExtResource("3_classroom")]
+
+[node name="Astronomy" parent="Areas" unique_id=132760643 instance=ExtResource("4_astronomy")]
+
+[node name="Canteen" parent="Areas" unique_id=1649489000 instance=ExtResource("5_canteen")]
+
+[node name="Shop" parent="Areas" unique_id=29316791 instance=ExtResource("6_shop")]
+
+[node name="Toilet" parent="Areas" unique_id=1578159465 instance=ExtResource("7_toilet")]

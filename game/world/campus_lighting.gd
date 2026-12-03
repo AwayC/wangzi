@@ -14,12 +14,12 @@ extends Node
 ##
 ## 夜里的光源：
 ##   ScreenGlow  有屏幕的家具（SCREENS 表）挂一块发光屏 + 一盏朝前的灯，内容在变所以亮度、颜色会轻微闪；电脑（PC-02）关机时设 powered = false
-##   ExitSign    楼门、走廊出口、楼梯口卷帘门的门楣上挂"安全出口"绿灯（两面）
+##   ExitSign    "安全出口"指示牌，摆在 demo 关卡的 ExitSigns 节点下（编辑器里手动摆），这里只收集
 ## light_at(位置) 给 AI 视觉用（0 全黑 ~ 1 亮）：白天 1，夜里按附近光源（LIGHT_GROUP 组里实现 brightness_at 的节点）算。
 ## 天文社的灯、教室灯（IA-04 / IA-06）做好后加进 LIGHT_GROUP 就会被 AI 算进去。
 ##
-## 切换：set_phase(&"day" | &"dusk" | &"night", 过渡秒数)。时间轴（TL-01 / TL-05）接上之前默认白天；
-## 启动参数 --phase=night 直接进夜里，控制台 `phase night [秒]`、`brightness 1.2`。
+## 切换：set_phase(&"day" | &"dusk" | &"night", 过渡秒数)。平时由时间轴（CampusTimeline 的光照事件）调 follow_timeline 自动切；
+## 手动切（启动参数 --phase=night、控制台 `phase night [秒]`）之后不再跟时间轴，控制台 `phase auto` 回到跟时间轴；`brightness 1.2` 调夜间亮度。
 ## 联机：光照是本机画面，两端各自按时间轴调 set_phase（时间轴本身由房主同步），这里不做同步。
 
 signal phase_changed(phase: StringName)
@@ -34,12 +34,14 @@ const GRADE_LAYER := 5
 const SCREENS := {
 	"res://assets/props/astronomy/astro_computer_desk.glb": [Vector3(0.0, 1.07, -0.157), Vector2(0.55, 0.31)],
 }
-## 挂安全出口灯的门位类型
-const EXIT_TYPES := ["building_entrance", "corridor_exit", "chain_shutter", "canteen_entrance"]
 
 ## 夜间亮度（设置项，0.5 ~ 1.6）：只调夜里的环境光
 var night_brightness := 1.0
 var phase := &"day"
+## 跟着时间轴切（手动切过之后为 false）
+var auto := true
+## 时间轴现在该是哪个时段（GameLevel 接上 CampusTimeline.phase_now），`phase auto` 时用
+var timeline_phase := Callable()
 ## 0 白天 ~ 1 夜里（过渡中是中间值）；夜灯、调色、light_at 都按它
 var night := 0.0
 
@@ -100,11 +102,15 @@ func build(level: Node3D) -> void:
 	sun.shadow_enabled = true
 	_build_grade()
 	_build_screens(level)
-	_build_exit_signs(level)
-	var start := StringName(DebugArgs.get_str("phase", "day"))
-	set_phase(start if PHASES.has(start) else &"day")
+	_collect_exit_signs(level)
+	var start := StringName(DebugArgs.get_str("phase", ""))
+	if PHASES.has(start):
+		auto = false
+		set_phase(start)
+	else:
+		set_phase(&"day")
 	if not Console.has_command("phase"):
-		Console.register("phase", _cmd_phase, "phase day|dusk|night [过渡秒数]  切换昼夜光照")
+		Console.register("phase", _cmd_phase, "phase day|dusk|night [过渡秒数]  手动切换昼夜光照（之后不跟时间轴）；phase auto  回到跟时间轴")
 		Console.register("brightness", _cmd_brightness, "brightness <0.5~1.6>  夜间亮度")
 	Log.info("Lighting", "昼夜光照：%s，屏幕光 %d 个，安全出口灯 %d 个" % [phase, screens.size(), exit_signs.size()])
 
@@ -129,6 +135,12 @@ func set_phase(p: StringName, seconds := 0.0) -> void:
 		_blend_t = 0.0
 		_blend_len = seconds
 	phase_changed.emit(p)
+
+
+## 时间轴到点切光照（手动切过就不跟）
+func follow_timeline(p: StringName, seconds := 0.0) -> void:
+	if auto and p != phase:
+		set_phase(p, seconds)
 
 
 func set_night_brightness(v: float) -> void:
@@ -302,45 +314,29 @@ func _build_screens(level: Node3D) -> void:
 		screens.append(g)
 
 
-func _build_exit_signs(level: Node3D) -> void:
-	var space := level.get_world_3d().direct_space_state
-	var markers: Array = level.get_tree().get_nodes_in_group(&"doors").filter(
-		func(m): return m is Node3D and level.is_ancestor_of(m) and EXIT_TYPES.has(String(m.get_meta("type", ""))))
-	markers.sort_custom(func(a, b): return String(level.get_path_to(a)) < String(level.get_path_to(b)))
-	var root := Node3D.new()
-	root.name = "ExitSigns"
-	add_child(root)
-	for m in markers:
-		var plan := DoorBuilder.probe(space, m as Node3D, [], 6.0)
-		if plan.is_empty():
-			continue
-		var f: Vector3 = plan.facing
-		var top: Vector3 = (plan.center as Vector3) + Vector3.UP * (float(plan.height) + 0.16)
-		# 门楣两面各挂一块：从外面往墙打射线找墙面
-		for s in [1.0, -1.0]:
-			var n: Vector3 = f * s
-			var q := PhysicsRayQueryParameters3D.create(top + n * 0.8, top - n * 0.1)
-			var hit := space.intersect_ray(q)
-			if hit.is_empty() or (hit.normal as Vector3).dot(n) < 0.8:
-				continue
-			var es := ExitSign.new()
-			es.name = "Exit%d" % exit_signs.size()
-			root.add_child(es)
-			es.global_position = (hit.position as Vector3) + n * 0.02
-			es.look_at(es.global_position - n, Vector3.UP)
-			exit_signs.append(es)
+## 出口牌：关卡里摆好的 ExitSign（demo 关卡 ExitSigns 节点下，编辑器里手动摆）
+func _collect_exit_signs(level: Node3D) -> void:
+	for n in level.get_tree().get_nodes_in_group(ExitSign.GROUP):
+		if level.is_ancestor_of(n):
+			exit_signs.append(n as ExitSign)
 
 
 # ---------------------------------------------------------------- 控制台
 
 func _cmd_phase(a: PackedStringArray) -> String:
 	if a.is_empty():
-		return "当前 %s（night=%.2f）" % [phase, night]
+		return "当前 %s（night=%.2f，%s）" % [phase, night, "跟时间轴" if auto else "手动"]
+	if a[0] == "auto":
+		auto = true
+		if timeline_phase.is_valid():
+			set_phase(timeline_phase.call(), 1.0)
+		return "跟时间轴（现在 %s）" % phase
 	var p := StringName(a[0])
 	if not PHASES.has(p):
-		return "phase day|dusk|night [秒]"
+		return "phase day|dusk|night [秒] | auto"
+	auto = false
 	set_phase(p, float(a[1]) if a.size() > 1 else 0.0)
-	return "切到 %s" % p
+	return "切到 %s（不再跟时间轴，phase auto 恢复）" % p
 
 
 func _cmd_brightness(a: PackedStringArray) -> String:
