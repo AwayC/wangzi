@@ -37,7 +37,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.2
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.75, 0.25, 30.4)
 
 [node name="podium2" type="Node3D" parent="Furniture/cuihua_1F_astronomy" unique_id=1214396290 instance=ExtResource("5_ftjk7")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.2, 0.25, 32.5)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14, 0.25, 32.2)
 
 [node name="bookshelf2" type="Node3D" parent="Furniture/cuihua_1F_astronomy" unique_id=1075179754 instance=ExtResource("6_7fece")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 13.4, 0.25, 29.8)

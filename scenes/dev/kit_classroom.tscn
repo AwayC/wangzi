@@ -123,7 +123,7 @@ mesh = SubResource("PlaneMesh_o0f5w")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -5.15)
 
 [node name="podium2" type="Node3D" parent="Front" unique_id=1214396290 instance=ExtResource("7_xmprs")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.2, -5)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.2, -4.7)
 
 [node name="blackboard2" type="Node3D" parent="Front" unique_id=1767755356 instance=ExtResource("8_io3dj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.05, -5.885)

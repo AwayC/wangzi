@@ -47,6 +47,9 @@ func open_menu() -> void:
 
 func _on_scene_requested(address: String) -> void:
 	UI.close_type(MainMenu)
+	var current := get_tree().current_scene
+	if DebugArgs.has("direct-level") and current is GameLevel and current.address() == address:
+		return
 	if not await SceneFlow.change_to(address, {"title": "进入游戏"}):
 		Net.leave()
 		open_menu()

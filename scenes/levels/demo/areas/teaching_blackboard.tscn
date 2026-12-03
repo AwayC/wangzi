@@ -1,0 +1,254 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/sliding_blackboard_panel.gd" id="1_slide"]
+
+[sub_resource type="BoxShape3D" id="PanelInteractionShape"]
+size = Vector3(0.99, 1.18, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="Aluminum"]
+albedo_color = Color(0.48, 0.53, 0.56, 1)
+metallic = 0.48
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="GreenBoard"]
+albedo_color = Color(0.049, 0.165, 0.14, 1)
+metallic = 0.0
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="DarkPlastic"]
+albedo_color = Color(0.065, 0.071, 0.077, 1)
+metallic = 0.0
+roughness = 0.47
+
+[sub_resource type="StandardMaterial3D" id="ScreenGlass"]
+albedo_color = Color(0.025, 0.032, 0.038, 1)
+metallic = 0.18
+roughness = 0.29
+
+[sub_resource type="StandardMaterial3D" id="SpeakerGrille"]
+albedo_color = Color(0.032, 0.037, 0.042, 1)
+metallic = 0.0
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="Chalk"]
+albedo_color = Color(0.80, 0.77, 0.67, 1)
+metallic = 0.0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Eraser"]
+albedo_color = Color(0.25, 0.15, 0.084, 1)
+metallic = 0.0
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="Aluminum_4_08_0_04_0_115"]
+material = SubResource("Aluminum")
+size = Vector3(4.08, 0.04, 0.141)
+
+[sub_resource type="BoxMesh" id="DarkPlastic_4_0_0_009_0_016"]
+material = SubResource("DarkPlastic")
+size = Vector3(4.0, 0.009, 0.016)
+
+[sub_resource type="BoxMesh" id="Aluminum_0_04_1_2_0_1"]
+material = SubResource("Aluminum")
+size = Vector3(0.04, 1.2, 0.1)
+
+[sub_resource type="BoxMesh" id="GreenBoard_0_98_1_2_0_02"]
+material = SubResource("GreenBoard")
+size = Vector3(0.98, 1.2, 0.02)
+
+[sub_resource type="BoxMesh" id="GreenBoard_0_94_1_14_0_024"]
+material = SubResource("GreenBoard")
+size = Vector3(0.94, 1.14, 0.024)
+
+[sub_resource type="BoxMesh" id="Aluminum_0_025_1_18_0_035"]
+material = SubResource("Aluminum")
+size = Vector3(0.025, 1.18, 0.035)
+
+[sub_resource type="BoxMesh" id="Aluminum_0_94_0_02_0_035"]
+material = SubResource("Aluminum")
+size = Vector3(0.94, 0.02, 0.035)
+
+[sub_resource type="BoxMesh" id="DarkPlastic_0_025_0_13_0_022"]
+material = SubResource("DarkPlastic")
+size = Vector3(0.025, 0.13, 0.022)
+
+[sub_resource type="BoxMesh" id="DarkPlastic_1_94_1_135_0_058"]
+material = SubResource("DarkPlastic")
+size = Vector3(1.94, 1.135, 0.058)
+
+[sub_resource type="BoxMesh" id="ScreenGlass_1_868_1_05075_0_006"]
+material = SubResource("ScreenGlass")
+size = Vector3(1.868, 1.05075, 0.006)
+
+[sub_resource type="BoxMesh" id="SpeakerGrille_0_28_0_012_0_003"]
+material = SubResource("SpeakerGrille")
+size = Vector3(0.28, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="SpeakerGrille_0_016_0_012_0_003"]
+material = SubResource("SpeakerGrille")
+size = Vector3(0.016, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="Aluminum_3_7_0_014_0_105"]
+material = SubResource("Aluminum")
+size = Vector3(3.7, 0.014, 0.105)
+
+[sub_resource type="BoxMesh" id="Aluminum_3_7_0_022_0_008"]
+material = SubResource("Aluminum")
+size = Vector3(3.7, 0.022, 0.008)
+
+[sub_resource type="BoxMesh" id="Chalk_0_075_0_011_0_011"]
+material = SubResource("Chalk")
+size = Vector3(0.075, 0.011, 0.011)
+
+[sub_resource type="BoxMesh" id="Eraser_0_14_0_032_0_052"]
+material = SubResource("Eraser")
+size = Vector3(0.14, 0.032, 0.052)
+
+[node name="TeachingBlackboard" type="Node3D"]
+
+[node name="UpperRail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.26, -0.051)
+mesh = SubResource("Aluminum_4_08_0_04_0_115")
+
+[node name="UpperTrack" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.236, -0.081)
+mesh = SubResource("DarkPlastic_4_0_0_009_0_016")
+
+[node name="LowerRail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, -0.051)
+mesh = SubResource("Aluminum_4_08_0_04_0_115")
+
+[node name="LowerTrack" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.044, -0.081)
+mesh = SubResource("DarkPlastic_4_0_0_009_0_016")
+
+[node name="LeftJamb" type="MeshInstance3D" parent="."]
+position = Vector3(-2.02, 0.64, -0.035)
+mesh = SubResource("Aluminum_0_04_1_2_0_1")
+
+[node name="LeftFixedBoard" type="MeshInstance3D" parent="."]
+position = Vector3(-1.5, 0.64, 0)
+mesh = SubResource("GreenBoard_0_98_1_2_0_02")
+
+[node name="LeftSlidingBoard" type="Node3D" parent="." groups=["interactable"]]
+position = Vector3(-1.5, 0.64, -0.086)
+script = ExtResource("1_slide")
+closed_x = -0.495
+
+[node name="WritingSurface" type="MeshInstance3D" parent="LeftSlidingBoard"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("GreenBoard_0_94_1_14_0_024")
+
+[node name="LeftTrim" type="MeshInstance3D" parent="LeftSlidingBoard"]
+position = Vector3(-0.4825, 0, 0)
+mesh = SubResource("Aluminum_0_025_1_18_0_035")
+
+[node name="RightTrim" type="MeshInstance3D" parent="LeftSlidingBoard"]
+position = Vector3(0.4825, 0, 0)
+mesh = SubResource("Aluminum_0_025_1_18_0_035")
+
+[node name="BottomTrim" type="MeshInstance3D" parent="LeftSlidingBoard"]
+position = Vector3(0, -0.58, 0)
+mesh = SubResource("Aluminum_0_94_0_02_0_035")
+
+[node name="TopTrim" type="MeshInstance3D" parent="LeftSlidingBoard"]
+position = Vector3(0, 0.58, 0)
+mesh = SubResource("Aluminum_0_94_0_02_0_035")
+
+[node name="PullGrip" type="MeshInstance3D" parent="LeftSlidingBoard"]
+position = Vector3(0.422, -0.27, -0.02)
+mesh = SubResource("DarkPlastic_0_025_0_13_0_022")
+
+[node name="InteractArea" type="Area3D" parent="LeftSlidingBoard"]
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftSlidingBoard/InteractArea"]
+position = Vector3(0, 0, -0.026)
+shape = SubResource("PanelInteractionShape")
+
+[node name="RightJamb" type="MeshInstance3D" parent="."]
+position = Vector3(2.02, 0.64, -0.035)
+mesh = SubResource("Aluminum_0_04_1_2_0_1")
+
+[node name="RightFixedBoard" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 0.64, 0)
+mesh = SubResource("GreenBoard_0_98_1_2_0_02")
+
+[node name="RightSlidingBoard" type="Node3D" parent="." groups=["interactable"]]
+position = Vector3(1.5, 0.64, -0.086)
+script = ExtResource("1_slide")
+closed_x = 0.495
+
+[node name="WritingSurface" type="MeshInstance3D" parent="RightSlidingBoard"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("GreenBoard_0_94_1_14_0_024")
+
+[node name="LeftTrim" type="MeshInstance3D" parent="RightSlidingBoard"]
+position = Vector3(-0.4825, 0, 0)
+mesh = SubResource("Aluminum_0_025_1_18_0_035")
+
+[node name="RightTrim" type="MeshInstance3D" parent="RightSlidingBoard"]
+position = Vector3(0.4825, 0, 0)
+mesh = SubResource("Aluminum_0_025_1_18_0_035")
+
+[node name="BottomTrim" type="MeshInstance3D" parent="RightSlidingBoard"]
+position = Vector3(0, -0.58, 0)
+mesh = SubResource("Aluminum_0_94_0_02_0_035")
+
+[node name="TopTrim" type="MeshInstance3D" parent="RightSlidingBoard"]
+position = Vector3(0, 0.58, 0)
+mesh = SubResource("Aluminum_0_94_0_02_0_035")
+
+[node name="PullGrip" type="MeshInstance3D" parent="RightSlidingBoard"]
+position = Vector3(-0.422, -0.27, -0.02)
+mesh = SubResource("DarkPlastic_0_025_0_13_0_022")
+
+[node name="InteractArea" type="Area3D" parent="RightSlidingBoard"]
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightSlidingBoard/InteractArea"]
+position = Vector3(0, 0, -0.026)
+shape = SubResource("PanelInteractionShape")
+
+[node name="TeachingDisplay" type="Node3D" parent="."]
+position = Vector3(0, 0.64, -0.031)
+
+[node name="Housing" type="MeshInstance3D" parent="TeachingDisplay"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("DarkPlastic_1_94_1_135_0_058")
+
+[node name="Glass" type="MeshInstance3D" parent="TeachingDisplay"]
+position = Vector3(0, 0.019, -0.03)
+mesh = SubResource("ScreenGlass_1_868_1_05075_0_006")
+
+[node name="LeftSpeakerGrille" type="MeshInstance3D" parent="TeachingDisplay"]
+position = Vector3(-0.73, -0.544, -0.03)
+mesh = SubResource("SpeakerGrille_0_28_0_012_0_003")
+
+[node name="RightSpeakerGrille" type="MeshInstance3D" parent="TeachingDisplay"]
+position = Vector3(0.73, -0.544, -0.03)
+mesh = SubResource("SpeakerGrille_0_28_0_012_0_003")
+
+[node name="PowerButton" type="MeshInstance3D" parent="TeachingDisplay"]
+position = Vector3(0.925, -0.544, -0.03)
+mesh = SubResource("SpeakerGrille_0_016_0_012_0_003")
+
+[node name="ChalkTray" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.031, -0.13)
+mesh = SubResource("Aluminum_3_7_0_014_0_105")
+
+[node name="TrayLip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.046, -0.1785)
+mesh = SubResource("Aluminum_3_7_0_022_0_008")
+
+[node name="Chalk" type="MeshInstance3D" parent="."]
+position = Vector3(-1.33, 0.0435, -0.13)
+mesh = SubResource("Chalk_0_075_0_011_0_011")
+
+[node name="Eraser" type="MeshInstance3D" parent="."]
+position = Vector3(1.2, 0.054, -0.13)
+mesh = SubResource("Eraser_0_14_0_032_0_052")

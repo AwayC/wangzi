@@ -353,7 +353,7 @@ func _classroom(g: Node, room: Dictionary, lab: bool) -> void:
 	var platform := _kit(g, "platform", room, Vector3(podium_x, 0, front + 0.85), 180)
 	# 小教室的门紧挨讲台，平台收在教室可摆家具的宽度内。
 	platform.scale.x = minf(1.0, W / PLATFORM_WIDTH)
-	_kit(g, "podium", room, Vector3(podium_x, 0.2, front + 1.0), 180)
+	_kit(g, "podium", room, Vector3(podium_x, 0.2, front + 1.30), 180)
 	_kit(g, "blackboard", room, Vector3(podium_x, 1.05, front + 0.12), 180)
 	_kit(g, "clock", room, Vector3(podium_x, 2.55, front + 0.1), 180)
 	_kit(g, "speaker", room, Vector3(W / 2.0 - 0.6, 2.65, front + 0.1), 180)
@@ -422,7 +422,7 @@ func _astronomy(g: Node, room: Dictionary) -> void:
 	_kit(g, "chair", room, Vector3(-0.8, 0.0, -1.05), 0)
 	_kit(g, "pc", room, Vector3(0.9, 0.0, -1.6), 0)
 	_kit(g, "chair", room, Vector3(0.9, 0.0, -1.05), 0)
-	_kit(g, "podium", room, Vector3(-1.2, 0.0, 1.4), 90)
+	_kit(g, "podium", room, Vector3(-0.9, 0.0, 2.2), 90)
 	_kit(g, "bookshelf", room, Vector3(1.5, 0.0, 1.6), 180)
 
 

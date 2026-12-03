@@ -108,7 +108,7 @@ func _run() -> void:
 	# ---- 讲台区
 	var front := _group("Front")
 	_put(front, E + "podium_platform.glb", Vector3(0, 0, -5.15), 180)
-	_put(front, P + "podium.glb", Vector3(0, 0.2, -5.0), 180)
+	_put(front, P + "podium.glb", Vector3(0, 0.2, -4.70), 180)
 	_put(front, P + "blackboard.glb", Vector3(0, 1.05, -5.885), 180)
 	_put(front, P + "wall_clock.glb", Vector3(0, 2.75, -5.9), 180)
 	_put(front, P + "speaker_box.glb", Vector3(3.4, 2.85, -5.9), 180)
