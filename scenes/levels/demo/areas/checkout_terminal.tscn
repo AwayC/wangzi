@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Case"]
+albedo_color = Color(0.21, 0.27, 0.30, 1)
+roughness = 0.63
+
+[sub_resource type="StandardMaterial3D" id="Trim"]
+albedo_color = Color(0.07, 0.10, 0.12, 1)
+roughness = 0.63
+
+[sub_resource type="StandardMaterial3D" id="Panel"]
+albedo_color = Color(0.14, 0.36, 0.35, 1)
+roughness = 0.63
+
+[sub_resource type="StandardMaterial3D" id="Screen"]
+albedo_color = Color(0.023, 0.08, 0.10, 1)
+roughness = 0.63
+emission_enabled = true
+emission = Color(0.04, 0.16, 0.18, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="StandardMaterial3D" id="ScannerGlass"]
+albedo_color = Color(0.11, 0.045, 0.05, 1)
+roughness = 0.63
+
+[sub_resource type="StandardMaterial3D" id="ScannerLight"]
+albedo_color = Color(0.7, 0.15, 0.16, 1)
+roughness = 0.63
+emission_enabled = true
+emission = Color(0.8, 0.07, 0.09, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Indicator"]
+albedo_color = Color(0.34, 0.83, 0.63, 1)
+roughness = 0.63
+emission_enabled = true
+emission = Color(0.27, 0.9, 0.57, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="BoxMesh" id="Foot"]
+material = SubResource("Trim")
+size = Vector3(0.49, 0.02, 0.34)
+
+[sub_resource type="BoxMesh" id="Housing"]
+material = SubResource("Case")
+size = Vector3(0.52, 0.08, 0.37)
+
+[sub_resource type="BoxMesh" id="DisplayStand"]
+material = SubResource("Case")
+size = Vector3(0.14, 0.15, 0.13)
+
+[sub_resource type="BoxMesh" id="DisplayHousing"]
+material = SubResource("Case")
+size = Vector3(0.34, 0.22, 0.054)
+
+[sub_resource type="BoxMesh" id="Bezel"]
+material = SubResource("Trim")
+size = Vector3(0.326, 0.206, 0.012)
+
+[sub_resource type="BoxMesh" id="DisplayGlass"]
+material = SubResource("Screen")
+size = Vector3(0.294, 0.168, 0.006)
+
+[sub_resource type="BoxMesh" id="DisplayIndicator"]
+material = SubResource("Indicator")
+size = Vector3(0.015, 0.004, 0.003)
+
+[sub_resource type="BoxMesh" id="Scanner"]
+material = SubResource("Trim")
+size = Vector3(0.19, 0.014, 0.085)
+
+[sub_resource type="BoxMesh" id="ScanWindow"]
+material = SubResource("ScannerGlass")
+size = Vector3(0.154, 0.004, 0.061)
+
+[sub_resource type="BoxMesh" id="ScanLine"]
+material = SubResource("ScannerLight")
+size = Vector3(0.123, 0.001, 0.004)
+
+[sub_resource type="BoxMesh" id="ReaderHousing"]
+material = SubResource("Trim")
+size = Vector3(0.126, 0.05, 0.176)
+
+[sub_resource type="BoxMesh" id="TapSurface"]
+material = SubResource("Panel")
+size = Vector3(0.104, 0.006, 0.118)
+
+[sub_resource type="BoxMesh" id="ReaderIndicator"]
+material = SubResource("Indicator")
+size = Vector3(0.041, 0.004, 0.006)
+
+[node name="Register" type="Node3D"]
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.01, 0)
+mesh = SubResource("Foot")
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.055, 0)
+mesh = SubResource("Housing")
+
+[node name="DisplayStand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.085, 0.155, 0.065)
+mesh = SubResource("DisplayStand")
+
+[node name="CustomerDisplay" type="Node3D" parent="."]
+position = Vector3(-0.085, 0.245, 0.05)
+rotation = Vector3(0.32, 0, 0)
+
+[node name="DisplayHousing" type="MeshInstance3D" parent="CustomerDisplay"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("DisplayHousing")
+
+[node name="Bezel" type="MeshInstance3D" parent="CustomerDisplay"]
+position = Vector3(0, 0, -0.029)
+mesh = SubResource("Bezel")
+
+[node name="DisplayGlass" type="MeshInstance3D" parent="CustomerDisplay"]
+position = Vector3(0, 0.008, -0.036)
+mesh = SubResource("DisplayGlass")
+
+[node name="DisplayIndicator" type="MeshInstance3D" parent="CustomerDisplay"]
+position = Vector3(0.133, -0.086, -0.036)
+mesh = SubResource("DisplayIndicator")
+
+[node name="DisplayText" type="Label3D" parent="CustomerDisplay"]
+position = Vector3(0, 0.008, -0.04)
+rotation = Vector3(0, 3.1415927, 0)
+pixel_size = 0.0014
+modulate = Color(0.68, 1, 0.88, 1)
+text = "待结算"
+font_size = 32
+outline_size = 0
+
+[node name="Scanner" type="MeshInstance3D" parent="."]
+position = Vector3(-0.095, 0.098, -0.123)
+mesh = SubResource("Scanner")
+
+[node name="ScanWindow" type="MeshInstance3D" parent="."]
+position = Vector3(-0.095, 0.106, -0.123)
+mesh = SubResource("ScanWindow")
+
+[node name="ScanLine" type="MeshInstance3D" parent="."]
+position = Vector3(-0.095, 0.109, -0.123)
+mesh = SubResource("ScanLine")
+
+[node name="CardReader" type="Node3D" parent="."]
+position = Vector3(0.173, 0.121, -0.062)
+rotation = Vector3(0.18, 0, 0)
+
+[node name="ReaderHousing" type="MeshInstance3D" parent="CardReader"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("ReaderHousing")
+
+[node name="TapSurface" type="MeshInstance3D" parent="CardReader"]
+position = Vector3(0, 0.025, -0.012)
+mesh = SubResource("TapSurface")
+
+[node name="ReaderIndicator" type="MeshInstance3D" parent="CardReader"]
+position = Vector3(0, 0.026, 0.061)
+mesh = SubResource("ReaderIndicator")
+
+[node name="TapLabel" type="Label3D" parent="CardReader"]
+position = Vector3(0, 0.029, -0.012)
+rotation = Vector3(-1.5707963, 0, 3.1415927)
+pixel_size = 0.0014
+modulate = Color(0.86, 1, 0.94, 1)
+text = "刷卡"
+font_size = 23
+outline_size = 0

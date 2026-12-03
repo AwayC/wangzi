@@ -151,7 +151,10 @@ func test_npc_steps_doors_and_stairs() -> void:
 	await tree.physics_frame
 	d = await _walk(g, up, 60.0)
 	check(d < 0.8 and g.global_position.y > 3.0, "保安走楼梯上到 2F（差 %.2f m，y=%.2f）" % [d, g.global_position.y])
-	# 班主任下讲台、再走回讲台（0.2 m 的台阶）
+	# 班主任下讲台、再走回讲台（0.2 m 的台阶）。王子出生在教室过道里，课桌排布下班主任要绕过去，先把人挪开免得挡路
+	var p1 := level.players.get_node_or_null(^"P1") as Node3D
+	if p1 != null:
+		p1.global_position = Vector3(17.2, 0.3, 40.0)
 	var podium := t.global_position
 	d = await _walk(t, podium + Vector3(-3.0, -0.2, 0.0), 15.0)
 	check(d < 0.6 and t.global_position.y < 0.35, "班主任走下讲台（差 %.2f m）" % d)

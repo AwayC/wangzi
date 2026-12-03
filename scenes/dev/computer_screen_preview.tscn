@@ -21,6 +21,7 @@ outline_color = Color(0, 0, 0, 1)
 script = ExtResource("2_preview")
 
 [node name="Cafe" parent="." unique_id=726790940 instance=ExtResource("1_cafe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014210612, -0.0017536879, -0.048677802)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=598423401]
 environment = SubResource("Environment_preview")
@@ -30,6 +31,7 @@ transform = Transform3D(-0.97536874, -0.0064501707, -0.22048628, -0.037538256, -
 light_energy = 0.85
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=855891928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.200241e-05, 0, -0.0014187098)
 current = true
 fov = 44.0
 

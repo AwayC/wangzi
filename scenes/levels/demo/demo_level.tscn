@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://kd1gxejkyxnw"]
+[gd_scene format=3 uid="uid://clyhvj4f5tgb7"]
 
 [ext_resource type="Script" uid="uid://bx7w502ap44hm" path="res://game/level/game_level.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/levels/campus.tscn" id="2_campus"]

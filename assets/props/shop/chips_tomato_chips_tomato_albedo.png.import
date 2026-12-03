@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bt4ini3c6n70y"
-path.s3tc="res://.godot/imported/chips_tomato_chips_tomato_albedo.png-74d4a162eafc9ee939dd8e4835958527.s3tc.ctex"
+path.bptc="res://.godot/imported/chips_tomato_chips_tomato_albedo.png-74d4a162eafc9ee939dd8e4835958527.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/props/shop/chips_tomato_chips_tomato_albedo.png"
-dest_files=["res://.godot/imported/chips_tomato_chips_tomato_albedo.png-74d4a162eafc9ee939dd8e4835958527.s3tc.ctex"]
+dest_files=["res://.godot/imported/chips_tomato_chips_tomato_albedo.png-74d4a162eafc9ee939dd8e4835958527.bptc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

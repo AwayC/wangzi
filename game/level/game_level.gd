@@ -37,6 +37,9 @@ func _ready() -> void:
 	_spawner.spawn_path = _spawner.get_path_to(players)
 	_spawner.spawn_function = _spawn_player
 	_build_hint()
+	if DebugArgs.has("direct-level") and address() == DebugArgs.get_str("level"):
+		# 直接启动的关卡等房主发出开始信号，再参与联机就绪握手。
+		await Net.scene_requested
 	# 门：等碰撞体进入物理空间后按门位标记量门洞、生成（两端各自生成，结果一致）
 	await get_tree().physics_frame
 	doors = DoorBuilder.build_all(self)

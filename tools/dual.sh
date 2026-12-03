@@ -9,10 +9,22 @@ PORT="${PORT:-7777}"
 W="${WIN_W:-960}"
 H="${WIN_H:-540}"
 
-"$G" --path . --position 40,80 --resolution "${W}x${H}" -- --host --port="$PORT" "$@" &
+level=""
+for arg in "$@"; do
+  case "$arg" in --level=*) level="${arg#--level=}" ;; esac
+done
+
+scene_args=()
+game_args=()
+if [[ "$level" == "scenes/levels/demo/demo_level" ]]; then
+  scene_args=("res://$level.tscn")
+  game_args=(--direct-level)
+fi
+
+"$G" --path . --position 40,80 --resolution "${W}x${H}" ${scene_args[@]+"${scene_args[@]}"} -- --host --port="$PORT" ${game_args[@]+"${game_args[@]}"} "$@" &
 host_pid=$!
 sleep 1.5
-"$G" --path . --position "$((60 + W)),80" --resolution "${W}x${H}" -- --join=127.0.0.1 --port="$PORT" "$@" &
+"$G" --path . --position "$((60 + W)),80" --resolution "${W}x${H}" ${scene_args[@]+"${scene_args[@]}"} -- --join=127.0.0.1 --port="$PORT" ${game_args[@]+"${game_args[@]}"} "$@" &
 join_pid=$!
 
 cleanup() { kill "$host_pid" "$join_pid" 2>/dev/null; }
